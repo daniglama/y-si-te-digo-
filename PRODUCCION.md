@@ -24,10 +24,15 @@ Este manual lo siguen las tareas programadas. Léelo entero antes de empezar.
 
 ## 3. Voz
 
-Comprueba el saldo de ElevenLabs con `account_get_usage` (conector ElevenLabs).
+Orden de preferencia: **ElevenLabs → VoiceStudio → voz local Kokoro**. Indica siempre en el resumen cuál se usó.
 
-- **ElevenLabs** (preferida si hay saldo): `creative_generate_speech`, `model_id: eleven_v4`, `voice_id: BPwS5yO6aXvwg8auqNwS` (Damián), `generations_count: 1`, guion con etiquetas de tono ([intrigued], [excited], [mysterious], [dramatic], [warm]) y línea en blanco entre frases. **Una sola generación por vídeo**, nunca reintentes con otra llamada. Úsala solo si `character_limit - character_count` supera la longitud del guion + 1.500 caracteres de margen. Prioridad del saldo: vídeo largo semanal > Shorts. Sondea `creative_get_flow_run_status` y descarga el MP3 (host `elevenlabsusercontent.com`) a `assets/voice/elevenlabs-narracion.mp3`. Corta en frases con `ffmpeg -af silencedetect=noise=-38dB:d=0.18` (y `d=0.08` dentro de tramos largos) a `assets/voice/eNN.wav`.
-- **Voz local** (gratuita, si no hay saldo): `pip install kokoro-onnx soundfile`, luego `python3 tools/narracion_expresiva.py <proyecto> <guion.json>`. El guion JSON es una lista de frases; cada frase, una lista de tramos `[texto, velocidad, semitonos, pausa]` (ejemplo: `ysitedigo-arboles/assets/voice/guion.json`). Sube el tono en preguntas y sorpresas (+1…+2), bájalo y ralentiza en momentos dramáticos (−1…−2.5, velocidad 0.8–0.9). Genera `assets/voice/lNN.wav`.
+1. **ElevenLabs** (preferida mientras haya saldo). Comprueba el saldo con `account_get_usage` (conector ElevenLabs) y úsala solo si `character_limit - character_count` supera la longitud del guion + 1.500 caracteres de margen. Prioridad del saldo: vídeo largo semanal > Shorts. `creative_generate_speech`, `model_id: eleven_v4`, `voice_id: BPwS5yO6aXvwg8auqNwS` (Damián), `generations_count: 1`, guion con etiquetas de tono ([intrigued], [excited], [mysterious], [dramatic], [warm]) y línea en blanco entre frases. **Una sola generación por vídeo** (o por parte, en el vídeo largo), nunca reintentes con otra llamada. Sondea `creative_get_flow_run_status` y descarga el MP3 (host `elevenlabsusercontent.com`) a `assets/voice/elevenlabs-narracion.mp3`. Corta en frases con `ffmpeg -af silencedetect=noise=-38dB:d=0.18` (y `d=0.08` dentro de tramos largos) a `assets/voice/eNN.wav`.
+2. **VoiceStudio** (gratuita, si ElevenLabs no tiene saldo suficiente o el conector no está). Motor Supertonic 3 (licencia OpenRAIL-M aceptada por el propietario; permite uso comercial). Voz del canal: **`M1`** (cámbiala aquí si el propietario elige otra: M1, M3, M4 o M5).
+   - `bash tools/instalar_voicestudio.sh` (instala VoiceStudio en `~/VoiceStudio` si no está —unos minutos— y arranca el backend en `http://127.0.0.1:3900`).
+   - Escribe el guion en `<proyecto>/assets/voice/guion.txt` (una frase por línea; sin etiquetas de tono; números en palabras; usa «...», «¿?» y «¡!» para dar entonación).
+   - `python3 tools/voz_voicestudio.py <proyecto> <proyecto>/assets/voice/guion.txt --voz M1` → `assets/voice/vNN.wav` con su duración.
+   - Si falla la instalación o el motor, pasa a la opción 3 y explica el error en el resumen.
+3. **Voz local Kokoro** (último recurso): `pip install kokoro-onnx soundfile`, luego `python3 tools/narracion_expresiva.py <proyecto> <guion.json>`. El guion JSON es una lista de frases; cada frase, una lista de tramos `[texto, velocidad, semitonos, pausa]` (ejemplo: `ysitedigo-arboles/assets/voice/guion.json`). Genera `assets/voice/lNN.wav`.
 
 ## 4. Montaje (HyperFrames)
 
