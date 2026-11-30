@@ -1,0 +1,26 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #gira-e0 { position:absolute; left:150px; top:320px; width:720px; text-align:center; font-family:'Inter',sans-serif;font-weight:700;font-size:50px;line-height:1.18;color:#d8d8d8; }
+    #gira-e1 { position:absolute; left:150px; top:458px; width:720px; text-align:center; font-family:'Archivo Black',sans-serif;font-style:italic;font-size:100px;line-height:1.02;color:#e5141e;-webkit-text-stroke:4px #fff;paint-order:stroke fill;text-shadow:0 0 50px rgba(229,20,30,0.7);letter-spacing:-0.01em;font-size:92px; }
+    #gira-e2 { position:absolute; left:150px; top:571px; width:720px; text-align:center; font-family:'Archivo Black',sans-serif;font-style:italic;font-size:58px;line-height:1.1;color:#fff; }
+    #gira-art { position:absolute; left:140px; top:840px; width:640px; height:400px; }
+  </style>
+  <div id="root" data-composition-id="gira" data-width="1080" data-height="1920">
+    <svg id="gira-art" class="clip" data-start="0" data-duration="4.44" viewBox="0 0 640 400" data-layout-ignore><g class="spin"><polygon points="320,200 270,-60 370,-60" fill="#e5141e" opacity="0.85"/><polygon points="320,200 270,460 370,460" fill="#e5141e" opacity="0.85"/></g><defs><radialGradient id="ng4"><stop offset="0" stop-color="#fff"/><stop offset="0.45" stop-color="#ffd2d4"/><stop offset="1" stop-color="#e5141e" stop-opacity="0"/></radialGradient></defs><circle cx="320" cy="200" r="132.0" fill="url(#ng4)" opacity="0.55"/><circle cx="320" cy="200" r="60" fill="#fff"/></svg>
+    <div id="gira-e0" class="clip" data-start="0.16" data-duration="4.28">Algunas giran<br>sobre sí mismas</div>
+    <div id="gira-e1" class="clip" data-start="2.26" data-duration="2.18">+700 VECES</div>
+    <div id="gira-e2" class="clip" data-start="3.26" data-duration="1.18">por segundo</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#gira-art", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)" }, 0.28);
+    tl.fromTo("#gira-art", { y: 0 }, { y: -20, duration: 3.36, ease: "sine.inOut", immediateRender: false }, 0.78);
+    tl.fromTo("#gira-e0", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 0.18);
+    tl.fromTo("#gira-e1", { opacity: 0, scale: 1.9 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power4.in" }, 2.28);
+    tl.fromTo("#gira-e2", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 3.28);
+    tl.fromTo("#gira-art .spin", { rotation: 0, svgOrigin: "320 200" }, { rotation: 1440, svgOrigin: "320 200", duration: 5.5, ease: "power2.in" }, 0.18);
+    tl.to(["#gira-e0", "#gira-e1", "#gira-e2", "#gira-art"], { opacity: 0, y: -60, duration: 0.26, stagger: 0.015, ease: "power2.in" }, 4.14);
+    window.__timelines["gira"] = tl;
+  </script>
+</template>

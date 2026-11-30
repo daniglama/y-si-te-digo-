@@ -1,0 +1,22 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #estrella-e0 { position:absolute; left:150px; top:320px; width:720px; text-align:center; font-family:'Inter',sans-serif;font-weight:700;font-size:50px;line-height:1.18;color:#d8d8d8; }
+    #estrella-e1 { position:absolute; left:150px; top:398px; width:720px; text-align:center; font-family:'Archivo Black',sans-serif;font-style:italic;font-size:100px;line-height:1.02;color:#e5141e;-webkit-text-stroke:4px #fff;paint-order:stroke fill;text-shadow:0 0 50px rgba(229,20,30,0.7);letter-spacing:-0.01em;font-size:80px; }
+    #estrella-art { position:absolute; left:140px; top:840px; width:640px; height:400px; }
+  </style>
+  <div id="root" data-composition-id="estrella" data-width="1080" data-height="1920">
+    <svg id="estrella-art" class="clip" data-start="0" data-duration="2.31" viewBox="0 0 640 400" data-layout-ignore><g class="beam"><polygon points="320,200 280,-40 360,-40" fill="#e5141e" opacity="0.8"/><polygon points="320,200 280,440 360,440" fill="#e5141e" opacity="0.8"/></g><defs><radialGradient id="ng1"><stop offset="0" stop-color="#fff"/><stop offset="0.45" stop-color="#ffd2d4"/><stop offset="1" stop-color="#e5141e" stop-opacity="0"/></radialGradient></defs><circle cx="320" cy="200" r="154.0" fill="url(#ng1)" opacity="0.55"/><circle cx="320" cy="200" r="70" fill="#fff"/></svg>
+    <div id="estrella-e0" class="clip" data-start="0.16" data-duration="2.15">Hablamos de una</div>
+    <div id="estrella-e1" class="clip" data-start="0.76" data-duration="1.55">ESTRELLA DE<br>NEUTRONES</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#estrella-art", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)" }, 0.38);
+    tl.fromTo("#estrella-art", { y: 0 }, { y: -20, duration: 1.13, ease: "sine.inOut", immediateRender: false }, 0.88);
+    tl.fromTo("#estrella-e0", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 0.18);
+    tl.fromTo("#estrella-e1", { opacity: 0, scale: 1.9 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power4.in" }, 0.78);
+    tl.to(["#estrella-e0", "#estrella-e1", "#estrella-art"], { opacity: 0, y: -60, duration: 0.26, stagger: 0.015, ease: "power2.in" }, 2.01);
+    window.__timelines["estrella"] = tl;
+  </script>
+</template>

@@ -1,0 +1,28 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #supernova-e0 { position:absolute; left:150px; top:320px; width:720px; text-align:center; font-family:'Inter',sans-serif;font-weight:700;font-size:50px;line-height:1.18;color:#d8d8d8;font-size:44px; }
+    #supernova-e1 { position:absolute; left:150px; top:442px; width:720px; text-align:center; font-family:'Archivo Black',sans-serif;font-style:italic;font-size:100px;line-height:1.02;color:#e5141e;-webkit-text-stroke:4px #fff;paint-order:stroke fill;text-shadow:0 0 50px rgba(229,20,30,0.7);letter-spacing:-0.01em; }
+    #supernova-e2 { position:absolute; left:190px; top:564px; width:640px; padding:14px 18px 20px; border-radius:20px; background:#fff; text-align:center; font-family:'Inter',sans-serif; font-weight:900; font-size:42px; line-height:1.3; color:#0a0a0a; }
+    #supernova-art { position:absolute; left:140px; top:840px; width:640px; height:400px; }
+  </style>
+  <div id="root" data-composition-id="supernova" data-width="1080" data-height="1920">
+    <svg id="supernova-art" class="clip" data-start="0" data-duration="6.02" viewBox="0 0 640 400" data-layout-ignore><line x1="320" y1="200" x2="510" y2="200" stroke="#fff" stroke-width="14" stroke-linecap="round" class="ray"/><line x1="320" y1="200" x2="485" y2="295" stroke="#e5141e" stroke-width="14" stroke-linecap="round" class="ray"/><line x1="320" y1="200" x2="415" y2="365" stroke="#fff" stroke-width="14" stroke-linecap="round" class="ray"/><line x1="320" y1="200" x2="320" y2="390" stroke="#e5141e" stroke-width="14" stroke-linecap="round" class="ray"/><line x1="320" y1="200" x2="225" y2="365" stroke="#fff" stroke-width="14" stroke-linecap="round" class="ray"/><line x1="320" y1="200" x2="155" y2="295" stroke="#e5141e" stroke-width="14" stroke-linecap="round" class="ray"/><line x1="320" y1="200" x2="130" y2="200" stroke="#fff" stroke-width="14" stroke-linecap="round" class="ray"/><line x1="320" y1="200" x2="155" y2="105" stroke="#e5141e" stroke-width="14" stroke-linecap="round" class="ray"/><line x1="320" y1="200" x2="225" y2="35" stroke="#fff" stroke-width="14" stroke-linecap="round" class="ray"/><line x1="320" y1="200" x2="320" y2="10" stroke="#e5141e" stroke-width="14" stroke-linecap="round" class="ray"/><line x1="320" y1="200" x2="415" y2="35" stroke="#fff" stroke-width="14" stroke-linecap="round" class="ray"/><line x1="320" y1="200" x2="485" y2="105" stroke="#e5141e" stroke-width="14" stroke-linecap="round" class="ray"/><circle class="core" cx="320" cy="200" r="60" fill="#fff"/></svg>
+    <div id="supernova-e0" class="clip" data-start="0.16" data-duration="5.86">Nace cuando una estrella gigante</div>
+    <div id="supernova-e1" class="clip" data-start="1.86" data-duration="4.16">¡EXPLOTA!</div>
+    <div id="supernova-e2" class="clip" data-start="3.86" data-duration="2.16">y su núcleo se aplasta</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#supernova-art", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)" }, 1.78);
+    tl.fromTo("#supernova-art", { y: 0 }, { y: -20, duration: 3.44, ease: "sine.inOut", immediateRender: false }, 2.28);
+    tl.fromTo("#supernova-e0", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 0.18);
+    tl.fromTo("#supernova-e1", { opacity: 0, scale: 1.9 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power4.in" }, 1.88);
+    tl.fromTo("#supernova-e2", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.5)" }, 3.88);
+    tl.fromTo("#supernova-art .ray", { scale: 0.2, svgOrigin: "320 200" }, { scale: 1, svgOrigin: "320 200", duration: 0.6, ease: "expo.out" }, 1.78);
+    tl.to("#supernova-art .ray", { scale: 0.05, svgOrigin: "320 200", duration: 0.7, ease: "power3.in" }, 3.98);
+    tl.to("#supernova-art .core", { scale: 0.35, svgOrigin: "320 200", duration: 0.7, ease: "power3.in" }, 3.98);
+    tl.to(["#supernova-e0", "#supernova-e1", "#supernova-e2", "#supernova-art"], { opacity: 0, y: -60, duration: 0.26, stagger: 0.015, ease: "power2.in" }, 5.72);
+    window.__timelines["supernova"] = tl;
+  </script>
+</template>

@@ -1,0 +1,26 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #ciudad-e0 { position:absolute; left:150px; top:320px; width:720px; text-align:center; font-family:'Inter',sans-serif;font-weight:700;font-size:50px;line-height:1.18;color:#d8d8d8; }
+    #ciudad-e1 { position:absolute; left:150px; top:458px; width:720px; text-align:center; font-family:'Inter',sans-serif;font-weight:900;font-size:64px;line-height:1.1;color:#fff;letter-spacing:0.02em;font-size:110px; }
+    #ciudad-e2 { position:absolute; left:150px; top:603px; width:720px; text-align:center; font-family:'Archivo Black',sans-serif;font-style:italic;font-size:58px;line-height:1.1;color:#fff;font-size:52px; }
+    #ciudad-art { position:absolute; left:140px; top:840px; width:640px; height:400px; }
+  </style>
+  <div id="root" data-composition-id="ciudad" data-width="1080" data-height="1920">
+    <svg id="ciudad-art" class="clip" data-start="0" data-duration="6.71" viewBox="0 0 640 400" data-layout-ignore><rect x="40" y="260" width="46" height="120" fill="#9a9a9a"/><rect x="96" y="180" width="46" height="200" fill="#6a6a6a"/><rect x="152" y="230" width="46" height="150" fill="#6a6a6a"/><rect x="208" y="120" width="46" height="260" fill="#9a9a9a"/><rect x="264" y="200" width="46" height="180" fill="#6a6a6a"/><rect x="320" y="80" width="46" height="300" fill="#6a6a6a"/><rect x="376" y="240" width="46" height="140" fill="#9a9a9a"/><rect x="432" y="160" width="46" height="220" fill="#6a6a6a"/><rect x="488" y="210" width="46" height="170" fill="#6a6a6a"/><rect x="544" y="270" width="46" height="110" fill="#9a9a9a"/><defs><radialGradient id="ng2"><stop offset="0" stop-color="#fff"/><stop offset="0.45" stop-color="#ffd2d4"/><stop offset="1" stop-color="#e5141e" stop-opacity="0"/></radialGradient></defs><circle cx="320" cy="175" r="136.4" fill="url(#ng2)" opacity="0.55"/><circle cx="320" cy="175" r="62" fill="#fff"/></svg>
+    <div id="ciudad-e0" class="clip" data-start="0.16" data-duration="6.55">Más masa que el Sol,<br>en una bola de unos</div>
+    <div id="ciudad-e1" class="clip" data-start="2.76" data-duration="3.95">0 KM</div>
+    <div id="ciudad-e2" class="clip" data-start="4.75" data-duration="1.96">¡Del tamaño de una ciudad!</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#ciudad-art", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)" }, 0.48);
+    tl.fromTo("#ciudad-art", { y: 0 }, { y: -20, duration: 5.43, ease: "sine.inOut", immediateRender: false }, 0.98);
+    tl.fromTo("#ciudad-e0", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 0.18);
+    tl.fromTo("#ciudad-e1", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 2.78);
+    (() => { const el = document.querySelector("#ciudad-e1"); const c = { v: 0 }; const f = (v) => String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, "."); tl.fromTo(c, { v: 0 }, { v: 20, duration: 0.9, ease: "power3.out", onUpdate: () => (el.textContent = "" + f(c.v) + " KM") }, 2.78); })();
+    tl.fromTo("#ciudad-e2", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 4.77);
+    tl.to(["#ciudad-e0", "#ciudad-e1", "#ciudad-e2", "#ciudad-art"], { opacity: 0, y: -60, duration: 0.26, stagger: 0.015, ease: "power2.in" }, 6.41);
+    window.__timelines["ciudad"] = tl;
+  </script>
+</template>
