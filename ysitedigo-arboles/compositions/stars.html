@@ -77,7 +77,7 @@
     <div id="st-num" class="st-c clip" data-start="3.37" data-duration="6.43"><span id="st-n1">100.000</span> <span class="st-red">y</span> <span id="st-n2">400.000</span></div>
     <div id="st-unit" class="st-c clip" data-start="3.79" data-duration="6.01">millones de estrellas</div>
 
-    <div id="st-chip" class="clip" data-start="7.59" data-duration="2.21">¿Muchísimas, verdad?</div>
+    <div id="st-chip" class="clip" data-start="7.95" data-duration="1.85">¿Muchísimas, verdad?</div>
   </div>
   <script>
     // Campo de estrellas determinista (LCG con semilla fija)
@@ -113,7 +113,7 @@
     tl.fromTo(c, { a: 0, b: 0 }, { a: 100000, b: 400000, duration: 2.32, ease: "power2.out", onUpdate: () => { n1.textContent = fmt(c.a); n2.textContent = fmt(c.b); } }, 3.42);
     tl.fromTo("#st-unit", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.37, ease: "power3.out" }, 3.85);
 
-    tl.fromTo("#st-chip", { opacity: 0, scale: 0.4, rotation: -6 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.37, ease: "back.out(2.5)" }, 7.64);
+    tl.fromTo("#st-chip", { opacity: 0, scale: 0.4, rotation: -6 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.37, ease: "back.out(2.5)" }, 8.0);
 
     tl.to(["#st-que", "#st-title", "#st-sub", "#st-lab", "#st-num", "#st-unit", "#st-chip", "#st-galaxy", "#st-sky"], { opacity: 0, y: -60, duration: 0.26, stagger: 0.015, ease: "power2.in" }, 9.43);
     window.__timelines["stars"] = tl;

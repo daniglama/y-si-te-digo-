@@ -49,9 +49,9 @@
   <div id="root" data-composition-id="trees" data-width="1080" data-height="1920">
     <svg id="tr-forest" class="clip" data-start="0.0" data-duration="6.5" viewBox="0 0 1080 440" data-layout-ignore></svg>
     <div id="tr-lab" class="tr-c clip" data-start="0.12" data-duration="6.38">En nuestro planeta hay unos</div>
-    <div id="tr-big" class="tr-c clip" data-start="1.51" data-duration="4.99">3 BILLONES</div>
-    <div id="tr-digits" class="tr-c clip" data-start="1.51" data-duration="4.99">0</div>
-    <div id="tr-unit" class="tr-c clip" data-start="2.09" data-duration="4.41">de árboles</div>
+    <div id="tr-big" class="tr-c clip" data-start="1.15" data-duration="5.35">3 BILLONES</div>
+    <div id="tr-digits" class="tr-c clip" data-start="1.15" data-duration="5.35">0</div>
+    <div id="tr-unit" class="tr-c clip" data-start="2.4" data-duration="4.1">de árboles</div>
     <div id="tr-chip" class="clip" data-start="4.06" data-duration="2.44">= 3 millones de millones</div>
   </div>
   <script>
@@ -102,10 +102,10 @@
     tl.fromTo("#tr-forest", { y: 0 }, { y: -25, duration: 5.11, ease: "sine.inOut", immediateRender: false }, 1.39);
     tl.fromTo("#tr-lab", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.41, ease: "power3.out" }, 0.17);
     const c = { v: 0 };
-    tl.fromTo(c, { v: 0 }, { v: 3e12, duration: 1.51, ease: "power3.out", onUpdate: () => (digits.textContent = fmt(c.v)) }, 1.57);
-    tl.fromTo("#tr-digits", { opacity: 0 }, { opacity: 1, duration: 0.23 }, 1.57);
-    tl.fromTo("#tr-big", { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power4.in" }, 2.73);
-    tl.fromTo("#tr-unit", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 3.02);
+    tl.fromTo(c, { v: 0 }, { v: 3e12, duration: 1.51, ease: "power3.out", onUpdate: () => (digits.textContent = fmt(c.v)) }, 1.2);
+    tl.fromTo("#tr-digits", { opacity: 0 }, { opacity: 1, duration: 0.23 }, 1.2);
+    tl.fromTo("#tr-big", { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power4.in" }, 1.95);
+    tl.fromTo("#tr-unit", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 2.45);
     tl.fromTo("#tr-chip", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.41, ease: "back.out(2.5)" }, 4.18);
     tl.to(["#tr-lab", "#tr-big", "#tr-digits", "#tr-unit", "#tr-chip", "#tr-forest"], { opacity: 0, y: -60, duration: 0.29, stagger: 0.015, ease: "power2.in" }, 6.15);
     window.__timelines["trees"] = tl;
