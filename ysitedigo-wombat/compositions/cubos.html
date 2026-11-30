@@ -1,0 +1,29 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #cubos-e0 { position:absolute; left:150px; top:320px; width:720px; text-align:center; font-family:'Inter',sans-serif;font-weight:700;font-size:50px;line-height:1.18;color:#d8d8d8; }
+    #cubos-e1 { position:absolute; left:150px; top:398px; width:720px; text-align:center; font-family:'Archivo Black',sans-serif;font-style:italic;font-size:100px;line-height:1.02;color:#e5141e;-webkit-text-stroke:4px #fff;paint-order:stroke fill;text-shadow:0 0 50px rgba(229,20,30,0.7);letter-spacing:-0.01em; }
+    #cubos-e2 { position:absolute; left:150px; top:520px; width:720px; text-align:center; font-family:'Archivo Black',sans-serif;font-style:italic;font-size:58px;line-height:1.1;color:#fff; }
+    #cubos-e3 { position:absolute; left:190px; top:604px; width:640px; padding:14px 18px 20px; border-radius:20px; background:#fff; text-align:center; font-family:'Inter',sans-serif; font-weight:900; font-size:42px; line-height:1.3; color:#0a0a0a; }
+    #cubos-art { position:absolute; left:140px; top:840px; width:640px; height:400px; }
+  </style>
+  <div id="root" data-composition-id="cubos" data-width="1080" data-height="1920">
+    <svg id="cubos-art" class="clip" data-start="0" data-duration="6.99" viewBox="0 0 640 400" data-layout-ignore><g class="cb"><polygon points="70,55.0 113.5,80.0 70,105.0 26.5,80.0" fill="#ffffff"/><polygon points="26.5,80.0 70,105.0 70,155.0 26.5,130.0" fill="#bdbdbd"/><polygon points="113.5,80.0 70,105.0 70,155.0 113.5,130.0" fill="#e5141e"/></g><g class="cb"><polygon points="195,55.0 238.5,80.0 195,105.0 151.5,80.0" fill="#ffffff"/><polygon points="151.5,80.0 195,105.0 195,155.0 151.5,130.0" fill="#bdbdbd"/><polygon points="238.5,80.0 195,105.0 195,155.0 238.5,130.0" fill="#e5141e"/></g><g class="cb"><polygon points="320,55.0 363.5,80.0 320,105.0 276.5,80.0" fill="#ffffff"/><polygon points="276.5,80.0 320,105.0 320,155.0 276.5,130.0" fill="#bdbdbd"/><polygon points="363.5,80.0 320,105.0 320,155.0 363.5,130.0" fill="#e5141e"/></g><g class="cb"><polygon points="445,55.0 488.5,80.0 445,105.0 401.5,80.0" fill="#ffffff"/><polygon points="401.5,80.0 445,105.0 445,155.0 401.5,130.0" fill="#bdbdbd"/><polygon points="488.5,80.0 445,105.0 445,155.0 488.5,130.0" fill="#e5141e"/></g><g class="cb"><polygon points="570,55.0 613.5,80.0 570,105.0 526.5,80.0" fill="#ffffff"/><polygon points="526.5,80.0 570,105.0 570,155.0 526.5,130.0" fill="#bdbdbd"/><polygon points="613.5,80.0 570,105.0 570,155.0 613.5,130.0" fill="#e5141e"/></g><g class="cb"><polygon points="70,205.0 113.5,230.0 70,255.0 26.5,230.0" fill="#ffffff"/><polygon points="26.5,230.0 70,255.0 70,305.0 26.5,280.0" fill="#bdbdbd"/><polygon points="113.5,230.0 70,255.0 70,305.0 113.5,280.0" fill="#e5141e"/></g><g class="cb"><polygon points="195,205.0 238.5,230.0 195,255.0 151.5,230.0" fill="#ffffff"/><polygon points="151.5,230.0 195,255.0 195,305.0 151.5,280.0" fill="#bdbdbd"/><polygon points="238.5,230.0 195,255.0 195,305.0 238.5,280.0" fill="#e5141e"/></g><g class="cb"><polygon points="320,205.0 363.5,230.0 320,255.0 276.5,230.0" fill="#ffffff"/><polygon points="276.5,230.0 320,255.0 320,305.0 276.5,280.0" fill="#bdbdbd"/><polygon points="363.5,230.0 320,255.0 320,305.0 363.5,280.0" fill="#e5141e"/></g><g class="cb"><polygon points="445,205.0 488.5,230.0 445,255.0 401.5,230.0" fill="#ffffff"/><polygon points="401.5,230.0 445,255.0 445,305.0 401.5,280.0" fill="#bdbdbd"/><polygon points="488.5,230.0 445,255.0 445,305.0 488.5,280.0" fill="#e5141e"/></g><g class="cb"><polygon points="570,205.0 613.5,230.0 570,255.0 526.5,230.0" fill="#ffffff"/><polygon points="526.5,230.0 570,255.0 570,305.0 526.5,280.0" fill="#bdbdbd"/><polygon points="613.5,230.0 570,255.0 570,305.0 613.5,280.0" fill="#e5141e"/></g></svg>
+    <div id="cubos-e0" class="clip" data-start="0.16" data-duration="6.83">Cada noche deja entre</div>
+    <div id="cubos-e1" class="clip" data-start="1.06" data-duration="5.93">80 Y 100</div>
+    <div id="cubos-e2" class="clip" data-start="2.16" data-duration="4.83">cubitos casi perfectos</div>
+    <div id="cubos-e3" class="clip" data-start="3.99" data-duration="3.0">Y nadie sabía cómo...</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#cubos-art", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)" }, 1.58);
+    tl.fromTo("#cubos-art", { y: 0 }, { y: -20, duration: 4.61, ease: "sine.inOut", immediateRender: false }, 2.08);
+    tl.fromTo("#cubos-e0", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 0.18);
+    tl.fromTo("#cubos-e1", { opacity: 0, scale: 1.9 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power4.in" }, 1.08);
+    tl.fromTo("#cubos-e2", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 2.18);
+    tl.fromTo("#cubos-e3", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.5)" }, 4.01);
+    tl.fromTo("#cubos-art .cb", { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.3, stagger: 0.08, ease: "back.out(2)" }, 1.68);
+    tl.to(["#cubos-e0", "#cubos-e1", "#cubos-e2", "#cubos-e3", "#cubos-art"], { opacity: 0, y: -60, duration: 0.26, stagger: 0.015, ease: "power2.in" }, 6.69);
+    window.__timelines["cubos"] = tl;
+  </script>
+</template>
