@@ -1,0 +1,140 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #out-logo {
+      position: absolute;
+      left: 205px;
+      top: 300px;
+      width: 500px;
+      height: 500px;
+    }
+    #out-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: #0a0a0a;
+      border: 14px solid #e5141e;
+      box-shadow: 0 0 70px rgba(229, 20, 30, 0.7), inset 0 0 0 8px #0a0a0a, inset 0 0 0 14px #fff;
+    }
+    #out-bubble {
+      position: absolute;
+      left: 50px;
+      top: 110px;
+      width: 400px;
+      height: 250px;
+    }
+    #out-text {
+      position: absolute;
+      left: 50px;
+      top: 140px;
+      width: 400px;
+      text-align: center;
+      font-family: "Archivo Black", sans-serif;
+      font-style: italic;
+      line-height: 0.9;
+      letter-spacing: -0.02em;
+    }
+    #out-t1 { display: block; color: #fff; font-size: 64px; }
+    #out-t2 {
+      display: block;
+      color: #e5141e;
+      font-size: 88px;
+      -webkit-text-stroke: 3px #fff;
+      paint-order: stroke fill;
+    }
+    #out-play {
+      position: absolute;
+      left: 205px;
+      top: 385px;
+      width: 90px;
+      height: 62px;
+      border-radius: 16px;
+      background: #e5141e;
+    }
+    #out-play svg {
+      position: absolute;
+      left: 30px;
+      top: 15px;
+    }
+    #out-cta {
+      position: absolute;
+      left: 120px;
+      top: 840px;
+      width: 670px;
+      text-align: center;
+      font-family: "Archivo Black", sans-serif;
+      font-style: italic;
+      font-size: 54px;
+      line-height: 1.1;
+      color: #fff;
+    }
+    #out-btn {
+      position: absolute;
+      left: 235px;
+      top: 990px;
+      width: 440px;
+      height: 100px;
+      border-radius: 50px;
+      background: #e5141e;
+      box-shadow: 0 0 40px rgba(229, 20, 30, 0.6);
+      text-align: center;
+      line-height: 100px;
+      font-family: "Inter", sans-serif;
+      font-weight: 900;
+      font-size: 50px;
+      color: #fff;
+    }
+    #out-handle {
+      position: absolute;
+      left: 120px;
+      top: 1110px;
+      width: 670px;
+      text-align: center;
+      font-family: "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 34px;
+      color: #9c9c9c;
+    }
+  </style>
+  <div id="root" data-composition-id="outro" data-width="1080" data-height="1920">
+    <div id="out-logo" class="clip" data-start="0" data-duration="4.5" data-layout-allow-overlap>
+      <div id="out-ring"></div>
+      <svg id="out-bubble" viewBox="0 0 400 250" width="400" height="250">
+        <g fill="none" stroke="#fff" stroke-width="12" stroke-linejoin="round">
+          <ellipse cx="200" cy="112" rx="180" ry="98" />
+          <path d="M80 178 L52 240 L140 200 Z" />
+        </g>
+        <g fill="#0a0a0a">
+          <ellipse cx="200" cy="112" rx="180" ry="98" />
+          <path d="M80 178 L52 240 L140 200 Z" />
+        </g>
+      </svg>
+      <div id="out-text">
+        <span id="out-t1">¿Y si te</span>
+        <span id="out-t2">digo?</span>
+      </div>
+      <div id="out-play">
+        <svg width="32" height="32" viewBox="0 0 32 32"><polygon points="4,2 30,16 4,30" fill="#fff" /></svg>
+      </div>
+    </div>
+    <div id="out-cta" class="clip" data-start="0.5" data-duration="4">Descubre algo nuevo<br />cada semana</div>
+    <div id="out-btn" class="clip" data-start="0.9" data-duration="3.6">SUSCRÍBETE</div>
+    <div id="out-handle" class="clip" data-start="1.1" data-duration="3.4" data-var-text="handle">@Ysitedigo-world</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#out-ring", { scale: 0.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.8)" }, 0.05);
+    tl.fromTo("#out-bubble", { scale: 0, rotation: -15 }, { scale: 1, rotation: 0, duration: 0.4, ease: "back.out(2.2)" }, 0.25);
+    tl.fromTo("#out-text", { scale: 0, rotation: -15 }, { scale: 1, rotation: 0, duration: 0.4, ease: "back.out(2.2)" }, 0.25);
+    tl.fromTo("#out-play", { scale: 0 }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, 0.5);
+    tl.fromTo("#out-cta", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.55);
+    tl.fromTo("#out-btn", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.5)" }, 0.95);
+    tl.fromTo("#out-btn", { scale: 1 }, { scale: 1.07, duration: 0.35, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, 1.6);
+    tl.fromTo("#out-handle", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 1.15);
+    tl.fromTo("#out-ring", { rotation: 0 }, { rotation: 8, duration: 3.5, ease: "sine.inOut", immediateRender: false }, 0.5);
+    window.__timelines["outro"] = tl;
+  </script>
+</template>

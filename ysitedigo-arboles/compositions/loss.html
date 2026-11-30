@@ -1,0 +1,88 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    .lo-c {
+      position: absolute;
+      left: 130px;
+      width: 760px;
+      text-align: center;
+    }
+    #lo-a {
+      top: 520px;
+      font-family: "Archivo Black", sans-serif;
+      font-style: italic;
+      font-size: 76px;
+      line-height: 1.05;
+      color: #fff;
+    }
+    #lo-b { top: 300px; font-family: "Inter", sans-serif; font-weight: 700; font-size: 46px; line-height: 1.2; color: #d8d8d8; }
+    #lo-big {
+      top: 500px;
+      font-family: "Archivo Black", sans-serif;
+      font-style: italic;
+      font-size: 180px;
+      line-height: 1;
+      color: #e5141e;
+      -webkit-text-stroke: 5px #fff;
+      paint-order: stroke fill;
+      text-shadow: 0 0 60px rgba(229, 20, 30, 0.8);
+    }
+    #lo-cap { top: 720px; font-family: "Inter", sans-serif; font-weight: 900; font-size: 48px; color: #fff; }
+    #lo-row {
+      position: absolute;
+      left: 120px;
+      top: 860px;
+      width: 840px;
+      height: 300px;
+    }
+    #lo-flash { position: absolute; inset: 0; background: #e5141e; mix-blend-mode: screen; }
+  </style>
+  <div id="root" data-composition-id="loss" data-width="1080" data-height="1920">
+    <div id="lo-flash" class="clip" data-start="4.2" data-duration="0.6" data-layout-ignore></div>
+    <div id="lo-a" class="lo-c clip" data-start="0" data-duration="1.75">Pero hay<br />algo más...</div>
+    <div id="lo-b" class="lo-c clip" data-start="1.8" data-duration="5.2">Desde el inicio<br />de la civilización, hemos<br />perdido casi la mitad</div>
+    <div id="lo-big" class="lo-c clip" data-start="4.1" data-duration="2.9">−46 %</div>
+    <div id="lo-cap" class="lo-c clip" data-start="4.4" data-duration="2.6">de los árboles del planeta</div>
+    <svg id="lo-row" class="clip" data-start="0" data-duration="7" viewBox="0 0 840 300" data-layout-ignore></svg>
+  </div>
+  <script>
+    // Fila de 10 árboles; los pares caen cuando se dice "la mitad"
+    const row = document.querySelector("#lo-row");
+    const NS = "http://www.w3.org/2000/svg";
+    for (let i = 0; i < 10; i++) {
+      const cx = i * 84 + 42;
+      const g = document.createElementNS(NS, "g");
+      g.setAttribute("class", i % 2 ? "lo-t lo-keep" : "lo-t lo-fall");
+      g.setAttribute("id", "lo-t" + i);
+      const poly = document.createElementNS(NS, "polygon");
+      poly.setAttribute("points", `${cx},40 ${cx + 30},120 ${cx + 16},120 ${cx + 40},220 ${cx - 40},220 ${cx - 16},120 ${cx - 30},120`);
+      poly.setAttribute("fill", "#ffffff");
+      const trunk = document.createElementNS(NS, "rect");
+      trunk.setAttribute("x", cx - 8);
+      trunk.setAttribute("y", 220);
+      trunk.setAttribute("width", 16);
+      trunk.setAttribute("height", 40);
+      trunk.setAttribute("fill", "#ffffff");
+      g.appendChild(poly);
+      g.appendChild(trunk);
+      row.appendChild(g);
+    }
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(".lo-t", { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.4, stagger: 0.05, ease: "back.out(2)" }, 0.1);
+    tl.fromTo("#lo-a", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.4, ease: "power3.out" }, 0.15);
+    tl.to("#lo-a", { opacity: 0, y: -40, duration: 0.2, ease: "power2.in" }, 1.5);
+    tl.fromTo("#lo-b", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 1.85);
+    // Caen los árboles
+    tl.fromTo(".lo-fall", { rotation: 0, opacity: 1, transformOrigin: "50% 100%" }, { rotation: 88, opacity: 0.12, duration: 0.55, stagger: 0.12, ease: "power2.in", immediateRender: false }, 3.6);
+    tl.to(".lo-fall polygon, .lo-fall rect", { fill: "#e5141e", duration: 0.2, stagger: 0.06 }, 3.6);
+    tl.fromTo("#lo-big", { opacity: 0, scale: 2.4 }, { opacity: 1, scale: 1, duration: 0.22, ease: "power4.in" }, 4.0);
+    tl.fromTo("#lo-big", { y: 0 }, { y: 8, duration: 0.04, yoyo: true, repeat: 5, ease: "none", immediateRender: false }, 4.22);
+    tl.fromTo("#lo-flash", { opacity: 0.5 }, { opacity: 0, duration: 0.5, ease: "power2.out" }, 4.22);
+    tl.fromTo("#lo-cap", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 4.45);
+    tl.to(["#lo-b", "#lo-big", "#lo-cap", "#lo-row"], { opacity: 0, y: -60, duration: 0.25, stagger: 0.02, ease: "power2.in" }, 6.7);
+    window.__timelines["loss"] = tl;
+  </script>
+</template>

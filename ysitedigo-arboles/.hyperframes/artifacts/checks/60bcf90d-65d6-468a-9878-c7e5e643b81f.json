@@ -1,0 +1,749 @@
+{
+  "ok": false,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 5,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 6 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/claude-ia/ysitedigo-arboles/compositions/loss.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into smaller .html files and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 4 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/claude-ia/ysitedigo-arboles/compositions/outro.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into smaller .html files and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 8 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/claude-ia/ysitedigo-arboles/compositions/source.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into smaller .html files and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 9 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/claude-ia/ysitedigo-arboles/compositions/stars.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into smaller .html files and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 6 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/claude-ia/ysitedigo-arboles/compositions/trees.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into smaller .html files and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      }
+    ],
+    "filesScanned": 9
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": false,
+    "errorCount": 1,
+    "warningCount": 4,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 11.111,
+        "selector": "#st-n2",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 333.8,
+          "top": 870,
+          "right": 686.19,
+          "bottom": 962,
+          "width": 352.39,
+          "height": 92
+        },
+        "containerSelector": "#st-unit",
+        "text": "400.000",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/stars.html",
+        "bbox": {
+          "x": 333.8,
+          "y": 870,
+          "width": 352.39,
+          "height": 92
+        },
+        "firstSeen": 8.492,
+        "lastSeen": 12.067,
+        "occurrences": 18,
+        "heldMs": 3574.999999999999,
+        "times": [
+          8.492,
+          8.715,
+          8.939,
+          9.162,
+          9.385,
+          9.609,
+          9.832,
+          10.056,
+          10.279,
+          10.503,
+          10.726,
+          10.95,
+          11.111,
+          11.173,
+          11.397,
+          11.62,
+          11.844,
+          12.067
+        ]
+      },
+      {
+        "selector": "#hook-que",
+        "dataAttributes": {},
+        "sourceFile": "compositions/hook.html",
+        "bbox": {
+          "x": 219.59,
+          "y": 958,
+          "width": 640.82,
+          "height": 65
+        },
+        "time": 2.222,
+        "rect": {
+          "left": 219.59,
+          "top": 958,
+          "right": 860.41,
+          "bottom": 1023,
+          "width": 640.82,
+          "height": 65
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "que en la Tierra hay más",
+        "message": "<div> \"que en la Tierra hay más\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.222,
+        "lastSeen": 2.222,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          2.222
+        ]
+      },
+      {
+        "selector": "#hook-name",
+        "dataAttributes": {},
+        "sourceFile": "compositions/hook.html",
+        "bbox": {
+          "x": 231.72,
+          "y": 1024,
+          "width": 616.56,
+          "height": 130
+        },
+        "time": 2.222,
+        "rect": {
+          "left": 231.72,
+          "top": 1024,
+          "right": 848.28,
+          "bottom": 1154,
+          "width": 616.56,
+          "height": 130
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "ÁRBOLES",
+        "message": "<div> \"ÁRBOLES\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.222,
+        "lastSeen": 2.222,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          2.222
+        ]
+      },
+      {
+        "selector": "#st-title",
+        "dataAttributes": {
+          "data-start": "0.2",
+          "data-duration": "9.1"
+        },
+        "sourceFile": "compositions/stars.html",
+        "bbox": {
+          "x": 130,
+          "y": 385,
+          "width": 780,
+          "height": 130
+        },
+        "time": 6.667,
+        "rect": {
+          "left": 130,
+          "top": 385,
+          "right": 910,
+          "bottom": 515,
+          "width": 780,
+          "height": 130
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "ESTRELLAS",
+        "message": "<div> \"ESTRELLAS\" is outside the safe area: YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 6.667,
+        "lastSeen": 6.667,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          6.667
+        ]
+      },
+      {
+        "selector": "#st-num",
+        "dataAttributes": {
+          "data-start": "3.2",
+          "data-duration": "6.1"
+        },
+        "sourceFile": "compositions/stars.html",
+        "bbox": {
+          "x": 133.66,
+          "y": 786,
+          "width": 752.68,
+          "height": 92
+        },
+        "time": 6.667,
+        "rect": {
+          "left": 133.66,
+          "top": 786,
+          "right": 886.34,
+          "bottom": 878,
+          "width": 752.68,
+          "height": 92
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "46.737 y 186.946",
+        "message": "<div> \"46.737 y 186.946\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 6.667,
+        "lastSeen": 6.667,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          6.667
+        ]
+      }
+    ],
+    "duration": 40,
+    "samples": [
+      2.222,
+      6.667,
+      11.111,
+      15.556,
+      20,
+      24.444,
+      28.889,
+      33.333,
+      37.778
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 5,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      2.222,
+      11.111,
+      20,
+      28.889,
+      37.778
+    ],
+    "checked": 4,
+    "passed": 4
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 5,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"¿Y si te\" (3 words) is on screen 1.75 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "¿Y si te",
+        "selector": "#out-t1",
+        "dataAttributes": {},
+        "sourceFile": "compositions/outro.html",
+        "bbox": {
+          "x": 324.75,
+          "y": 434,
+          "width": 260.48,
+          "height": 69
+        },
+        "time": 38.258,
+        "words": 3,
+        "seconds": 1.746,
+        "floorSeconds": 2,
+        "measured": [
+          {
+            "time": 38,
+            "opacity": 1,
+            "heightPx": 69
+          },
+          {
+            "time": 38.125,
+            "opacity": 1,
+            "heightPx": 69
+          },
+          {
+            "time": 38.25,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 38.375,
+            "opacity": 1,
+            "heightPx": 69
+          },
+          {
+            "time": 38.5,
+            "opacity": 1,
+            "heightPx": 69
+          },
+          {
+            "time": 38.625,
+            "opacity": 1,
+            "heightPx": 69
+          },
+          {
+            "time": 38.75,
+            "opacity": 1,
+            "heightPx": 69
+          },
+          {
+            "time": 39.5,
+            "opacity": 1,
+            "heightPx": 69
+          },
+          {
+            "time": 39.625,
+            "opacity": 1,
+            "heightPx": 69
+          },
+          {
+            "time": 39.75,
+            "opacity": 1,
+            "heightPx": 69
+          },
+          {
+            "time": 39.875,
+            "opacity": 1,
+            "heightPx": 69
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"digo?\" (1 word) is on screen 1.75 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "digo?",
+        "selector": "#out-t2",
+        "dataAttributes": {},
+        "sourceFile": "compositions/outro.html",
+        "bbox": {
+          "x": 326.22,
+          "y": 489.59,
+          "width": 257.55999999999995,
+          "height": 94.99999999999994
+        },
+        "time": 38.258,
+        "words": 1,
+        "seconds": 1.746,
+        "floorSeconds": 2,
+        "measured": [
+          {
+            "time": 38,
+            "opacity": 1,
+            "heightPx": 95
+          },
+          {
+            "time": 38.125,
+            "opacity": 1,
+            "heightPx": 95
+          },
+          {
+            "time": 38.25,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 38.375,
+            "opacity": 1,
+            "heightPx": 95
+          },
+          {
+            "time": 38.5,
+            "opacity": 1,
+            "heightPx": 95
+          },
+          {
+            "time": 38.625,
+            "opacity": 1,
+            "heightPx": 95
+          },
+          {
+            "time": 38.75,
+            "opacity": 1,
+            "heightPx": 95
+          },
+          {
+            "time": 39.5,
+            "opacity": 1,
+            "heightPx": 95
+          },
+          {
+            "time": 39.625,
+            "opacity": 1,
+            "heightPx": 95
+          },
+          {
+            "time": 39.75,
+            "opacity": 1,
+            "heightPx": 95
+          },
+          {
+            "time": 39.875,
+            "opacity": 1,
+            "heightPx": 95
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"Descubre algo nuevo cada semana\" (5 words) is on screen 1.75 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "Descubre algo nuevo cada semana",
+        "selector": "#out-cta",
+        "dataAttributes": {},
+        "sourceFile": "compositions/outro.html",
+        "bbox": {
+          "x": 146.89,
+          "y": 840,
+          "width": 616.2,
+          "height": 117.38999999999999
+        },
+        "time": 38.258,
+        "words": 5,
+        "seconds": 1.746,
+        "floorSeconds": 2,
+        "measured": [
+          {
+            "time": 38,
+            "opacity": 1,
+            "heightPx": 117
+          },
+          {
+            "time": 38.125,
+            "opacity": 1,
+            "heightPx": 117
+          },
+          {
+            "time": 38.25,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 38.375,
+            "opacity": 1,
+            "heightPx": 117
+          },
+          {
+            "time": 38.5,
+            "opacity": 1,
+            "heightPx": 117
+          },
+          {
+            "time": 38.625,
+            "opacity": 1,
+            "heightPx": 117
+          },
+          {
+            "time": 38.75,
+            "opacity": 1,
+            "heightPx": 117
+          },
+          {
+            "time": 39.5,
+            "opacity": 1,
+            "heightPx": 117
+          },
+          {
+            "time": 39.625,
+            "opacity": 1,
+            "heightPx": 117
+          },
+          {
+            "time": 39.75,
+            "opacity": 1,
+            "heightPx": 117
+          },
+          {
+            "time": 39.875,
+            "opacity": 1,
+            "heightPx": 117
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"SUSCRÍBETE\" (1 word) is on screen 1.75 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "SUSCRÍBETE",
+        "selector": "#out-btn",
+        "dataAttributes": {},
+        "sourceFile": "compositions/outro.html",
+        "bbox": {
+          "x": 292.97,
+          "y": 1009.33,
+          "width": 324.05999999999995,
+          "height": 61.34000000000003
+        },
+        "time": 38.258,
+        "words": 1,
+        "seconds": 1.746,
+        "floorSeconds": 2,
+        "measured": [
+          {
+            "time": 38,
+            "opacity": 1,
+            "heightPx": 63
+          },
+          {
+            "time": 38.125,
+            "opacity": 1,
+            "heightPx": 64
+          },
+          {
+            "time": 38.25,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 38.375,
+            "opacity": 1,
+            "heightPx": 61
+          },
+          {
+            "time": 38.5,
+            "opacity": 1,
+            "heightPx": 60
+          },
+          {
+            "time": 38.625,
+            "opacity": 1,
+            "heightPx": 60
+          },
+          {
+            "time": 38.75,
+            "opacity": 1,
+            "heightPx": 60
+          },
+          {
+            "time": 39.5,
+            "opacity": 1,
+            "heightPx": 60
+          },
+          {
+            "time": 39.625,
+            "opacity": 1,
+            "heightPx": 60
+          },
+          {
+            "time": 39.75,
+            "opacity": 1,
+            "heightPx": 60
+          },
+          {
+            "time": 39.875,
+            "opacity": 1,
+            "heightPx": 60
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"@Ysitedigo-world\" (2 words) is on screen 1.75 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "@Ysitedigo-world",
+        "selector": "#out-handle",
+        "dataAttributes": {},
+        "sourceFile": "compositions/outro.html",
+        "bbox": {
+          "x": 304.53,
+          "y": 1110,
+          "width": 300.9200000000001,
+          "height": 41
+        },
+        "time": 38.258,
+        "words": 2,
+        "seconds": 1.746,
+        "floorSeconds": 2,
+        "measured": [
+          {
+            "time": 38,
+            "opacity": 1,
+            "heightPx": 41
+          },
+          {
+            "time": 38.125,
+            "opacity": 1,
+            "heightPx": 41
+          },
+          {
+            "time": 38.25,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 38.375,
+            "opacity": 1,
+            "heightPx": 41
+          },
+          {
+            "time": 38.5,
+            "opacity": 1,
+            "heightPx": 41
+          },
+          {
+            "time": 38.625,
+            "opacity": 1,
+            "heightPx": 41
+          },
+          {
+            "time": 38.75,
+            "opacity": 1,
+            "heightPx": 41
+          },
+          {
+            "time": 39.5,
+            "opacity": 1,
+            "heightPx": 41
+          },
+          {
+            "time": 39.625,
+            "opacity": 1,
+            "heightPx": 41
+          },
+          {
+            "time": 39.75,
+            "opacity": 1,
+            "heightPx": 41
+          },
+          {
+            "time": 39.875,
+            "opacity": 1,
+            "heightPx": 41
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 320
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

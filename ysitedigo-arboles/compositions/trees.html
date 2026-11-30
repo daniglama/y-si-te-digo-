@@ -1,0 +1,113 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    .tr-c {
+      position: absolute;
+      left: 130px;
+      width: 760px;
+      text-align: center;
+    }
+    #tr-lab { top: 320px; font-family: "Inter", sans-serif; font-weight: 700; font-size: 50px; color: #d8d8d8; }
+    #tr-big {
+      top: 390px;
+      font-family: "Archivo Black", sans-serif;
+      font-style: italic;
+      font-size: 104px;
+      line-height: 1;
+      color: #e5141e;
+      -webkit-text-stroke: 4px #fff;
+      paint-order: stroke fill;
+      text-shadow: 0 0 50px rgba(229, 20, 30, 0.7);
+    }
+    #tr-digits { top: 512px; font-family: "Inter", sans-serif; font-weight: 900; font-size: 56px; color: #fff; letter-spacing: 0.02em; }
+    #tr-unit { top: 590px; font-family: "Archivo Black", sans-serif; font-style: italic; font-size: 60px; color: #fff; }
+    #tr-chip {
+      position: absolute;
+      left: 230px;
+      top: 700px;
+      width: 560px;
+      padding: 14px 0 18px;
+      border-radius: 20px;
+      background: #fff;
+      text-align: center;
+      font-family: "Inter", sans-serif;
+      font-weight: 900;
+      font-size: 42px;
+      color: #0a0a0a;
+    }
+    #tr-forest {
+      position: absolute;
+      left: 0;
+      top: 820px;
+      width: 1080px;
+      height: 440px;
+    }
+  </style>
+  <div id="root" data-composition-id="trees" data-width="1080" data-height="1920">
+    <svg id="tr-forest" class="clip" data-start="0" data-duration="5.6" viewBox="0 0 1080 440" data-layout-ignore></svg>
+    <div id="tr-lab" class="tr-c clip" data-start="0.1" data-duration="5.5">En nuestro planeta hay unos</div>
+    <div id="tr-big" class="tr-c clip" data-start="1.3" data-duration="4.3">3 BILLONES</div>
+    <div id="tr-digits" class="tr-c clip" data-start="1.3" data-duration="4.3">0</div>
+    <div id="tr-unit" class="tr-c clip" data-start="1.8" data-duration="3.8">de árboles</div>
+    <div id="tr-chip" class="clip" data-start="3.5" data-duration="2.1">= 3 millones de millones</div>
+  </div>
+  <script>
+    // Bosque determinista: tres filas de abetos, de atrás (gris) a delante (blanco/rojo)
+    const forest = document.querySelector("#tr-forest");
+    const NS = "http://www.w3.org/2000/svg";
+    let seed = 3040;
+    const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    const rows = [
+      { y: 300, h: 190, n: 14, fill: "#3a3a3a" },
+      { y: 360, h: 220, n: 11, fill: "#8a8a8a" },
+      { y: 440, h: 250, n: 8, fill: "#ffffff" },
+    ];
+    rows.forEach((row, ri) => {
+      for (let i = 0; i < row.n; i++) {
+        const w = row.h * 0.55;
+        const x = (i + 0.5) * (1080 / row.n) + (rnd() - 0.5) * 40;
+        const h = row.h * (0.8 + rnd() * 0.3);
+        const base = row.y;
+        const g = document.createElementNS(NS, "g");
+        g.setAttribute("class", "tr-tree tr-row" + ri);
+        const red = ri === 2 && rnd() > 0.7;
+        const pts = [
+          [x, base - h], [x + w * 0.35, base - h * 0.62], [x + w * 0.2, base - h * 0.62],
+          [x + w * 0.5, base - h * 0.2], [x - w * 0.5, base - h * 0.2], [x - w * 0.2, base - h * 0.62], [x - w * 0.35, base - h * 0.62],
+        ].map((p) => p.map((v) => v.toFixed(1)).join(",")).join(" ");
+        const poly = document.createElementNS(NS, "polygon");
+        poly.setAttribute("points", pts);
+        poly.setAttribute("fill", red ? "#e5141e" : row.fill);
+        const trunk = document.createElementNS(NS, "rect");
+        trunk.setAttribute("x", (x - w * 0.06).toFixed(1));
+        trunk.setAttribute("y", (base - h * 0.2).toFixed(1));
+        trunk.setAttribute("width", (w * 0.12).toFixed(1));
+        trunk.setAttribute("height", (h * 0.2).toFixed(1));
+        trunk.setAttribute("fill", row.fill);
+        g.appendChild(poly);
+        g.appendChild(trunk);
+        forest.appendChild(g);
+      }
+    });
+
+    const digits = document.querySelector("#tr-digits");
+    const fmt = (v) => String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(".tr-row0", { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.5, stagger: 0.04, ease: "back.out(2)" }, 0.1);
+    tl.fromTo(".tr-row1", { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.5, stagger: 0.05, ease: "back.out(2)" }, 0.4);
+    tl.fromTo(".tr-row2", { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.5, stagger: 0.07, ease: "back.out(2)" }, 0.7);
+    tl.fromTo("#tr-forest", { y: 0 }, { y: -25, duration: 4.4, ease: "sine.inOut", immediateRender: false }, 1.2);
+    tl.fromTo("#tr-lab", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.15);
+    const c = { v: 0 };
+    tl.fromTo(c, { v: 0 }, { v: 3e12, duration: 1.3, ease: "power3.out", onUpdate: () => (digits.textContent = fmt(c.v)) }, 1.35);
+    tl.fromTo("#tr-digits", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 1.35);
+    tl.fromTo("#tr-big", { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power4.in" }, 2.35);
+    tl.fromTo("#tr-unit", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 2.6);
+    tl.fromTo("#tr-chip", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.5)" }, 3.6);
+    tl.to(["#tr-lab", "#tr-big", "#tr-digits", "#tr-unit", "#tr-chip", "#tr-forest"], { opacity: 0, y: -60, duration: 0.25, stagger: 0.015, ease: "power2.in" }, 5.3);
+    window.__timelines["trees"] = tl;
+  </script>
+</template>
