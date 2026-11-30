@@ -30,14 +30,14 @@
     #so-globe { position: absolute; left: 430px; top: 950px; width: 160px; height: 160px; }
   </style>
   <div id="root" data-composition-id="source" data-width="1080" data-height="1920">
-    <div id="so-card" class="clip" data-start="0" data-duration="6.5" data-layout-ignore></div>
-    <div id="so-kicker" class="so-c clip" data-start="0.2" data-duration="6.3">ESTUDIO CIENTÍFICO</div>
-    <div id="so-journal" class="so-c clip" data-start="0.4" data-duration="6.1">Nature</div>
-    <div id="so-year" class="so-c clip" data-start="0.7" data-duration="5.8">2015 · Crowther et al.</div>
-    <div id="so-rule" class="clip" data-start="1.0" data-duration="5.5" data-layout-ignore></div>
-    <div id="so-num" class="so-c clip" data-start="2.0" data-duration="4.5">0</div>
-    <div id="so-unit" class="so-c clip" data-start="2.4" data-duration="4.1">mediciones en bosques<br />de todo el mundo</div>
-    <svg id="so-globe" class="clip" data-start="3.4" data-duration="3.1" viewBox="0 0 160 160" data-layout-ignore>
+    <div id="so-card" class="clip" data-start="0.0" data-duration="6.9" data-layout-ignore></div>
+    <div id="so-kicker" class="so-c clip" data-start="0.21" data-duration="6.69">ESTUDIO CIENTÍFICO</div>
+    <div id="so-journal" class="so-c clip" data-start="0.42" data-duration="6.48">Nature</div>
+    <div id="so-year" class="so-c clip" data-start="0.74" data-duration="6.16">2015 · Crowther et al.</div>
+    <div id="so-rule" class="clip" data-start="1.06" data-duration="5.84" data-layout-ignore></div>
+    <div id="so-num" class="so-c clip" data-start="2.12" data-duration="4.78">0</div>
+    <div id="so-unit" class="so-c clip" data-start="2.55" data-duration="4.35">mediciones en bosques<br />de todo el mundo</div>
+    <svg id="so-globe" class="clip" data-start="3.61" data-duration="3.29" viewBox="0 0 160 160" data-layout-ignore>
       <circle cx="80" cy="80" r="70" fill="none" stroke="#fff" stroke-width="6" />
       <ellipse id="so-mer1" cx="80" cy="80" rx="35" ry="70" fill="none" stroke="#e5141e" stroke-width="5" />
       <ellipse id="so-mer2" cx="80" cy="80" rx="8" ry="70" fill="none" stroke="#fff" stroke-width="4" />
@@ -49,19 +49,19 @@
     const num = document.querySelector("#so-num");
     const fmt = (v) => String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#so-card", { opacity: 0, y: 80, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "power3.out" }, 0.05);
-    tl.fromTo("#so-kicker", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 0.25);
-    tl.fromTo("#so-journal", { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 0.4, ease: "power3.out" }, 0.45);
-    tl.fromTo("#so-year", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.75);
-    tl.fromTo("#so-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power3.inOut" }, 1.05);
-    tl.fromTo("#so-num", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 2.05);
+    tl.fromTo("#so-card", { opacity: 0, y: 80, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.53, ease: "power3.out" }, 0.05);
+    tl.fromTo("#so-kicker", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.32, ease: "power3.out" }, 0.27);
+    tl.fromTo("#so-journal", { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 0.42, ease: "power3.out" }, 0.48);
+    tl.fromTo("#so-year", { opacity: 0 }, { opacity: 1, duration: 0.32 }, 0.8);
+    tl.fromTo("#so-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.53, ease: "power3.inOut" }, 1.11);
+    tl.fromTo("#so-num", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.32, ease: "power3.out" }, 2.18);
     const c = { v: 0 };
-    tl.fromTo(c, { v: 0 }, { v: 429775, duration: 2.0, ease: "power2.out", onUpdate: () => (num.textContent = fmt(c.v)) }, 2.05);
-    tl.fromTo("#so-unit", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 2.45);
-    tl.fromTo("#so-globe", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 3.45);
-    tl.fromTo("#so-mer1", { scaleX: 1, transformOrigin: "50% 50%" }, { scaleX: -1, duration: 1.4, yoyo: true, repeat: 1, ease: "sine.inOut" }, 3.6);
-    tl.fromTo("#so-mer2", { scaleX: 1, transformOrigin: "50% 50%" }, { scaleX: 4, duration: 1.4, yoyo: true, repeat: 1, ease: "sine.inOut" }, 3.6);
-    tl.to(["#so-kicker", "#so-journal", "#so-year", "#so-rule", "#so-num", "#so-unit", "#so-globe", "#so-card"], { opacity: 0, y: -60, duration: 0.25, stagger: 0.015, ease: "power2.in" }, 6.15);
+    tl.fromTo(c, { v: 0 }, { v: 429775, duration: 2.12, ease: "power2.out", onUpdate: () => (num.textContent = fmt(c.v)) }, 2.18);
+    tl.fromTo("#so-unit", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.37, ease: "power3.out" }, 2.6);
+    tl.fromTo("#so-globe", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.42, ease: "back.out(2)" }, 3.66);
+    tl.fromTo("#so-mer1", { scaleX: 1, transformOrigin: "50% 50%" }, { scaleX: -1, duration: 1.49, yoyo: true, repeat: 1, ease: "sine.inOut" }, 3.82);
+    tl.fromTo("#so-mer2", { scaleX: 1, transformOrigin: "50% 50%" }, { scaleX: 4, duration: 1.49, yoyo: true, repeat: 1, ease: "sine.inOut" }, 3.82);
+    tl.to(["#so-kicker", "#so-journal", "#so-year", "#so-rule", "#so-num", "#so-unit", "#so-globe", "#so-card"], { opacity: 0, y: -60, duration: 0.27, stagger: 0.015, ease: "power2.in" }, 6.53);
     window.__timelines["source"] = tl;
   </script>
 </template>

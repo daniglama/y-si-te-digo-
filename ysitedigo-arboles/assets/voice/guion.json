@@ -1,0 +1,13 @@
+[
+ [["¿Y si te digo...?", 0.88, 1.5, 0.25], ["que en la Tierra hay más árboles...", 1.0, 0, 0]],
+ [["que estrellas,", 0.95, 1.0, 0.08], ["en toda nuestra galaxia?", 0.95, 2.0, 0]],
+ [["La Vía Láctea tiene entre cien mil,", 1.05, 0, 0.08], ["y cuatrocientos mil millones de estrellas.", 1.0, -0.5, 0]],
+ [["Parecen muchísimas, ¿verdad?", 0.95, 2.0, 0]],
+ [["Pues en nuestro planeta, hay unos...", 1.05, 0, 0.15], ["¡tres billones de árboles!", 0.9, 1.5, 0]],
+ [["Tres millones...", 0.9, 0, 0.12], ["de millones.", 0.88, -1.5, 0]],
+ [["Por cada estrella de la galaxia,", 1.05, 0, 0.08], ["hay entre siete, y treinta árboles.", 0.95, 1.0, 0]],
+ [["Lo calculó un estudio de la revista Nature,", 1.08, 0, 0.08], ["con más de cuatrocientas mil mediciones,", 1.05, 0.7, 0.05], ["en bosques de todo el mundo.", 1.0, -0.7, 0]],
+ [["Pero...", 0.85, -1.0, 0.2], ["hay algo más.", 0.85, -2.0, 0]],
+ [["Desde el inicio de la civilización,", 0.95, -0.5, 0.1], ["hemos perdido...", 0.85, -1.5, 0.25], ["casi la mitad.", 0.8, -2.5, 0]],
+ [["¡Suscríbete!", 0.95, 2.0, 0.12], ["y descubre algo nuevo cada semana.", 1.0, 0.5, 0]]
+]

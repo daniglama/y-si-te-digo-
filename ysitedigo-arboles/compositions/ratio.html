@@ -56,14 +56,14 @@
     }
   </style>
   <div id="root" data-composition-id="ratio" data-width="1080" data-height="1920">
-    <div id="ra-top" class="clip" data-start="0" data-duration="4.1">
+    <div id="ra-top" class="clip" data-start="0.0" data-duration="4.4">
       <svg id="ra-star" viewBox="0 0 100 100">
         <polygon points="50,4 62,38 98,38 69,59 80,94 50,73 20,94 31,59 2,38 38,38" fill="#fff" />
       </svg>
       <span id="ra-top-txt">Por cada estrella</span>
     </div>
-    <div id="ra-mid" class="clip" data-start="1.3" data-duration="2.8">hay entre <b>7 y 30</b> árboles</div>
-    <svg id="ra-grid" class="clip" data-start="1.3" data-duration="2.8" viewBox="0 0 600 520" data-layout-ignore></svg>
+    <div id="ra-mid" class="clip" data-start="1.4" data-duration="3.0">hay entre <b>7 y 30</b> árboles</div>
+    <svg id="ra-grid" class="clip" data-start="1.4" data-duration="3.0" viewBox="0 0 600 520" data-layout-ignore></svg>
   </div>
   <script>
     // Cuadrícula de 30 árboles (6 × 5); los 7 primeros en rojo
@@ -88,13 +88,13 @@
       grid.appendChild(g);
     }
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#ra-star", { scale: 0, rotation: -90 }, { scale: 1, rotation: 0, duration: 0.45, ease: "back.out(2.5)" }, 0.15);
-    tl.fromTo("#ra-star", { rotation: 0 }, { rotation: 72, duration: 3.4, ease: "none", immediateRender: false }, 0.6);
-    tl.fromTo("#ra-top-txt", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 0.3);
-    tl.fromTo("#ra-mid", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 1.35);
-    tl.fromTo(".ra-t7", { scale: 0, transformOrigin: "50% 100%" }, { scale: 1, duration: 0.3, stagger: 0.07, ease: "back.out(3)" }, 1.6);
-    tl.fromTo(".ra-t30", { scale: 0, transformOrigin: "50% 100%" }, { scale: 1, duration: 0.25, stagger: 0.04, ease: "back.out(3)" }, 2.25);
-    tl.to(["#ra-top", "#ra-mid", "#ra-grid"], { opacity: 0, y: -60, duration: 0.25, stagger: 0.02, ease: "power2.in" }, 3.8);
+    tl.fromTo("#ra-star", { scale: 0, rotation: -90 }, { scale: 1, rotation: 0, duration: 0.48, ease: "back.out(2.5)" }, 0.16);
+    tl.fromTo("#ra-star", { rotation: 0 }, { rotation: 72, duration: 3.65, ease: "none", immediateRender: false }, 0.64);
+    tl.fromTo("#ra-top-txt", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.38, ease: "power3.out" }, 0.32);
+    tl.fromTo("#ra-mid", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 1.45);
+    tl.fromTo(".ra-t7", { scale: 0, transformOrigin: "50% 100%" }, { scale: 1, duration: 0.32, stagger: 0.07, ease: "back.out(3)" }, 1.72);
+    tl.fromTo(".ra-t30", { scale: 0, transformOrigin: "50% 100%" }, { scale: 1, duration: 0.27, stagger: 0.04, ease: "back.out(3)" }, 2.41);
+    tl.to(["#ra-top", "#ra-mid", "#ra-grid"], { opacity: 0, y: -60, duration: 0.27, stagger: 0.02, ease: "power2.in" }, 4.08);
     window.__timelines["ratio"] = tl;
   </script>
 </template>
