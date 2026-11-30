@@ -1,0 +1,27 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #dia-e0 { position:absolute; left:150px; top:320px; width:720px; text-align:center; font-family:'Inter',sans-serif;font-weight:700;font-size:50px;line-height:1.18;color:#d8d8d8;font-size:46px; }
+    #dia-e1 { position:absolute; left:150px; top:448px; width:720px; text-align:center; font-family:'Archivo Black',sans-serif;font-style:italic;font-size:58px;line-height:1.1;color:#fff;font-size:52px; }
+    #dia-e2 { position:absolute; left:150px; top:525px; width:720px; text-align:center; font-family:'Archivo Black',sans-serif;font-style:italic;font-size:100px;line-height:1.02;color:#e5141e;-webkit-text-stroke:4px #fff;paint-order:stroke fill;text-shadow:0 0 50px rgba(229,20,30,0.7);letter-spacing:-0.01em;font-size:84px; }
+    #dia-art { position:absolute; left:140px; top:840px; width:640px; height:400px; }
+  </style>
+  <div id="root" data-composition-id="dia" data-width="1080" data-height="1920">
+    <svg id="dia-art" class="clip" data-start="0" data-duration="6.91" viewBox="0 0 640 410" data-layout-ignore><line x1="40" y1="360" x2="610" y2="360" stroke="#6a6a6a" stroke-width="6"/><path class="curve" d="M50 330 C150 320 220 300 300 230 S420 60 470 70 S560 220 600 260" fill="none" stroke="#e5141e" stroke-width="16" stroke-linecap="round"/><circle class="peak" cx="470" cy="70" r="20" fill="#fff"/><text x="50" y="395" fill="#9c9c9c" font-family="Inter" font-weight="700" font-size="30">mañana</text><text x="420" y="395" fill="#fff" font-family="Inter" font-weight="900" font-size="30">16:00</text></svg>
+    <div id="dia-e0" class="clip" data-start="0.16" data-duration="6.75">Tu brillo cambia durante el día</div>
+    <div id="dia-e1" class="clip" data-start="2.86" data-duration="4.05">Mínimo: por la mañana</div>
+    <div id="dia-e2" class="clip" data-start="4.76" data-duration="2.15">MÁXIMO: 16:00</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#dia-art", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)" }, 0.48);
+    tl.fromTo("#dia-art", { y: 0 }, { y: -20, duration: 5.63, ease: "sine.inOut", immediateRender: false }, 0.98);
+    tl.fromTo("#dia-e0", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 0.18);
+    tl.fromTo("#dia-e1", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 2.88);
+    tl.fromTo("#dia-e2", { opacity: 0, scale: 1.9 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power4.in" }, 4.78);
+    tl.fromTo("#dia-art .curve", { strokeDasharray: 900, strokeDashoffset: 900 }, { strokeDashoffset: 0, duration: 3.5, ease: "power1.inOut" }, 1.18);
+    tl.fromTo("#dia-art .peak", { scale: 0, svgOrigin: "470 70" }, { scale: 1, svgOrigin: "470 70", duration: 0.35, ease: "back.out(3)" }, 4.78);
+    tl.to(["#dia-e0", "#dia-e1", "#dia-e2", "#dia-art"], { opacity: 0, y: -60, duration: 0.26, stagger: 0.015, ease: "power2.in" }, 6.61);
+    window.__timelines["dia"] = tl;
+  </script>
+</template>

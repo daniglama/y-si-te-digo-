@@ -1,0 +1,26 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #debil-e0 { position:absolute; left:150px; top:320px; width:720px; text-align:center; font-family:'Inter',sans-serif;font-weight:700;font-size:50px;line-height:1.18;color:#d8d8d8; }
+    #debil-e1 { position:absolute; left:150px; top:398px; width:720px; text-align:center; font-family:'Archivo Black',sans-serif;font-style:italic;font-size:100px;line-height:1.02;color:#e5141e;-webkit-text-stroke:4px #fff;paint-order:stroke fill;text-shadow:0 0 50px rgba(229,20,30,0.7);letter-spacing:-0.01em;font-size:92px; }
+    #debil-e2 { position:absolute; left:150px; top:511px; width:720px; text-align:center; font-family:'Archivo Black',sans-serif;font-style:italic;font-size:58px;line-height:1.1;color:#fff;font-size:50px; }
+    #debil-art { position:absolute; left:140px; top:840px; width:640px; height:400px; }
+  </style>
+  <div id="root" data-composition-id="debil" data-width="1080" data-height="1920">
+    <svg id="debil-art" class="clip" data-start="0" data-duration="4.45" viewBox="0 0 640 400" data-layout-ignore><path d="M120 200 Q320 40 520 200 Q320 360 120 200 Z" fill="none" stroke="#fff" stroke-width="22"/><circle cx="320" cy="200" r="70" fill="#fff"/><circle cx="320" cy="200" r="34" fill="#0a0a0a"/><line class="slash" x1="140" y1="340" x2="500" y2="60" stroke="#e5141e" stroke-width="30" stroke-linecap="round"/></svg>
+    <div id="debil-e0" class="clip" data-start="0.16" data-duration="4.29">Ese brillo es</div>
+    <div id="debil-e1" class="clip" data-start="1.06" data-duration="3.39">1.000 VECES</div>
+    <div id="debil-e2" class="clip" data-start="1.86" data-duration="2.59">más débil de lo que<br>tu ojo puede captar</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#debil-art", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)" }, 0.48);
+    tl.fromTo("#debil-art", { y: 0 }, { y: -20, duration: 3.17, ease: "sine.inOut", immediateRender: false }, 0.98);
+    tl.fromTo("#debil-e0", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 0.18);
+    tl.fromTo("#debil-e1", { opacity: 0, scale: 1.9 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power4.in" }, 1.08);
+    tl.fromTo("#debil-e2", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 1.88);
+    tl.fromTo("#debil-art .slash", { opacity: 0, scale: 0, svgOrigin: "320 200" }, { opacity: 1, scale: 1, svgOrigin: "320 200", duration: 0.35, ease: "back.out(2)" }, 1.98);
+    tl.to(["#debil-e0", "#debil-e1", "#debil-e2", "#debil-art"], { opacity: 0, y: -60, duration: 0.26, stagger: 0.015, ease: "power2.in" }, 4.15);
+    window.__timelines["debil"] = tl;
+  </script>
+</template>

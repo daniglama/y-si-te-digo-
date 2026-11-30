@@ -1,0 +1,23 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #luz-e0 { position:absolute; left:150px; top:320px; width:720px; text-align:center; font-family:'Inter',sans-serif;font-weight:700;font-size:50px;line-height:1.18;color:#d8d8d8; }
+    #luz-e1 { position:absolute; left:150px; top:398px; width:720px; text-align:center; font-family:'Archivo Black',sans-serif;font-style:italic;font-size:100px;line-height:1.02;color:#e5141e;-webkit-text-stroke:4px #fff;paint-order:stroke fill;text-shadow:0 0 50px rgba(229,20,30,0.7);letter-spacing:-0.01em;font-size:88px; }
+    #luz-art { position:absolute; left:140px; top:840px; width:640px; height:400px; }
+  </style>
+  <div id="root" data-composition-id="luz" data-width="1080" data-height="1920">
+    <svg id="luz-art" class="clip" data-start="0" data-duration="2.89" viewBox="0 0 640 400" data-layout-ignore><defs><radialGradient id="bg1"><stop offset="0" stop-color="#e5141e" stop-opacity="0.9"/><stop offset="1" stop-color="#e5141e" stop-opacity="0"/></radialGradient></defs><circle class="aura" cx="320" cy="200" r="200" fill="url(#bg1)" opacity="0.6"/><g transform="translate(320 220) scale(1.15)"><circle cx="0" cy="-120" r="42" fill="#fff"/><path d="M-70 -60 Q0 -85 70 -60 L85 60 L45 60 L40 140 L-40 140 L-45 60 L-85 60 Z" fill="#fff"/></g></svg>
+    <div id="luz-e0" class="clip" data-start="0.16" data-duration="2.73">No es una metáfora:</div>
+    <div id="luz-e1" class="clip" data-start="1.41" data-duration="1.48">EMITES LUZ<br>VISIBLE</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#luz-art", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)" }, 0.48);
+    tl.fromTo("#luz-art", { y: 0 }, { y: -20, duration: 1.61, ease: "sine.inOut", immediateRender: false }, 0.98);
+    tl.fromTo("#luz-e0", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 0.18);
+    tl.fromTo("#luz-e1", { opacity: 0, scale: 1.9 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power4.in" }, 1.43);
+    tl.fromTo("#luz-art .aura", { opacity: 0.2 }, { opacity: 0.9, duration: 0.6, yoyo: true, repeat: 3, ease: "sine.inOut" }, 1.38);
+    tl.to(["#luz-e0", "#luz-e1", "#luz-art"], { opacity: 0, y: -60, duration: 0.26, stagger: 0.015, ease: "power2.in" }, 2.59);
+    window.__timelines["luz"] = tl;
+  </script>
+</template>
