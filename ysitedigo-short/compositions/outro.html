@@ -100,7 +100,7 @@
     }
   </style>
   <div id="root" data-composition-id="outro" data-width="1080" data-height="1920">
-    <div id="out-logo" class="clip" data-start="0" data-duration="4" data-layout-allow-overlap>
+    <div id="out-logo" class="clip" data-start="0" data-duration="4.5" data-layout-allow-overlap>
       <div id="out-ring"></div>
       <svg id="out-bubble" viewBox="0 0 400 250" width="400" height="250">
         <g fill="none" stroke="#fff" stroke-width="12" stroke-linejoin="round">
@@ -120,9 +120,9 @@
         <svg width="32" height="32" viewBox="0 0 32 32"><polygon points="4,2 30,16 4,30" fill="#fff" /></svg>
       </div>
     </div>
-    <div id="out-cta" class="clip" data-start="0.5" data-duration="3.5">Descubre algo nuevo<br />cada semana</div>
-    <div id="out-btn" class="clip" data-start="0.9" data-duration="3.1">SUSCRÍBETE</div>
-    <div id="out-handle" class="clip" data-start="1.1" data-duration="2.9" data-var-text="handle">@Ysitedigo-world</div>
+    <div id="out-cta" class="clip" data-start="0.5" data-duration="4">Descubre algo nuevo<br />cada semana</div>
+    <div id="out-btn" class="clip" data-start="0.9" data-duration="3.6">SUSCRÍBETE</div>
+    <div id="out-handle" class="clip" data-start="1.1" data-duration="3.4" data-var-text="handle">@Ysitedigo-world</div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
@@ -134,7 +134,7 @@
     tl.fromTo("#out-btn", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.5)" }, 0.95);
     tl.fromTo("#out-btn", { scale: 1 }, { scale: 1.07, duration: 0.35, yoyo: true, repeat: 3, ease: "sine.inOut", immediateRender: false }, 1.6);
     tl.fromTo("#out-handle", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 1.15);
-    tl.fromTo("#out-ring", { rotation: 0 }, { rotation: 8, duration: 3, ease: "sine.inOut", immediateRender: false }, 0.5);
+    tl.fromTo("#out-ring", { rotation: 0 }, { rotation: 8, duration: 3.5, ease: "sine.inOut", immediateRender: false }, 0.5);
     window.__timelines["outro"] = tl;
   </script>
 </template>

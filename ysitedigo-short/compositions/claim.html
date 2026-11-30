@@ -61,7 +61,7 @@
     }
   </style>
   <div id="root" data-composition-id="claim" data-width="1080" data-height="1920">
-    <svg id="claim-moon" class="clip" data-start="0.9" data-duration="5.6" viewBox="0 0 440 440" data-layout-ignore>
+    <svg id="claim-moon" class="clip" data-start="0.9" data-duration="5.2" viewBox="0 0 440 440" data-layout-ignore>
       <defs>
         <radialGradient id="claim-moon-g" cx="40%" cy="35%" r="70%">
           <stop offset="0%" stop-color="#f4f4f4" />
@@ -77,7 +77,7 @@
         <circle cx="140" cy="300" r="26" />
       </g>
     </svg>
-    <svg id="claim-pyr" class="clip" data-start="3.9" data-duration="2.6" viewBox="0 0 620 440" data-layout-ignore>
+    <svg id="claim-pyr" class="clip" data-start="4.1" data-duration="2.0" viewBox="0 0 620 440" data-layout-ignore>
       <polygon points="310,20 600,420 20,420" fill="#2a0607" stroke="#e5141e" stroke-width="6" opacity="0.8" />
       <polygon points="310,20 600,420 380,420" fill="#e5141e" opacity="0.28" />
       <g stroke="#e5141e" stroke-width="3" opacity="0.45">
@@ -87,24 +87,24 @@
       </g>
     </svg>
 
-    <div id="claim-a" class="claim-small clip" data-start="0" data-duration="6.5">vivió más cerca de</div>
-    <div id="claim-moon-txt" class="claim-big clip" data-start="0.9" data-duration="5.6">LA LLEGADA<br />DEL HOMBRE<br />A LA LUNA</div>
-    <div id="claim-b" class="claim-small clip" data-start="2.9" data-duration="3.6">que de la construcción de</div>
-    <div id="claim-pyr-txt" class="claim-big clip" data-start="3.9" data-duration="2.6">LA GRAN<br />PIRÁMIDE</div>
-    <div id="claim-tag" class="clip" data-start="4.5" data-duration="2.0">de Guiza, Egipto</div>
+    <div id="claim-a" class="claim-small clip" data-start="0" data-duration="6.1">vivió más cerca de</div>
+    <div id="claim-moon-txt" class="claim-big clip" data-start="0.9" data-duration="5.2">LA LLEGADA<br />DEL HOMBRE<br />A LA LUNA</div>
+    <div id="claim-b" class="claim-small clip" data-start="3.0" data-duration="3.1">que de la construcción de</div>
+    <div id="claim-pyr-txt" class="claim-big clip" data-start="4.1" data-duration="2.0">LA GRAN<br />PIRÁMIDE</div>
+    <div id="claim-tag" class="clip" data-start="4.4" data-duration="1.7">de Guiza, Egipto</div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
     tl.fromTo("#claim-a", { opacity: 0, x: -50 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 0.1);
     tl.fromTo("#claim-moon", { opacity: 0, scale: 0.7, rotation: -20 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.8, ease: "power3.out" }, 0.95);
-    tl.fromTo("#claim-moon", { y: 0 }, { y: -30, duration: 4.6, ease: "sine.inOut", immediateRender: false }, 1.75);
+    tl.fromTo("#claim-moon", { y: 0 }, { y: -30, duration: 4.2, ease: "sine.inOut", immediateRender: false }, 1.75);
     tl.fromTo("#claim-moon-txt", { opacity: 0, y: 40, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.4, ease: "power4.out" }, 1.0);
-    tl.fromTo("#claim-b", { opacity: 0, x: -50 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 3.0);
-    tl.fromTo("#claim-pyr", { opacity: 0, y: 120 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 3.95);
-    tl.fromTo("#claim-pyr-txt", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.25, ease: "power4.in" }, 3.85);
-    tl.fromTo("#claim-pyr-txt", { x: 0 }, { x: 10, duration: 0.05, yoyo: true, repeat: 5, ease: "none", immediateRender: false }, 4.1);
-    tl.fromTo("#claim-tag", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.5)" }, 4.5);
-    tl.to(["#claim-a", "#claim-moon-txt", "#claim-b", "#claim-pyr-txt", "#claim-tag", "#claim-moon", "#claim-pyr"], { opacity: 0, x: -80, duration: 0.25, stagger: 0.02, ease: "power2.in" }, 6.1);
+    tl.fromTo("#claim-b", { opacity: 0, x: -50 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 3.1);
+    tl.fromTo("#claim-pyr", { opacity: 0, y: 120 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 4.15);
+    tl.fromTo("#claim-pyr-txt", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.25, ease: "power4.in" }, 4.2);
+    tl.fromTo("#claim-pyr-txt", { x: 0 }, { x: 10, duration: 0.05, yoyo: true, repeat: 5, ease: "none", immediateRender: false }, 4.45);
+    tl.fromTo("#claim-tag", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.5)" }, 4.45);
+    tl.to(["#claim-a", "#claim-moon-txt", "#claim-b", "#claim-pyr-txt", "#claim-tag", "#claim-moon", "#claim-pyr"], { opacity: 0, x: -80, duration: 0.25, stagger: 0.02, ease: "power2.in" }, 5.78);
     window.__timelines["claim"] = tl;
   </script>
 </template>
