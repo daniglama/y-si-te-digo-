@@ -1,0 +1,75 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #tw-a {
+      position: absolute;
+      left: 120px;
+      top: 380px;
+      width: 670px;
+      text-align: center;
+      font-family: "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 50px;
+      line-height: 1.2;
+      color: #fff;
+    }
+    #tw-big {
+      position: absolute;
+      left: 120px;
+      top: 560px;
+      width: 670px;
+      text-align: center;
+      font-family: "Archivo Black", sans-serif;
+      font-style: italic;
+      font-size: 112px;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: #e5141e;
+      -webkit-text-stroke: 5px #fff;
+      paint-order: stroke fill;
+      text-shadow: 0 0 60px rgba(229, 20, 30, 0.8);
+    }
+    #tw-flash {
+      position: absolute;
+      inset: 0;
+      background: #e5141e;
+      mix-blend-mode: screen;
+    }
+    #tw-c {
+      position: absolute;
+      left: 120px;
+      top: 760px;
+      width: 670px;
+      text-align: center;
+      font-family: "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 48px;
+      line-height: 1.25;
+      color: #d8d8d8;
+    }
+    #tw-c b {
+      color: #fff;
+      font-weight: 900;
+    }
+  </style>
+  <div id="root" data-composition-id="twist" data-width="1080" data-height="1920">
+    <div id="tw-flash" class="clip" data-start="1.2" data-duration="0.6" data-layout-ignore></div>
+    <div id="tw-a" class="clip" data-start="0" data-duration="5">Cuando nació Cleopatra,<br />las pirámides ya eran</div>
+    <div id="tw-big" class="clip" data-start="1.2" data-duration="3.8">ANTIGUAS</div>
+    <div id="tw-c" class="clip" data-start="2.3" data-duration="2.7">Tenían casi <b>2.500 años.</b><br />Para ella, eran <b>historia.</b></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#tw-a", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.1);
+    tl.fromTo("#tw-big", { opacity: 0, scale: 2.4 }, { opacity: 1, scale: 1, duration: 0.22, ease: "power4.in" }, 1.03);
+    tl.fromTo("#tw-big", { y: 0 }, { y: 8, duration: 0.04, yoyo: true, repeat: 5, ease: "none", immediateRender: false }, 1.25);
+    tl.fromTo("#tw-big", { scale: 1 }, { scale: 1.06, duration: 3.3, ease: "sine.out", immediateRender: false }, 1.5);
+    tl.fromTo("#tw-flash", { opacity: 0.55 }, { opacity: 0, duration: 0.5, ease: "power2.out" }, 1.25);
+    tl.fromTo("#tw-c", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 2.35);
+    tl.to(["#tw-a", "#tw-big", "#tw-c"], { opacity: 0, y: -60, duration: 0.25, stagger: 0.03, ease: "power2.in" }, 4.6);
+    window.__timelines["twist"] = tl;
+  </script>
+</template>

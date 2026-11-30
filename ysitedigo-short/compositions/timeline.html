@@ -1,0 +1,140 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #tl-axis-bg,
+    #tl-axis,
+    #tl-seg1,
+    #tl-seg2 {
+      position: absolute;
+      left: 152px;
+      width: 16px;
+      border-radius: 8px;
+      transform-origin: 50% 0%;
+    }
+    #tl-axis-bg { top: 380px; height: 800px; background: rgba(255, 255, 255, 0.08); }
+    #tl-axis { top: 380px; height: 800px; background: #bdbdbd; }
+    #tl-seg1 { top: 380px; height: 440px; background: #e5141e; box-shadow: 0 0 30px rgba(229, 20, 30, 0.9); }
+    #tl-seg2 { top: 820px; height: 360px; background: #fff; box-shadow: 0 0 30px rgba(255, 255, 255, 0.8); }
+    .tl-dot {
+      position: absolute;
+      left: 130px;
+      width: 60px;
+      height: 60px;
+      margin-top: -30px;
+      border-radius: 50%;
+      background: #0a0a0a;
+      border: 10px solid #fff;
+    }
+    #tl-dot1 { top: 380px; }
+    #tl-dot2 { top: 820px; border-color: #e5141e; background: #fff; }
+    #tl-dot3 { top: 1180px; }
+    .tl-label {
+      position: absolute;
+      left: 215px;
+      width: 565px;
+      margin-top: -62px;
+    }
+    #tl-lab1 { top: 380px; }
+    #tl-lab2 { top: 820px; }
+    #tl-lab3 { top: 1180px; }
+    .tl-name {
+      font-family: "Archivo Black", sans-serif;
+      font-style: italic;
+      font-size: 48px;
+      line-height: 1.05;
+      color: #fff;
+    }
+    .tl-year {
+      font-family: "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 38px;
+      color: #9c9c9c;
+    }
+    #tl-lab2 .tl-name { color: #e5141e; }
+    .tl-span {
+      position: absolute;
+      left: 215px;
+      padding: 10px 26px 14px;
+      border-radius: 18px;
+      font-family: "Inter", sans-serif;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    #tl-span1 { top: 548px; background: #e5141e; color: #fff; }
+    #tl-span2 { top: 950px; background: #fff; color: #0a0a0a; }
+    .tl-num { font-size: 66px; letter-spacing: -0.02em; }
+    .tl-unit { font-size: 40px; margin-left: 10px; }
+  </style>
+  <div id="root" data-composition-id="timeline" data-width="1080" data-height="1920">
+    <div id="tl-axis-bg" class="clip" data-start="0" data-duration="10" data-layout-ignore></div>
+    <div id="tl-track" class="clip" data-start="0" data-duration="10" data-layout-ignore>
+      <div id="tl-axis"></div>
+      <div id="tl-seg1"></div>
+      <div id="tl-seg2"></div>
+      <div id="tl-dot1" class="tl-dot"></div>
+      <div id="tl-dot2" class="tl-dot"></div>
+      <div id="tl-dot3" class="tl-dot"></div>
+    </div>
+
+    <div id="tl-lab1" class="tl-label clip" data-start="1.2" data-duration="8.8">
+      <div class="tl-name">Gran Pirámide</div>
+      <div class="tl-year">hacia el 2560 a.C.</div>
+    </div>
+    <div id="tl-lab2" class="tl-label clip" data-start="2.0" data-duration="8">
+      <div class="tl-name">Nace Cleopatra</div>
+      <div class="tl-year">69 a.C.</div>
+    </div>
+    <div id="tl-lab3" class="tl-label clip" data-start="2.8" data-duration="7.2">
+      <div class="tl-name">Llegada a la Luna</div>
+      <div class="tl-year">1969 d.C.</div>
+    </div>
+
+    <div id="tl-span1" class="tl-span clip" data-start="4.0" data-duration="6">
+      <span id="tl-n1" class="tl-num">2.491</span> <span class="tl-unit">años</span>
+    </div>
+    <div id="tl-span2" class="tl-span clip" data-start="5.8" data-duration="4.2">
+      <span id="tl-n2" class="tl-num">2.038</span> <span class="tl-unit">años</span>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const fmt = (v) => String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    const n1 = document.querySelector("#tl-n1");
+    const n2 = document.querySelector("#tl-n2");
+
+    tl.fromTo("#tl-axis-bg", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.1);
+    // El eje se dibuja de arriba abajo y cada hito aparece cuando la línea llega a él
+    tl.fromTo("#tl-axis", { scaleY: 0 }, { scaleY: 0.55, duration: 0.8, ease: "power1.inOut" }, 1.25);
+    tl.to("#tl-axis", { scaleY: 1, duration: 0.8, ease: "power1.inOut" }, 2.05);
+    tl.fromTo("#tl-seg1", { scaleY: 0 }, { scaleY: 0, duration: 0.01 }, 0);
+    tl.fromTo("#tl-seg2", { scaleY: 0 }, { scaleY: 0, duration: 0.01 }, 0);
+    [["#tl-dot1", "#tl-lab1", 1.25], ["#tl-dot2", "#tl-lab2", 2.05], ["#tl-dot3", "#tl-lab3", 2.85]].forEach(([d, l, t]) => {
+      tl.fromTo(d, { scale: 0 }, { scale: 1, duration: 0.35, ease: "back.out(3)" }, t);
+      tl.fromTo(l, { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, t);
+    });
+
+    // Tramo 1: Pirámide → Cleopatra
+    tl.to("#tl-seg1", { scaleY: 1, duration: 1.1, ease: "power2.inOut" }, 4.05);
+    tl.fromTo("#tl-span1", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.5)" }, 4.05);
+    const c1 = { v: 0 };
+    tl.fromTo(c1, { v: 0 }, { v: 2491, duration: 1.1, ease: "power2.out", onUpdate: () => (n1.textContent = fmt(c1.v)) }, 4.05);
+
+    // Tramo 2: Cleopatra → Luna
+    tl.to("#tl-seg2", { scaleY: 1, duration: 1.0, ease: "power2.inOut" }, 5.85);
+    tl.fromTo("#tl-span2", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.5)" }, 5.85);
+    const c2 = { v: 0 };
+    tl.fromTo(c2, { v: 0 }, { v: 2038, duration: 1.0, immediateRender: false, ease: "power2.out", onUpdate: () => (n2.textContent = fmt(c2.v)) }, 5.85);
+
+    // Comparación: el tramo más corto gana
+    tl.to("#tl-span1", { opacity: 0.45, duration: 0.4 }, 7.4);
+    tl.to("#tl-span2", { scale: 1.18, duration: 0.4, ease: "back.out(2)" }, 7.4);
+    tl.to("#tl-dot2", { scale: 1.35, duration: 0.4, ease: "back.out(2)" }, 7.4);
+
+    // Salida
+    tl.to(["#tl-lab1", "#tl-lab2", "#tl-lab3", "#tl-span1", "#tl-span2", "#tl-track", "#tl-axis-bg"], { opacity: 0, duration: 0.3, stagger: 0.02, ease: "power2.in" }, 9.6);
+    window.__timelines["timeline"] = tl;
+  </script>
+</template>
