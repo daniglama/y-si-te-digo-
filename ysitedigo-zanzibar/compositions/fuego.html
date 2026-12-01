@@ -1,0 +1,30 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #fuego-e0 { position:absolute; left:150px; top:320px; width:720px; text-align:center; font-family:'Inter',sans-serif;font-weight:700;font-size:50px;line-height:1.18;color:#d8d8d8;font-size:50px; }
+    #fuego-e1 { position:absolute; left:150px; top:405px; width:720px; text-align:center; font-family:'Archivo Black',sans-serif;font-style:italic;font-size:100px;line-height:1.02;color:#e5141e;-webkit-text-stroke:4px #fff;paint-order:stroke fill;text-shadow:0 0 50px rgba(229,20,30,0.7);letter-spacing:-0.01em;font-size:100px; }
+    #fuego-e2 { position:absolute; left:150px; top:533px; width:720px; text-align:center; font-family:'Archivo Black',sans-serif;font-style:italic;font-size:58px;line-height:1.1;color:#fff;font-size:58px; }
+    #fuego-e3 { position:absolute; left:190px; top:686px; width:640px; padding:14px 18px 20px; border-radius:20px; background:#fff; text-align:center; font-family:'Inter',sans-serif;font-weight:900;font-size:42px;line-height:1.3;color:#0a0a0a;font-size:42px; }
+    #fuego-art { position:absolute; left:140px; top:900px; width:640px; height:340px; }
+  </style>
+  <div id="root" data-composition-id="fuego" data-width="1080" data-height="1920">
+    <svg id="fuego-art" class="clip" data-start="0" data-duration="8.02" viewBox="0 0 640 400" data-layout-ignore><path d="M0 360 Q40 340 80 360 T160 360 T240 360 T320 360 T400 360 T480 360 T560 360 T640 360" fill="none" stroke="#e5141e" stroke-width="8"/><path d="M90 270 L540 270 L490 340 L140 340 Z" fill="#fff"/><rect x="210" y="210" width="190" height="60" rx="6" fill="#fff"/><rect x="250" y="140" width="34" height="70" fill="#fff"/><rect x="315" y="140" width="34" height="70" fill="#fff"/><line x1="390" y1="240" x2="510" y2="200" stroke="#fff" stroke-width="20" stroke-linecap="round"/><circle class="flash" cx="545" cy="188" r="34" fill="#e5141e"/><circle class="smoke" cx="590" cy="150" r="30" fill="#7a7a7a"/><circle class="smoke" cx="610" cy="110" r="22" fill="#7a7a7a"/></svg>
+    <div id="fuego-e0" class="clip" data-start="0.18" data-duration="7.84">A las</div>
+    <div id="fuego-e1" class="clip" data-start="1.12" data-duration="6.90">9:02</div>
+    <div id="fuego-e2" class="clip" data-start="2.77" data-duration="5.25">¡fuego contra<br>el palacio!</div>
+    <div id="fuego-e3" class="clip" data-start="5.31" data-duration="2.71">9:40 · todo había terminado</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#fuego-art", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)" }, 0.3);
+    tl.fromTo("#fuego-art", { y: 0 }, { y: -20, duration: 6.82, ease: "sine.inOut", immediateRender: false }, 0.8);
+    tl.fromTo("#fuego-e0", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 0.20);
+    tl.fromTo("#fuego-e1", { opacity: 0, scale: 1.9 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power4.in" }, 1.14);
+    tl.fromTo("#fuego-e2", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 2.79);
+    tl.fromTo("#fuego-e3", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.5)" }, 5.33);
+    tl.fromTo("#fuego-art .flash", { scale: 0, svgOrigin: "545 188" }, { scale: 1.4, svgOrigin: "545 188", duration: 0.25, yoyo: true, repeat: 3, ease: "power2.out" }, 2.77);
+    tl.fromTo("#fuego-art .smoke", { opacity: 0, y: 20 }, { opacity: 1, y: -10, duration: 0.8, stagger: 0.15, ease: "power2.out" }, 3.00);
+    tl.to(["#fuego-e0", "#fuego-e1", "#fuego-e2", "#fuego-e3", "#fuego-art"], { opacity: 0, y: -60, duration: 0.26, stagger: 0.015, ease: "power2.in" }, 7.72);
+    window.__timelines["fuego"] = tl;
+  </script>
+</template>

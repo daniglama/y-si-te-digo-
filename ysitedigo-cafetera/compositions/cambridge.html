@@ -1,0 +1,25 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #cambridge-e0 { position:absolute; left:150px; top:320px; width:720px; text-align:center; font-family:'Archivo Black',sans-serif;font-style:italic;font-size:100px;line-height:1.02;color:#e5141e;-webkit-text-stroke:4px #fff;paint-order:stroke fill;text-shadow:0 0 50px rgba(229,20,30,0.7);letter-spacing:-0.01em;font-size:100px; }
+    #cambridge-e1 { position:absolute; left:150px; top:448px; width:720px; text-align:center; font-family:'Inter',sans-serif;font-weight:700;font-size:50px;line-height:1.18;color:#d8d8d8;font-size:50px; }
+    #cambridge-e2 { position:absolute; left:150px; top:533px; width:720px; text-align:center; font-family:'Archivo Black',sans-serif;font-style:italic;font-size:58px;line-height:1.1;color:#fff;font-size:58px; }
+    #cambridge-art { position:absolute; left:140px; top:840px; width:640px; height:400px; }
+  </style>
+  <div id="root" data-composition-id="cambridge" data-width="1080" data-height="1920">
+    <svg id="cambridge-art" class="clip" data-start="0" data-duration="5.43" viewBox="0 0 640 400" data-layout-ignore><polygon points="140,140 320,50 500,140" fill="#fff"/><rect x="150" y="150" width="340" height="20" fill="#fff"/><g fill="#fff"><rect x="170" y="180" width="34" height="150"/><rect x="243" y="180" width="34" height="150"/><rect x="316" y="180" width="34" height="150"/><rect x="389" y="180" width="34" height="150"/><rect x="452" y="180" width="34" height="150"/></g><rect x="130" y="335" width="380" height="30" fill="#e5141e"/></svg>
+    <div id="cambridge-e0" class="clip" data-start="0.41" data-duration="5.02">1991</div>
+    <div id="cambridge-e1" class="clip" data-start="2.51" data-duration="2.92">laboratorio de informática</div>
+    <div id="cambridge-e2" class="clip" data-start="3.68" data-duration="1.75">Universidad<br>de Cambridge</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#cambridge-art", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)" }, 0.3);
+    tl.fromTo("#cambridge-art", { y: 0 }, { y: -20, duration: 4.23, ease: "sine.inOut", immediateRender: false }, 0.8);
+    tl.fromTo("#cambridge-e0", { opacity: 0, scale: 1.9 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power4.in" }, 0.43);
+    tl.fromTo("#cambridge-e1", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 2.53);
+    tl.fromTo("#cambridge-e2", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 3.70);
+    tl.to(["#cambridge-e0", "#cambridge-e1", "#cambridge-e2", "#cambridge-art"], { opacity: 0, y: -60, duration: 0.26, stagger: 0.015, ease: "power2.in" }, 5.13);
+    window.__timelines["cambridge"] = tl;
+  </script>
+</template>

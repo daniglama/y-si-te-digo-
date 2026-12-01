@@ -1,0 +1,16 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #giro-e0 { position:absolute; left:150px; top:640px; width:720px; text-align:center; font-family:'Archivo Black',sans-serif;font-style:italic;font-size:100px;line-height:1.02;color:#e5141e;-webkit-text-stroke:4px #fff;paint-order:stroke fill;text-shadow:0 0 50px rgba(229,20,30,0.7);letter-spacing:-0.01em; }
+  </style>
+  <div id="root" data-composition-id="giro" data-width="1080" data-height="1920">
+
+    <div id="giro-e0" class="clip" data-start="0.16" data-duration="1.84">PERO HAY<br>ALGO MÁS...</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#giro-e0", { opacity: 0, scale: 1.9 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power4.in" }, 0.18);
+    tl.to(["#giro-e0"], { opacity: 0, y: -60, duration: 0.26, stagger: 0.015, ease: "power2.in" }, 1.70);
+    window.__timelines["giro"] = tl;
+  </script>
+</template>

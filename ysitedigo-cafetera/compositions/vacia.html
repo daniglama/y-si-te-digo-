@@ -1,0 +1,26 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #vacia-e0 { position:absolute; left:150px; top:320px; width:720px; text-align:center; font-family:'Inter',sans-serif;font-weight:700;font-size:50px;line-height:1.18;color:#d8d8d8;font-size:50px; }
+    #vacia-e1 { position:absolute; left:150px; top:464px; width:720px; text-align:center; font-family:'Archivo Black',sans-serif;font-style:italic;font-size:58px;line-height:1.1;color:#fff;font-size:58px; }
+    #vacia-e2 { position:absolute; left:150px; top:553px; width:720px; text-align:center; font-family:'Archivo Black',sans-serif;font-style:italic;font-size:100px;line-height:1.02;color:#e5141e;-webkit-text-stroke:4px #fff;paint-order:stroke fill;text-shadow:0 0 50px rgba(229,20,30,0.7);letter-spacing:-0.01em;font-size:100px; }
+    #vacia-art { position:absolute; left:140px; top:840px; width:640px; height:400px; }
+  </style>
+  <div id="root" data-composition-id="vacia" data-width="1080" data-height="1920">
+    <svg id="vacia-art" class="clip" data-start="0" data-duration="4.73" viewBox="0 0 640 400" data-layout-ignore><path d="M250 120 L390 120 L420 330 Q420 350 400 350 L240 350 Q220 350 220 330 Z" fill="none" stroke="#fff" stroke-width="16" stroke-linejoin="round"/><rect x="235" y="90" width="170" height="34" rx="10" fill="#fff"/><path d="M405 160 Q470 170 460 240 Q455 290 412 300" fill="none" stroke="#fff" stroke-width="16"/><path d="M250 120 L215 150" stroke="#fff" stroke-width="16" stroke-linecap="round"/><g class="x" stroke="#e5141e" stroke-width="22" stroke-linecap="round"><line x1="270" y1="190" x2="370" y2="290"/><line x1="370" y1="190" x2="270" y2="290"/></g></svg>
+    <div id="vacia-e0" class="clip" data-start="0.18" data-duration="4.55">Hartos de bajar<br>desde otras plantas...</div>
+    <div id="vacia-e1" class="clip" data-start="2.66" data-duration="2.07">y encontrarla</div>
+    <div id="vacia-e2" class="clip" data-start="3.58" data-duration="1.15">VACÍA</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#vacia-art", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)" }, 0.3);
+    tl.fromTo("#vacia-art", { y: 0 }, { y: -20, duration: 3.53, ease: "sine.inOut", immediateRender: false }, 0.8);
+    tl.fromTo("#vacia-e0", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 0.20);
+    tl.fromTo("#vacia-e1", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 2.68);
+    tl.fromTo("#vacia-e2", { opacity: 0, scale: 1.9 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power4.in" }, 3.60);
+    tl.fromTo("#vacia-art .x", { scale: 0, svgOrigin: "320 240" }, { scale: 1, svgOrigin: "320 240", duration: 0.35, ease: "back.out(2.5)" }, 3.58);
+    tl.to(["#vacia-e0", "#vacia-e1", "#vacia-e2", "#vacia-art"], { opacity: 0, y: -60, duration: 0.26, stagger: 0.015, ease: "power2.in" }, 4.43);
+    window.__timelines["vacia"] = tl;
+  </script>
+</template>

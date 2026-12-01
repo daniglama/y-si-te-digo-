@@ -1,0 +1,26 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #presion-e0 { position:absolute; left:150px; top:320px; width:720px; text-align:center; font-family:'Inter',sans-serif;font-weight:700;font-size:50px;line-height:1.18;color:#d8d8d8;font-size:50px; }
+    #presion-e1 { position:absolute; left:150px; top:464px; width:720px; text-align:center; font-family:'Archivo Black',sans-serif;font-style:italic;font-size:58px;line-height:1.1;color:#fff;font-size:58px; }
+    #presion-e2 { position:absolute; left:150px; top:617px; width:720px; text-align:center; font-family:'Archivo Black',sans-serif;font-style:italic;font-size:100px;line-height:1.02;color:#e5141e;-webkit-text-stroke:4px #fff;paint-order:stroke fill;text-shadow:0 0 50px rgba(229,20,30,0.7);letter-spacing:-0.01em;font-size:84px; }
+    #presion-art { position:absolute; left:140px; top:840px; width:640px; height:400px; }
+  </style>
+  <div id="root" data-composition-id="presion" data-width="1080" data-height="1920">
+    <svg id="presion-art" class="clip" data-start="0" data-duration="6.09" viewBox="0 0 640 400" data-layout-ignore><path d="M140 300 A180 180 0 0 1 500 300" fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round"/><path d="M420 160 A180 180 0 0 1 500 300" fill="none" stroke="#e5141e" stroke-width="26" stroke-linecap="round"/><line class="needle" x1="320" y1="300" x2="190" y2="210" stroke="#e5141e" stroke-width="16" stroke-linecap="round"/><circle cx="320" cy="300" r="24" fill="#fff"/></svg>
+    <div id="presion-e0" class="clip" data-start="0.18" data-duration="5.91">La hemocianina<br>es menos eficaz</div>
+    <div id="presion-e1" class="clip" data-start="2.42" data-duration="3.67">necesita<br>más presión...</div>
+    <div id="presion-e2" class="clip" data-start="4.55" data-duration="1.54">+ CORAZONES</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#presion-art", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)" }, 0.3);
+    tl.fromTo("#presion-art", { y: 0 }, { y: -20, duration: 4.89, ease: "sine.inOut", immediateRender: false }, 0.8);
+    tl.fromTo("#presion-e0", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 0.20);
+    tl.fromTo("#presion-e1", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 2.44);
+    tl.fromTo("#presion-e2", { opacity: 0, scale: 1.9 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power4.in" }, 4.57);
+    tl.fromTo("#presion-art .needle", { rotation: 0, svgOrigin: "320 300" }, { rotation: 125, svgOrigin: "320 300", duration: 1.2, ease: "power2.inOut" }, 2.42);
+    tl.to(["#presion-e0", "#presion-e1", "#presion-e2", "#presion-art"], { opacity: 0, y: -60, duration: 0.26, stagger: 0.015, ease: "power2.in" }, 5.79);
+    window.__timelines["presion"] = tl;
+  </script>
+</template>

@@ -1,0 +1,47 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #hook-bubble-wrap { position: absolute; left: 160px; top: 300px; width: 760px; height: 470px; }
+    #hook-bubble { position: absolute; inset: 0; }
+    #hook-bubble-text { position: absolute; left: 0; top: 70px; width: 760px; text-align: center; font-family: "Archivo Black", sans-serif; font-style: italic; line-height: 0.92; letter-spacing: -0.02em; }
+    #hook-l1 { display: block; color: #fff; font-size: 112px; }
+    #hook-l2 { display: block; color: #e5141e; font-size: 150px; -webkit-text-stroke: 5px #fff; paint-order: stroke fill; text-shadow: 0 0 40px rgba(229, 20, 30, 0.65); }
+    #hook-rays { position: absolute; left: 880px; top: 330px; width: 150px; height: 200px; }
+    #hook-sub { position: absolute; left: 140px; top: 800px; width: 740px; text-align: center; }
+    #hook-icon { display: block; margin: 0 auto 22px; width: 220px; height: 160px; }
+    #hook-que { font-family: "Inter", sans-serif; font-weight: 700; font-size: 52px; line-height: 1.15; color: #fff; }
+    #hook-name { margin-top: 8px; font-family: "Archivo Black", sans-serif; font-style: italic; font-size: 84px; line-height: 1; color: #fff; letter-spacing: -0.02em; text-shadow: 0 0 30px rgba(229, 20, 30, 0.8), 0 6px 0 #e5141e; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hook-bubble-wrap" class="clip" data-start="0" data-duration="5.27" data-layout-allow-overlap>
+      <svg id="hook-bubble" viewBox="0 0 760 470" width="760" height="470">
+        <g fill="none" stroke="#e5141e" stroke-width="40" stroke-linejoin="round"><ellipse cx="380" cy="210" rx="335" ry="180" /><path d="M150 330 L95 450 L270 370 Z" /></g>
+        <g fill="none" stroke="#fff" stroke-width="24" stroke-linejoin="round"><ellipse cx="380" cy="210" rx="335" ry="180" /><path d="M150 330 L95 450 L270 370 Z" /></g>
+        <g fill="#0a0a0a"><ellipse cx="380" cy="210" rx="335" ry="180" /><path d="M150 330 L95 450 L270 370 Z" /></g>
+      </svg>
+      <div id="hook-bubble-text"><span id="hook-l1">¿Y si te</span><span id="hook-l2">digo...?</span></div>
+    </div>
+    <svg id="hook-rays" class="clip" data-start="0" data-duration="5.27" viewBox="0 0 150 200" data-layout-ignore>
+      <g stroke="#fff" stroke-width="12" stroke-linecap="round">
+        <line id="hook-ray1" x1="20" y1="60" x2="95" y2="20" /><line id="hook-ray2" x1="30" y1="105" x2="125" y2="100" /><line id="hook-ray3" x1="20" y1="150" x2="95" y2="185" />
+      </g>
+    </svg>
+    <div id="hook-sub" class="clip" data-start="1.2" data-duration="4.07">
+      <svg id="hook-icon" viewBox="0 0 220 160"><g transform="translate(110 80)"><rect x="-70" y="-6" width="120" height="34" rx="12" fill="#fff" transform="rotate(-18)"/><circle cx="-40" cy="40" r="30" fill="#e5141e"/><circle cx="40" cy="40" r="30" fill="#e5141e"/><circle cx="85" cy="-40" r="14" fill="#fff"/><circle cx="100" cy="-62" r="9" fill="#fff"/></g></svg>
+      <div id="hook-que">que la guerra más corta<br>de la historia</div>
+      <div id="hook-name">¡DURÓ 38 MIN!</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#hook-bubble", { scale: 1.12, rotation: -3 }, { scale: 1, rotation: 0, duration: 0.5, ease: "back.out(2.2)" }, 0);
+    tl.fromTo("#hook-bubble-text", { scale: 1.12 }, { scale: 1, duration: 0.5, ease: "back.out(2.2)" }, 0);
+    tl.fromTo(["#hook-ray1", "#hook-ray2", "#hook-ray3"], { opacity: 0.2, x: -20 }, { opacity: 1, x: 0, duration: 0.3, stagger: 0.06, ease: "power3.out" }, 0.1);
+    tl.fromTo("#hook-icon", { opacity: 0, y: 40, scale: 0.6 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(2)" }, 1.25);
+    tl.fromTo("#hook-que", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 1.35);
+    tl.fromTo("#hook-name", { opacity: 0, scale: 1.5, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.35, ease: "power4.out" }, 1.75);
+    tl.fromTo("#hook-bubble-wrap", { y: 0 }, { y: -18, duration: 4.47, ease: "sine.inOut" }, 0.5);
+    tl.to(["#hook-bubble", "#hook-bubble-text", "#hook-icon", "#hook-que", "#hook-name"], { opacity: 0, y: -60, duration: 0.25, stagger: 0.02, ease: "power2.in" }, 4.97);
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

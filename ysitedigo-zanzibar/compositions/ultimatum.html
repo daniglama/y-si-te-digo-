@@ -1,0 +1,28 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #ultimatum-e0 { position:absolute; left:150px; top:320px; width:720px; text-align:center; font-family:'Inter',sans-serif;font-weight:700;font-size:50px;line-height:1.18;color:#d8d8d8;font-size:50px; }
+    #ultimatum-e1 { position:absolute; left:150px; top:405px; width:720px; text-align:center; font-family:'Archivo Black',sans-serif;font-style:italic;font-size:58px;line-height:1.1;color:#fff;font-size:58px; }
+    #ultimatum-e2 { position:absolute; left:150px; top:558px; width:720px; text-align:center; font-family:'Archivo Black',sans-serif;font-style:italic;font-size:100px;line-height:1.02;color:#e5141e;-webkit-text-stroke:4px #fff;paint-order:stroke fill;text-shadow:0 0 50px rgba(229,20,30,0.7);letter-spacing:-0.01em;font-size:100px; }
+    #ultimatum-e3 { position:absolute; left:190px; top:686px; width:640px; padding:14px 18px 20px; border-radius:20px; background:#fff; text-align:center; font-family:'Inter',sans-serif;font-weight:900;font-size:42px;line-height:1.3;color:#0a0a0a;font-size:42px; }
+    #ultimatum-art { position:absolute; left:140px; top:900px; width:640px; height:340px; }
+  </style>
+  <div id="root" data-composition-id="ultimatum" data-width="1080" data-height="1920">
+    <svg id="ultimatum-art" class="clip" data-start="0" data-duration="8.35" viewBox="0 0 640 400" data-layout-ignore><circle cx="320" cy="190" r="160" fill="#fff" stroke="#e5141e" stroke-width="20"/><g fill="#0a0a0a"><rect x="314" y="46" width="12" height="30"/><rect x="314" y="304" width="12" height="30"/><rect x="176" y="184" width="30" height="12"/><rect x="434" y="184" width="30" height="12"/></g><line x1="320" y1="190" x2="220" y2="190" stroke="#0a0a0a" stroke-width="20" stroke-linecap="round"/><line x1="320" y1="190" x2="320" y2="70" stroke="#0a0a0a" stroke-width="12" stroke-linecap="round"/><circle cx="320" cy="190" r="16" fill="#e5141e"/></svg>
+    <div id="ultimatum-e0" class="clip" data-start="0.18" data-duration="8.17">Ultimátum británico:</div>
+    <div id="ultimatum-e1" class="clip" data-start="2.22" data-duration="6.13">abandonar el palacio<br>antes de las</div>
+    <div id="ultimatum-e2" class="clip" data-start="4.95" data-duration="3.40">9:00</div>
+    <div id="ultimatum-e3" class="clip" data-start="6.30" data-duration="2.05">Jálid no se rindió</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#ultimatum-art", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)" }, 0.3);
+    tl.fromTo("#ultimatum-art", { y: 0 }, { y: -20, duration: 7.15, ease: "sine.inOut", immediateRender: false }, 0.8);
+    tl.fromTo("#ultimatum-e0", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 0.20);
+    tl.fromTo("#ultimatum-e1", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 2.24);
+    tl.fromTo("#ultimatum-e2", { opacity: 0, scale: 1.9 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power4.in" }, 4.97);
+    tl.fromTo("#ultimatum-e3", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.5)" }, 6.32);
+    tl.to(["#ultimatum-e0", "#ultimatum-e1", "#ultimatum-e2", "#ultimatum-e3", "#ultimatum-art"], { opacity: 0, y: -60, duration: 0.26, stagger: 0.015, ease: "power2.in" }, 8.05);
+    window.__timelines["ultimatum"] = tl;
+  </script>
+</template>
