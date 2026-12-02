@@ -1,0 +1,26 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #musgo-e0 { position:absolute; left:150px; top:320px; width:720px; text-align:center; font-family:'Archivo Black',sans-serif;font-style:italic;line-height:1.1;color:#fff;font-size:58px; }
+    #musgo-e1 { position:absolute; left:150px; top:473px; width:720px; text-align:center; font-family:'Archivo Black',sans-serif;font-style:italic;line-height:1.02;color:#e5141e;-webkit-text-stroke:4px #fff;paint-order:stroke fill;text-shadow:0 0 50px rgba(229,20,30,0.7);letter-spacing:-0.01em;font-size:86px; }
+    #musgo-e2 { position:absolute; left:190px; top:675px; width:640px; padding:14px 18px 20px; border-radius:20px; background:#fff; text-align:center; font-family:'Inter',sans-serif;font-weight:900;line-height:1.3;color:#0a0a0a;font-size:40px; }
+    #musgo-art { position:absolute; left:140px; top:850px; width:640px; height:400px; }
+  </style>
+  <div id="root" data-composition-id="musgo" data-width="1080" data-height="1920">
+    <svg id="musgo-art" class="clip" data-start="0" data-duration="5.56" viewBox="0 0 640 400" data-layout-ignore><line x1="40" y1="330" x2="600" y2="330" stroke="#8a5a2b" stroke-width="14" stroke-linecap="round"/><g class="br"><path d="M80 330 Q74 300 84 280" fill="none" stroke="#4cc552" stroke-width="7" stroke-linecap="round"/><ellipse cx="86" cy="278" rx="10" ry="6" fill="#4cc552"/></g><g class="br"><path d="M135 330 Q129 300 139 280" fill="none" stroke="#4cc552" stroke-width="7" stroke-linecap="round"/><ellipse cx="141" cy="278" rx="10" ry="6" fill="#4cc552"/></g><g class="br"><path d="M190 330 Q184 300 194 280" fill="none" stroke="#4cc552" stroke-width="7" stroke-linecap="round"/><ellipse cx="196" cy="278" rx="10" ry="6" fill="#4cc552"/></g><g class="br"><path d="M245 330 Q239 300 249 280" fill="none" stroke="#4cc552" stroke-width="7" stroke-linecap="round"/><ellipse cx="251" cy="278" rx="10" ry="6" fill="#4cc552"/></g><g class="br"><path d="M300 330 Q294 300 304 280" fill="none" stroke="#4cc552" stroke-width="7" stroke-linecap="round"/><ellipse cx="306" cy="278" rx="10" ry="6" fill="#4cc552"/></g><g class="br"><path d="M355 330 Q349 300 359 280" fill="none" stroke="#4cc552" stroke-width="7" stroke-linecap="round"/><ellipse cx="361" cy="278" rx="10" ry="6" fill="#4cc552"/></g><g class="br"><path d="M410 330 Q404 300 414 280" fill="none" stroke="#4cc552" stroke-width="7" stroke-linecap="round"/><ellipse cx="416" cy="278" rx="10" ry="6" fill="#4cc552"/></g><g class="br"><path d="M465 330 Q459 300 469 280" fill="none" stroke="#4cc552" stroke-width="7" stroke-linecap="round"/><ellipse cx="471" cy="278" rx="10" ry="6" fill="#4cc552"/></g><g class="br"><path d="M520 330 Q514 300 524 280" fill="none" stroke="#4cc552" stroke-width="7" stroke-linecap="round"/><ellipse cx="526" cy="278" rx="10" ry="6" fill="#4cc552"/></g><g class="br"><path d="M575 330 Q569 300 579 280" fill="none" stroke="#4cc552" stroke-width="7" stroke-linecap="round"/><ellipse cx="581" cy="278" rx="10" ry="6" fill="#4cc552"/></g></svg>
+    <div id="musgo-e0" class="clip" data-start="0.20" data-duration="5.36">en tierra solo había</div>
+    <div id="musgo-e1" class="clip" data-start="2.43" data-duration="3.13">PLANTAS<br>DIMINUTAS</div>
+    <div id="musgo-e2" class="clip" data-start="3.66" data-duration="1.90">de pocos centímetros</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#musgo-art", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)" }, 0.3);
+    tl.fromTo("#musgo-art", { y: 0 }, { y: -20, duration: 4.36, ease: "sine.inOut", immediateRender: false }, 0.8);
+    tl.fromTo("#musgo-e0", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 0.22);
+    tl.fromTo("#musgo-e1", { opacity: 0, scale: 1.9 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power4.in" }, 2.45);
+    tl.fromTo("#musgo-e2", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.5)" }, 3.68);
+    tl.fromTo("#musgo-art .br", { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.5, stagger: 0.08, ease: "back.out(2)" }, 1.0);
+    tl.to(["#musgo-e0", "#musgo-e1", "#musgo-e2", "#musgo-art"], { opacity: 0, y: -60, duration: 0.26, stagger: 0.015, ease: "power2.in" }, 5.26);
+    window.__timelines["musgo"] = tl;
+  </script>
+</template>

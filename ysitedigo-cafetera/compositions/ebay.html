@@ -1,0 +1,26 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #ebay-e0 { position:absolute; left:150px; top:320px; width:720px; text-align:center; font-family:'Archivo Black',sans-serif;font-style:italic;font-size:100px;line-height:1.02;color:#e5141e;-webkit-text-stroke:4px #fff;paint-order:stroke fill;text-shadow:0 0 50px rgba(229,20,30,0.7);letter-spacing:-0.01em;font-size:100px; }
+    #ebay-e1 { position:absolute; left:150px; top:448px; width:720px; text-align:center; font-family:'Inter',sans-serif;font-weight:700;font-size:50px;line-height:1.18;color:#d8d8d8;font-size:50px; }
+    #ebay-e2 { position:absolute; left:150px; top:533px; width:720px; text-align:center; font-family:'Archivo Black',sans-serif;font-style:italic;font-size:58px;line-height:1.1;color:#fff;font-size:58px; }
+    #ebay-art { position:absolute; left:140px; top:840px; width:640px; height:400px; }
+  </style>
+  <div id="root" data-composition-id="ebay" data-width="1080" data-height="1920">
+    <svg id="ebay-art" class="clip" data-start="0" data-duration="5.03" viewBox="0 0 640 400" data-layout-ignore><g class="gavel"><g transform="rotate(-35 320 250)"><rect x="200" y="60" width="200" height="80" rx="14" fill="#fff"/><rect x="280" y="140" width="40" height="200" rx="10" fill="#e5141e"/></g></g><rect x="60" y="330" width="260" height="40" rx="10" fill="#fff"/></svg>
+    <div id="ebay-e0" class="clip" data-start="0.18" data-duration="4.85">2001</div>
+    <div id="ebay-e1" class="clip" data-start="0.99" data-duration="4.04">apagan la cámara...</div>
+    <div id="ebay-e2" class="clip" data-start="2.68" data-duration="2.35">y la subastan en eBay</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#ebay-art", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)" }, 0.3);
+    tl.fromTo("#ebay-art", { y: 0 }, { y: -20, duration: 3.83, ease: "sine.inOut", immediateRender: false }, 0.8);
+    tl.fromTo("#ebay-e0", { opacity: 0, scale: 1.9 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power4.in" }, 0.20);
+    tl.fromTo("#ebay-e1", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 1.01);
+    tl.fromTo("#ebay-e2", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 2.70);
+    tl.fromTo("#ebay-art .gavel", { rotation: -20, svgOrigin: "430 330" }, { rotation: 0, svgOrigin: "430 330", duration: 0.25, yoyo: true, repeat: 3, ease: "power2.in" }, 1.39);
+    tl.to(["#ebay-e0", "#ebay-e1", "#ebay-e2", "#ebay-art"], { opacity: 0, y: -60, duration: 0.26, stagger: 0.015, ease: "power2.in" }, 4.73);
+    window.__timelines["ebay"] = tl;
+  </script>
+</template>

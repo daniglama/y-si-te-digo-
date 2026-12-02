@@ -1,0 +1,27 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #desgaste-e0 { position:absolute; left:150px; top:320px; width:720px; text-align:center; font-family:'Archivo Black',sans-serif;font-style:italic;line-height:1.1;color:#fff;font-size:58px; }
+    #desgaste-e1 { position:absolute; left:150px; top:473px; width:720px; text-align:center; font-family:'Inter',sans-serif;font-weight:700;line-height:1.18;color:#d8d8d8;font-size:50px; }
+    #desgaste-e2 { position:absolute; left:150px; top:617px; width:720px; text-align:center; font-family:'Archivo Black',sans-serif;font-style:italic;line-height:1.02;color:#e5141e;-webkit-text-stroke:4px #fff;paint-order:stroke fill;text-shadow:0 0 50px rgba(229,20,30,0.7);letter-spacing:-0.01em;font-size:84px; }
+    #desgaste-art { position:absolute; left:140px; top:850px; width:640px; height:400px; }
+  </style>
+  <div id="root" data-composition-id="desgaste" data-width="1080" data-height="1920">
+    <svg id="desgaste-art" class="clip" data-start="0" data-duration="6.03" viewBox="0 0 640 400" data-layout-ignore><rect class="cel c0" x="40" y="150" width="100" height="130" rx="22" fill="#f08a9a" stroke="#fff" stroke-width="6"/><circle class="cel c0" cx="90" cy="215" r="18" fill="#9b2335"/><rect class="cel c1" x="152" y="150" width="100" height="130" rx="22" fill="#f08a9a" stroke="#fff" stroke-width="6"/><circle class="cel c1" cx="202" cy="215" r="18" fill="#9b2335"/><rect class="cel c2" x="264" y="150" width="100" height="130" rx="22" fill="#f08a9a" stroke="#fff" stroke-width="6"/><circle class="cel c2" cx="314" cy="215" r="18" fill="#9b2335"/><rect class="cel c3" x="376" y="150" width="100" height="130" rx="22" fill="#f08a9a" stroke="#fff" stroke-width="6"/><circle class="cel c3" cx="426" cy="215" r="18" fill="#9b2335"/><rect class="cel c4" x="488" y="150" width="100" height="130" rx="22" fill="#f08a9a" stroke="#fff" stroke-width="6"/><circle class="cel c4" cx="538" cy="215" r="18" fill="#9b2335"/></svg>
+    <div id="desgaste-e0" class="clip" data-start="0.20" data-duration="5.83">las células de la superficie</div>
+    <div id="desgaste-e1" class="clip" data-start="2.06" data-duration="3.97">trabajan en primera línea...</div>
+    <div id="desgaste-e2" class="clip" data-start="3.93" data-duration="2.10">Y SE DESGASTAN</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#desgaste-art", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)" }, 0.3);
+    tl.fromTo("#desgaste-art", { y: 0 }, { y: -20, duration: 4.83, ease: "sine.inOut", immediateRender: false }, 0.8);
+    tl.fromTo("#desgaste-e0", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 0.22);
+    tl.fromTo("#desgaste-e1", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 2.08);
+    tl.fromTo("#desgaste-e2", { opacity: 0, scale: 1.9 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power4.in" }, 3.95);
+    tl.to("#desgaste-art .c1, #desgaste-art .c3", { opacity: 0.25, y: 30, duration: 0.8, ease: "power2.in" }, 3.2);
+    tl.to("#desgaste-art .c0, #desgaste-art .c4", { opacity: 0.5, y: 15, duration: 0.8, ease: "power2.in" }, 3.8);
+    tl.to(["#desgaste-e0", "#desgaste-e1", "#desgaste-e2", "#desgaste-art"], { opacity: 0, y: -60, duration: 0.26, stagger: 0.015, ease: "power2.in" }, 5.73);
+    window.__timelines["desgaste"] = tl;
+  </script>
+</template>

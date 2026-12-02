@@ -1,0 +1,25 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #huida-e0 { position:absolute; left:150px; top:320px; width:720px; text-align:center; font-family:'Inter',sans-serif;font-weight:700;font-size:50px;line-height:1.18;color:#d8d8d8;font-size:50px; }
+    #huida-e1 { position:absolute; left:150px; top:405px; width:720px; text-align:center; font-family:'Archivo Black',sans-serif;font-style:italic;font-size:58px;line-height:1.1;color:#fff;font-size:58px; }
+    #huida-e2 { position:absolute; left:190px; top:494px; width:640px; padding:14px 18px 20px; border-radius:20px; background:#fff; text-align:center; font-family:'Inter',sans-serif;font-weight:900;font-size:42px;line-height:1.3;color:#0a0a0a;font-size:42px; }
+    #huida-art { position:absolute; left:140px; top:840px; width:640px; height:400px; }
+  </style>
+  <div id="root" data-composition-id="huida" data-width="1080" data-height="1920">
+    <svg id="huida-art" class="clip" data-start="0" data-duration="3.86" viewBox="0 0 640 400" data-layout-ignore><polygon points="150,150 320,70 490,150" fill="#fff"/><rect x="170" y="150" width="300" height="210" fill="#fff"/><rect x="290" y="270" width="60" height="90" fill="#0a0a0a"/><rect x="200" y="190" width="50" height="50" fill="#0a0a0a"/><rect x="390" y="190" width="50" height="50" fill="#0a0a0a"/><rect x="200" y="280" width="50" height="50" fill="#0a0a0a"/><rect x="390" y="280" width="50" height="50" fill="#0a0a0a"/><line x1="490" y1="150" x2="490" y2="20" stroke="#fff" stroke-width="8"/><rect x="494" y="22" width="90" height="20" fill="#0a0a0a" stroke="#fff" stroke-width="2"/><rect x="494" y="42" width="90" height="20" fill="#fff"/><rect x="494" y="62" width="90" height="20" fill="#e5141e"/></svg>
+    <div id="huida-e0" class="clip" data-start="0.18" data-duration="3.68">Y Jálid escapó...</div>
+    <div id="huida-e1" class="clip" data-start="1.36" data-duration="2.50">refugiándose en el</div>
+    <div id="huida-e2" class="clip" data-start="2.28" data-duration="1.58">consulado alemán</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#huida-art", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)" }, 0.3);
+    tl.fromTo("#huida-art", { y: 0 }, { y: -20, duration: 2.66, ease: "sine.inOut", immediateRender: false }, 0.8);
+    tl.fromTo("#huida-e0", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 0.20);
+    tl.fromTo("#huida-e1", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 1.38);
+    tl.fromTo("#huida-e2", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.5)" }, 2.30);
+    tl.to(["#huida-e0", "#huida-e1", "#huida-e2", "#huida-art"], { opacity: 0, y: -60, duration: 0.26, stagger: 0.015, ease: "power2.in" }, 3.56);
+    window.__timelines["huida"] = tl;
+  </script>
+</template>

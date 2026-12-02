@@ -1,0 +1,30 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #bajas-e0 { position:absolute; left:150px; top:320px; width:720px; text-align:center; font-family:'Archivo Black',sans-serif;font-style:italic;font-size:58px;line-height:1.1;color:#fff;font-size:58px; }
+    #bajas-e1 { position:absolute; left:150px; top:409px; width:720px; text-align:center; font-family:'Archivo Black',sans-serif;font-style:italic;font-size:100px;line-height:1.02;color:#e5141e;-webkit-text-stroke:4px #fff;paint-order:stroke fill;text-shadow:0 0 50px rgba(229,20,30,0.7);letter-spacing:-0.01em;font-size:100px; }
+    #bajas-e2 { position:absolute; left:150px; top:537px; width:720px; text-align:center; font-family:'Inter',sans-serif;font-weight:700;font-size:50px;line-height:1.18;color:#d8d8d8;font-size:50px; }
+    #bajas-e3 { position:absolute; left:150px; top:622px; width:720px; text-align:center; font-family:'Archivo Black',sans-serif;font-style:italic;font-size:58px;line-height:1.1;color:#fff;font-size:58px; }
+    #bajas-art { position:absolute; left:140px; top:900px; width:640px; height:340px; }
+  </style>
+  <div id="root" data-composition-id="bajas" data-width="1080" data-height="1920">
+    <svg id="bajas-art" class="clip" data-start="0" data-duration="6.32" viewBox="0 0 640 400" data-layout-ignore><text x="70" y="70" font-family="Inter" font-weight="900" font-size="36" fill="#fff">Zanzíbar</text><rect class="b1" x="70" y="90" width="500" height="100" rx="16" fill="#e5141e"/><text x="70" y="260" font-family="Inter" font-weight="900" font-size="36" fill="#fff">Reino Unido</text><rect class="b2" x="70" y="280" width="14" height="100" rx="4" fill="#fff"/></svg>
+    <div id="bajas-e0" class="clip" data-start="0.18" data-duration="6.14">Bando de Jálid:</div>
+    <div id="bajas-e1" class="clip" data-start="1.46" data-duration="4.86">≈ 500</div>
+    <div id="bajas-e2" class="clip" data-start="2.22" data-duration="4.10">muertos y heridos</div>
+    <div id="bajas-e3" class="clip" data-start="4.27" data-duration="2.05">Británicos: 1 herido</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#bajas-art", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)" }, 0.3);
+    tl.fromTo("#bajas-art", { y: 0 }, { y: -20, duration: 5.12, ease: "sine.inOut", immediateRender: false }, 0.8);
+    tl.fromTo("#bajas-e0", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 0.20);
+    tl.fromTo("#bajas-e1", { opacity: 0, scale: 1.9 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power4.in" }, 1.48);
+    tl.fromTo("#bajas-e2", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 2.24);
+    tl.fromTo("#bajas-e3", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 4.29);
+    tl.fromTo("#bajas-art .b1", { scaleX: 0, svgOrigin: "70 140" }, { scaleX: 1, svgOrigin: "70 140", duration: 0.8, ease: "power3.out" }, 1.46);
+    tl.fromTo("#bajas-art .b2", { scaleX: 0, svgOrigin: "70 330" }, { scaleX: 1, svgOrigin: "70 330", duration: 0.4, ease: "power3.out" }, 4.27);
+    tl.to(["#bajas-e0", "#bajas-e1", "#bajas-e2", "#bajas-e3", "#bajas-art"], { opacity: 0, y: -60, duration: 0.26, stagger: 0.015, ease: "power2.in" }, 6.02);
+    window.__timelines["bajas"] = tl;
+  </script>
+</template>

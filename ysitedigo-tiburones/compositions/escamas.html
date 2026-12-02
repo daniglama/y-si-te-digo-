@@ -1,0 +1,26 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #escamas-e0 { position:absolute; left:150px; top:320px; width:720px; text-align:center; font-family:'Archivo Black',sans-serif;font-style:italic;line-height:1.1;color:#fff;font-size:58px; }
+    #escamas-e1 { position:absolute; left:150px; top:473px; width:720px; text-align:center; font-family:'Archivo Black',sans-serif;font-style:italic;line-height:1.02;color:#e5141e;-webkit-text-stroke:4px #fff;paint-order:stroke fill;text-shadow:0 0 50px rgba(229,20,30,0.7);letter-spacing:-0.01em;font-size:84px; }
+    #escamas-e2 { position:absolute; left:150px; top:585px; width:720px; text-align:center; font-family:'Inter',sans-serif;font-weight:700;line-height:1.18;color:#d8d8d8;font-size:50px; }
+    #escamas-art { position:absolute; left:140px; top:850px; width:640px; height:400px; }
+  </style>
+  <div id="root" data-composition-id="escamas" data-width="1080" data-height="1920">
+    <svg id="escamas-art" class="clip" data-start="0" data-duration="5.75" viewBox="0 0 640 400" data-layout-ignore><path d="M152.5 200 C227.5 150.0 390.0 131.25 527.5 193.75 C490.0 231.25 390.0 256.25 265.0 243.75 L240.0 293.75 L215.0 237.5 L152.5 212.5 L90.0 275.0 L108.75 200 L83.75 125.0 Z M327.5 147.5 L365.0 62.5 L402.5 150.0 Z" fill="#9aa7b4" stroke="#fff" stroke-width="8" stroke-linejoin="round"/><circle cx="458.75" cy="185.0" r="7.5" fill="#0a0a0a"/></svg>
+    <div id="escamas-e0" class="clip" data-start="0.20" data-duration="5.55">sus escamas más antiguas</div>
+    <div id="escamas-e1" class="clip" data-start="2.56" data-duration="3.19">450 MILLONES</div>
+    <div id="escamas-e2" class="clip" data-start="4.68" data-duration="1.07">de años</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#escamas-art", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)" }, 0.3);
+    tl.fromTo("#escamas-art", { y: 0 }, { y: -20, duration: 4.55, ease: "sine.inOut", immediateRender: false }, 0.8);
+    tl.fromTo("#escamas-e0", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 0.22);
+    tl.fromTo("#escamas-e1", { opacity: 0, scale: 1.9 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power4.in" }, 2.58);
+    tl.fromTo("#escamas-e2", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 4.70);
+    tl.fromTo("#escamas-art path", { x: -60 }, { x: 40, duration: 5.75, ease: "sine.inOut" }, 0);
+    tl.to(["#escamas-e0", "#escamas-e1", "#escamas-e2", "#escamas-art"], { opacity: 0, y: -60, duration: 0.26, stagger: 0.015, ease: "power2.in" }, 5.45);
+    window.__timelines["escamas"] = tl;
+  </script>
+</template>

@@ -1,0 +1,26 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #reves-e0 { position:absolute; left:150px; top:320px; width:720px; text-align:center; font-family:'Archivo Black',sans-serif;font-style:italic;line-height:1.1;color:#fff;font-size:58px; }
+    #reves-e1 { position:absolute; left:150px; top:409px; width:720px; text-align:center; font-family:'Archivo Black',sans-serif;font-style:italic;line-height:1.02;color:#e5141e;-webkit-text-stroke:4px #fff;paint-order:stroke fill;text-shadow:0 0 50px rgba(229,20,30,0.7);letter-spacing:-0.01em;font-size:100px; }
+    #reves-e2 { position:absolute; left:150px; top:537px; width:720px; text-align:center; font-family:'Inter',sans-serif;font-weight:700;line-height:1.18;color:#d8d8d8;font-size:50px; }
+    #reves-art { position:absolute; left:140px; top:850px; width:640px; height:400px; }
+  </style>
+  <div id="root" data-composition-id="reves" data-width="1080" data-height="1920">
+    <svg id="reves-art" class="clip" data-start="0" data-duration="3.84" viewBox="0 0 640 400" data-layout-ignore><circle cx="320" cy="200" r="120" fill="#e9a640"/><ellipse cx="320" cy="164.0" rx="114.0" ry="14.399999999999999" fill="#c9791f" opacity="0.7"/><ellipse cx="320" cy="242.0" rx="108.0" ry="14.399999999999999" fill="#f6cf7a" opacity="0.6"/><g class="arr"><path d="M470 110 A180 180 0 0 1 470 290" fill="none" stroke="#e5141e" stroke-width="16" stroke-linecap="round"/><polygon points="470,300 445,262 495,270" fill="#e5141e"/><path d="M170 290 A180 180 0 0 1 170 110" fill="none" stroke="#e5141e" stroke-width="16" stroke-linecap="round"/><polygon points="170,100 145,138 195,130" fill="#e5141e"/></g></svg>
+    <div id="reves-e0" class="clip" data-start="0.20" data-duration="3.64">y además gira</div>
+    <div id="reves-e1" class="clip" data-start="1.08" data-duration="2.76">AL REVÉS</div>
+    <div id="reves-e2" class="clip" data-start="1.61" data-duration="2.23">que casi todos los planetas</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#reves-art", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)" }, 0.3);
+    tl.fromTo("#reves-art", { y: 0 }, { y: -20, duration: 2.64, ease: "sine.inOut", immediateRender: false }, 0.8);
+    tl.fromTo("#reves-e0", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 0.22);
+    tl.fromTo("#reves-e1", { opacity: 0, scale: 1.9 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power4.in" }, 1.10);
+    tl.fromTo("#reves-e2", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 1.63);
+    tl.fromTo("#reves-art .arr", { rotation: 0 }, { rotation: 40, svgOrigin: "320 200", duration: 3.84, ease: "sine.inOut" }, 0);
+    tl.to(["#reves-e0", "#reves-e1", "#reves-e2", "#reves-art"], { opacity: 0, y: -60, duration: 0.26, stagger: 0.015, ease: "power2.in" }, 3.54);
+    window.__timelines["reves"] = tl;
+  </script>
+</template>

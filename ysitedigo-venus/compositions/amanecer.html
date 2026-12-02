@@ -1,0 +1,27 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #amanecer-e0 { position:absolute; left:150px; top:320px; width:720px; text-align:center; font-family:'Inter',sans-serif;font-weight:700;line-height:1.18;color:#d8d8d8;font-size:50px; }
+    #amanecer-e1 { position:absolute; left:150px; top:405px; width:720px; text-align:center; font-family:'Archivo Black',sans-serif;font-style:italic;line-height:1.1;color:#fff;font-size:58px; }
+    #amanecer-e2 { position:absolute; left:150px; top:558px; width:720px; text-align:center; font-family:'Archivo Black',sans-serif;font-style:italic;line-height:1.02;color:#e5141e;-webkit-text-stroke:4px #fff;paint-order:stroke fill;text-shadow:0 0 50px rgba(229,20,30,0.7);letter-spacing:-0.01em;font-size:100px; }
+    #amanecer-art { position:absolute; left:140px; top:850px; width:640px; height:400px; }
+  </style>
+  <div id="root" data-composition-id="amanecer" data-width="1080" data-height="1920">
+    <svg id="amanecer-art" class="clip" data-start="0" data-duration="6.23" viewBox="0 0 640 400" data-layout-ignore><clipPath id="amanecer-clip"><rect x="0" y="0" width="640" height="300"/></clipPath><g clip-path="url(#amanecer-clip)"><g class="sunr"><g class="sun"><circle cx="320" cy="300" r="70" fill="#ffcc33"/><g stroke="#ffcc33" stroke-width="10" stroke-linecap="round"><line x1="320" y1="218" x2="320" y2="190" transform="rotate(0 320 300)"/><line x1="320" y1="218" x2="320" y2="190" transform="rotate(45 320 300)"/><line x1="320" y1="218" x2="320" y2="190" transform="rotate(90 320 300)"/><line x1="320" y1="218" x2="320" y2="190" transform="rotate(135 320 300)"/><line x1="320" y1="218" x2="320" y2="190" transform="rotate(180 320 300)"/><line x1="320" y1="218" x2="320" y2="190" transform="rotate(225 320 300)"/><line x1="320" y1="218" x2="320" y2="190" transform="rotate(270 320 300)"/><line x1="320" y1="218" x2="320" y2="190" transform="rotate(315 320 300)"/></g></g></g></g><line x1="20" y1="300" x2="620" y2="300" stroke="#fff" stroke-width="8"/></svg>
+    <div id="amanecer-e0" class="clip" data-start="0.20" data-duration="6.03">de un amanecer...</div>
+    <div id="amanecer-e1" class="clip" data-start="2.64" data-duration="3.59">...al siguiente pasan</div>
+    <div id="amanecer-e2" class="clip" data-start="4.19" data-duration="2.04">117 DÍAS</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#amanecer-art", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)" }, 0.3);
+    tl.fromTo("#amanecer-art", { y: 0 }, { y: -20, duration: 5.03, ease: "sine.inOut", immediateRender: false }, 0.8);
+    tl.fromTo("#amanecer-e0", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 0.22);
+    tl.fromTo("#amanecer-e1", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 2.66);
+    tl.fromTo("#amanecer-e2", { opacity: 0, scale: 1.9 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power4.in" }, 4.21);
+    tl.fromTo("#amanecer-art .sunr", { y: 120 }, { y: -20, duration: 3.6, ease: "sine.inOut" }, 0.4);
+    tl.fromTo("#amanecer-art .sun", { rotation: 0 }, { rotation: 45, svgOrigin: "320 300", duration: 5.5, ease: "none" }, 0.3);
+    tl.to(["#amanecer-e0", "#amanecer-e1", "#amanecer-e2", "#amanecer-art"], { opacity: 0, y: -60, duration: 0.26, stagger: 0.015, ease: "power2.in" }, 5.93);
+    window.__timelines["amanecer"] = tl;
+  </script>
+</template>

@@ -1,0 +1,26 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #internet-e0 { position:absolute; left:150px; top:320px; width:720px; text-align:center; font-family:'Archivo Black',sans-serif;font-style:italic;font-size:100px;line-height:1.02;color:#e5141e;-webkit-text-stroke:4px #fff;paint-order:stroke fill;text-shadow:0 0 50px rgba(229,20,30,0.7);letter-spacing:-0.01em;font-size:100px; }
+    #internet-e1 { position:absolute; left:150px; top:448px; width:720px; text-align:center; font-family:'Archivo Black',sans-serif;font-style:italic;font-size:58px;line-height:1.1;color:#fff;font-size:58px; }
+    #internet-e2 { position:absolute; left:150px; top:537px; width:720px; text-align:center; font-family:'Inter',sans-serif;font-weight:700;font-size:50px;line-height:1.18;color:#d8d8d8;font-size:50px; }
+    #internet-art { position:absolute; left:140px; top:840px; width:640px; height:400px; }
+  </style>
+  <div id="root" data-composition-id="internet" data-width="1080" data-height="1920">
+    <svg id="internet-art" class="clip" data-start="0" data-duration="7.59" viewBox="0 0 640 400" data-layout-ignore><circle cx="320" cy="200" r="160" fill="none" stroke="#fff" stroke-width="14"/><ellipse cx="320" cy="200" rx="70" ry="160" fill="none" stroke="#fff" stroke-width="10"/><line x1="160" y1="200" x2="480" y2="200" stroke="#fff" stroke-width="10"/><path d="M180 120 Q320 150 460 120 M180 280 Q320 250 460 280" fill="none" stroke="#fff" stroke-width="10"/><circle class="ping" cx="320" cy="200" r="30" fill="#e5141e"/></svg>
+    <div id="internet-e0" class="clip" data-start="0.18" data-duration="7.41">1993</div>
+    <div id="internet-e1" class="clip" data-start="2.32" data-duration="5.27">llega a internet...</div>
+    <div id="internet-e2" class="clip" data-start="4.34" data-duration="3.25">y se hace famosa<br>en todo el mundo</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#internet-art", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)" }, 0.3);
+    tl.fromTo("#internet-art", { y: 0 }, { y: -20, duration: 6.39, ease: "sine.inOut", immediateRender: false }, 0.8);
+    tl.fromTo("#internet-e0", { opacity: 0, scale: 1.9 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power4.in" }, 0.20);
+    tl.fromTo("#internet-e1", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 2.34);
+    tl.fromTo("#internet-e2", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 4.36);
+    tl.fromTo("#internet-art .ping", { scale: 0.5, svgOrigin: "320 200" }, { scale: 1.5, svgOrigin: "320 200", duration: 0.5, yoyo: true, repeat: 7, ease: "sine.inOut" }, 2.32);
+    tl.to(["#internet-e0", "#internet-e1", "#internet-e2", "#internet-art"], { opacity: 0, y: -60, duration: 0.26, stagger: 0.015, ease: "power2.in" }, 7.29);
+    window.__timelines["internet"] = tl;
+  </script>
+</template>

@@ -1,0 +1,28 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #fecha-e0 { position:absolute; left:150px; top:320px; width:720px; text-align:center; font-family:'Inter',sans-serif;font-weight:700;font-size:50px;line-height:1.18;color:#d8d8d8;font-size:50px; }
+    #fecha-e1 { position:absolute; left:150px; top:405px; width:720px; text-align:center; font-family:'Archivo Black',sans-serif;font-style:italic;font-size:58px;line-height:1.1;color:#fff;font-size:58px; }
+    #fecha-e2 { position:absolute; left:150px; top:494px; width:720px; text-align:center; font-family:'Archivo Black',sans-serif;font-style:italic;font-size:100px;line-height:1.02;color:#e5141e;-webkit-text-stroke:4px #fff;paint-order:stroke fill;text-shadow:0 0 50px rgba(229,20,30,0.7);letter-spacing:-0.01em;font-size:100px; }
+    #fecha-e3 { position:absolute; left:150px; top:622px; width:720px; text-align:center; font-family:'Inter',sans-serif;font-weight:700;font-size:50px;line-height:1.18;color:#d8d8d8;font-size:50px; }
+    #fecha-art { position:absolute; left:140px; top:840px; width:640px; height:400px; }
+  </style>
+  <div id="root" data-composition-id="fecha" data-width="1080" data-height="1920">
+    <svg id="fecha-art" class="clip" data-start="0" data-duration="7.00" viewBox="0 0 640 400" data-layout-ignore><rect x="200" y="60" width="240" height="280" rx="24" fill="#fff"/><rect x="200" y="60" width="240" height="80" rx="24" fill="#e5141e"/><rect x="200" y="110" width="240" height="30" fill="#e5141e"/><circle cx="250" cy="60" r="12" fill="#0a0a0a"/><circle cx="390" cy="60" r="12" fill="#0a0a0a"/><text x="320" y="122" text-anchor="middle" font-family="Inter" font-weight="900" font-size="38" fill="#fff">AGOSTO</text><text x="320" y="262" text-anchor="middle" font-family="Archivo Black" font-size="120" fill="#0a0a0a">27</text><text x="320" y="318" text-anchor="middle" font-family="Inter" font-weight="900" font-size="36" fill="#e5141e">1896</text></svg>
+    <div id="fecha-e0" class="clip" data-start="0.93" data-duration="6.07">27 de agosto</div>
+    <div id="fecha-e1" class="clip" data-start="2.68" data-duration="4.32">de 1896</div>
+    <div id="fecha-e2" class="clip" data-start="4.80" data-duration="2.20">ZANZÍBAR</div>
+    <div id="fecha-e3" class="clip" data-start="5.55" data-duration="1.45">África oriental</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#fecha-art", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)" }, 0.3);
+    tl.fromTo("#fecha-art", { y: 0 }, { y: -20, duration: 5.80, ease: "sine.inOut", immediateRender: false }, 0.8);
+    tl.fromTo("#fecha-e0", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 0.95);
+    tl.fromTo("#fecha-e1", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 2.70);
+    tl.fromTo("#fecha-e2", { opacity: 0, scale: 1.9 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power4.in" }, 4.82);
+    tl.fromTo("#fecha-e3", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 5.57);
+    tl.to(["#fecha-e0", "#fecha-e1", "#fecha-e2", "#fecha-e3", "#fecha-art"], { opacity: 0, y: -60, duration: 0.26, stagger: 0.015, ease: "power2.in" }, 6.70);
+    window.__timelines["fecha"] = tl;
+  </script>
+</template>

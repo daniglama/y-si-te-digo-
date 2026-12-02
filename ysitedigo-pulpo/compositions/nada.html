@@ -1,0 +1,26 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #nada-e0 { position:absolute; left:150px; top:320px; width:720px; text-align:center; font-family:'Inter',sans-serif;font-weight:700;font-size:50px;line-height:1.18;color:#d8d8d8;font-size:50px; }
+    #nada-e1 { position:absolute; left:150px; top:405px; width:720px; text-align:center; font-family:'Archivo Black',sans-serif;font-style:italic;font-size:58px;line-height:1.1;color:#fff;font-size:58px; }
+    #nada-e2 { position:absolute; left:150px; top:494px; width:720px; text-align:center; font-family:'Archivo Black',sans-serif;font-style:italic;font-size:100px;line-height:1.02;color:#e5141e;-webkit-text-stroke:4px #fff;paint-order:stroke fill;text-shadow:0 0 50px rgba(229,20,30,0.7);letter-spacing:-0.01em;font-size:92px; }
+    #nada-art { position:absolute; left:140px; top:840px; width:640px; height:400px; }
+  </style>
+  <div id="root" data-composition-id="nada" data-width="1080" data-height="1920">
+    <svg id="nada-art" class="clip" data-start="0" data-duration="4.07" viewBox="0 0 640 400" data-layout-ignore><g transform="translate(130 200) scale(1.6)" fill="#e5141e"><path d="M0 -20 C0 -55 -50 -60 -50 -25 C-50 5 -15 25 0 45 C15 25 50 5 50 -25 C50 -60 0 -55 0 -20 Z"/></g><path class="ecg" d="M230 200 L300 200 L325 120 L355 280 L380 200 L610 200" fill="none" stroke="#fff" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <div id="nada-e0" class="clip" data-start="0.18" data-duration="3.89">Cuando el pulpo nada...</div>
+    <div id="nada-e1" class="clip" data-start="1.48" data-duration="2.59">su corazón principal</div>
+    <div id="nada-e2" class="clip" data-start="2.62" data-duration="1.45">SE DETIENE</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#nada-art", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)" }, 0.3);
+    tl.fromTo("#nada-art", { y: 0 }, { y: -20, duration: 2.87, ease: "sine.inOut", immediateRender: false }, 0.8);
+    tl.fromTo("#nada-e0", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 0.20);
+    tl.fromTo("#nada-e1", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 1.50);
+    tl.fromTo("#nada-e2", { opacity: 0, scale: 1.9 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power4.in" }, 2.64);
+    tl.fromTo("#nada-art .ecg", { strokeDasharray: 700, strokeDashoffset: 700 }, { strokeDashoffset: 0, duration: 2.0, ease: "none" }, 0.51);
+    tl.to(["#nada-e0", "#nada-e1", "#nada-e2", "#nada-art"], { opacity: 0, y: -60, duration: 0.26, stagger: 0.015, ease: "power2.in" }, 3.77);
+    window.__timelines["nada"] = tl;
+  </script>
+</template>

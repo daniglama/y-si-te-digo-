@@ -1,0 +1,23 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #cara-e0 { position:absolute; left:150px; top:320px; width:720px; text-align:center; font-family:'Inter',sans-serif;font-weight:700;font-size:50px;line-height:1.18;color:#d8d8d8; }
+    #cara-e1 { position:absolute; left:150px; top:398px; width:720px; text-align:center; font-family:'Archivo Black',sans-serif;font-style:italic;font-size:100px;line-height:1.02;color:#e5141e;-webkit-text-stroke:4px #fff;paint-order:stroke fill;text-shadow:0 0 50px rgba(229,20,30,0.7);letter-spacing:-0.01em;font-size:96px; }
+    #cara-art { position:absolute; left:140px; top:840px; width:640px; height:400px; }
+  </style>
+  <div id="root" data-composition-id="cara" data-width="1080" data-height="1920">
+    <svg id="cara-art" class="clip" data-start="0" data-duration="3.63" viewBox="0 0 640 400" data-layout-ignore><defs><radialGradient id="bg2"><stop offset="0" stop-color="#e5141e" stop-opacity="0.9"/><stop offset="1" stop-color="#e5141e" stop-opacity="0"/></radialGradient></defs><circle class="aura" cx="320" cy="200" r="210" fill="url(#bg2)" opacity="0.85"/><circle cx="320" cy="200" r="120" fill="#fff"/><circle cx="280" cy="180" r="12" fill="#0a0a0a"/><circle cx="360" cy="180" r="12" fill="#0a0a0a"/><path d="M270 240 Q320 280 370 240" stroke="#0a0a0a" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="245" cy="225" r="22" fill="#e5141e" opacity="0.5"/><circle cx="395" cy="225" r="22" fill="#e5141e" opacity="0.5"/></svg>
+    <div id="cara-e0" class="clip" data-start="0.16" data-duration="3.47">Y donde más brillas...</div>
+    <div id="cara-e1" class="clip" data-start="1.66" data-duration="1.97">¡ES EN<br>LA CARA!</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#cara-art", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)" }, 1.58);
+    tl.fromTo("#cara-art", { y: 0 }, { y: -20, duration: 1.25, ease: "sine.inOut", immediateRender: false }, 2.08);
+    tl.fromTo("#cara-e0", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 0.18);
+    tl.fromTo("#cara-e1", { opacity: 0, scale: 1.9 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power4.in" }, 1.68);
+    tl.fromTo("#cara-art .aura", { opacity: 0.3 }, { opacity: 1, duration: 0.5, yoyo: true, repeat: 1, ease: "sine.inOut" }, 1.78);
+    tl.to(["#cara-e0", "#cara-e1", "#cara-art"], { opacity: 0, y: -60, duration: 0.26, stagger: 0.015, ease: "power2.in" }, 3.33);
+    window.__timelines["cara"] = tl;
+  </script>
+</template>
