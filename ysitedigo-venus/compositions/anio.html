@@ -1,0 +1,26 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #anio-e0 { position:absolute; left:150px; top:320px; width:720px; text-align:center; font-family:'Archivo Black',sans-serif;font-style:italic;line-height:1.1;color:#fff;font-size:58px; }
+    #anio-e1 { position:absolute; left:150px; top:409px; width:720px; text-align:center; font-family:'Archivo Black',sans-serif;font-style:italic;line-height:1.02;color:#e5141e;-webkit-text-stroke:4px #fff;paint-order:stroke fill;text-shadow:0 0 50px rgba(229,20,30,0.7);letter-spacing:-0.01em;font-size:100px; }
+    #anio-e2 { position:absolute; left:150px; top:537px; width:720px; text-align:center; font-family:'Inter',sans-serif;font-weight:700;line-height:1.18;color:#d8d8d8;font-size:50px; }
+    #anio-art { position:absolute; left:140px; top:850px; width:640px; height:400px; }
+  </style>
+  <div id="root" data-composition-id="anio" data-width="1080" data-height="1920">
+    <svg id="anio-art" class="clip" data-start="0" data-duration="5.65" viewBox="0 0 640 400" data-layout-ignore><g class="sun"><circle cx="320" cy="200" r="55" fill="#ffcc33"/><g stroke="#ffcc33" stroke-width="10" stroke-linecap="round"><line x1="320" y1="133" x2="320" y2="105" transform="rotate(0 320 200)"/><line x1="320" y1="133" x2="320" y2="105" transform="rotate(45 320 200)"/><line x1="320" y1="133" x2="320" y2="105" transform="rotate(90 320 200)"/><line x1="320" y1="133" x2="320" y2="105" transform="rotate(135 320 200)"/><line x1="320" y1="133" x2="320" y2="105" transform="rotate(180 320 200)"/><line x1="320" y1="133" x2="320" y2="105" transform="rotate(225 320 200)"/><line x1="320" y1="133" x2="320" y2="105" transform="rotate(270 320 200)"/><line x1="320" y1="133" x2="320" y2="105" transform="rotate(315 320 200)"/></g></g><ellipse cx="320" cy="200" rx="270" ry="150" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="14 14" opacity="0.7"/><g class="orb"><circle cx="590" cy="200" r="30" fill="#e9a640"/><ellipse cx="590" cy="191.0" rx="28.5" ry="3.5999999999999996" fill="#c9791f" opacity="0.7"/><ellipse cx="590" cy="210.5" rx="27.0" ry="3.5999999999999996" fill="#f6cf7a" opacity="0.6"/></g></svg>
+    <div id="anio-e0" class="clip" data-start="0.20" data-duration="5.45">1 AÑO EN VENUS</div>
+    <div id="anio-e1" class="clip" data-start="0.96" data-duration="4.69">225 DÍAS</div>
+    <div id="anio-e2" class="clip" data-start="2.77" data-duration="2.88">terrestres, para dar la vuelta al Sol</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#anio-art", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)" }, 0.3);
+    tl.fromTo("#anio-art", { y: 0 }, { y: -20, duration: 4.45, ease: "sine.inOut", immediateRender: false }, 0.8);
+    tl.fromTo("#anio-e0", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 0.22);
+    tl.fromTo("#anio-e1", { opacity: 0, scale: 1.9 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power4.in" }, 0.98);
+    tl.fromTo("#anio-e2", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 2.79);
+    tl.fromTo("#anio-art .orb", { rotation: 0 }, { rotation: -300, svgOrigin: "320 200", duration: 5.65, ease: "none" }, 0);
+    tl.to(["#anio-e0", "#anio-e1", "#anio-e2", "#anio-art"], { opacity: 0, y: -60, duration: 0.26, stagger: 0.015, ease: "power2.in" }, 5.35);
+    window.__timelines["anio"] = tl;
+  </script>
+</template>

@@ -1,0 +1,27 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #moco-e0 { position:absolute; left:150px; top:320px; width:720px; text-align:center; font-family:'Archivo Black',sans-serif;font-style:italic;line-height:1.1;color:#fff;font-size:58px; }
+    #moco-e1 { position:absolute; left:150px; top:473px; width:720px; text-align:center; font-family:'Archivo Black',sans-serif;font-style:italic;line-height:1.02;color:#e5141e;-webkit-text-stroke:4px #fff;paint-order:stroke fill;text-shadow:0 0 50px rgba(229,20,30,0.7);letter-spacing:-0.01em;font-size:100px; }
+    #moco-e2 { position:absolute; left:190px; top:601px; width:640px; padding:14px 18px 20px; border-radius:20px; background:#fff; text-align:center; font-family:'Inter',sans-serif;font-weight:900;line-height:1.3;color:#0a0a0a;font-size:40px; }
+    #moco-art { position:absolute; left:140px; top:850px; width:640px; height:400px; }
+  </style>
+  <div id="root" data-composition-id="moco" data-width="1080" data-height="1920">
+    <svg id="moco-art" class="clip" data-start="0" data-duration="3.96" viewBox="0 0 640 400" data-layout-ignore><rect x="40" y="290" width="560" height="90" rx="10" fill="#d9475a"/><g fill="#f08a9a"><circle cx="90" cy="335" r="30"/><circle cx="160" cy="335" r="30"/><circle cx="230" cy="335" r="30"/><circle cx="300" cy="335" r="30"/><circle cx="370" cy="335" r="30"/><circle cx="440" cy="335" r="30"/><circle cx="510" cy="335" r="30"/><circle cx="580" cy="335" r="30"/></g><rect class="capa" x="40" y="230" width="560" height="60" rx="10" fill="#bfe9ff" opacity="0.75"/><g class="gotas" fill="#9be15d"><circle cx="110" cy="60" r="14"/><circle cx="230" cy="110" r="14"/><circle cx="350" cy="50" r="14"/><circle cx="470" cy="100" r="14"/><circle cx="560" cy="40" r="14"/></g></svg>
+    <div id="moco-e0" class="clip" data-start="0.20" data-duration="3.76">lo protege una capa de</div>
+    <div id="moco-e1" class="clip" data-start="1.85" data-duration="2.11">MOCO</div>
+    <div id="moco-e2" class="clip" data-start="2.74" data-duration="1.22">+ bicarbonato</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#moco-art", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)" }, 0.3);
+    tl.fromTo("#moco-art", { y: 0 }, { y: -20, duration: 2.76, ease: "sine.inOut", immediateRender: false }, 0.8);
+    tl.fromTo("#moco-e0", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 0.22);
+    tl.fromTo("#moco-e1", { opacity: 0, scale: 1.9 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power4.in" }, 1.87);
+    tl.fromTo("#moco-e2", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.5)" }, 2.76);
+    tl.fromTo("#moco-art .capa", { scaleX: 0, transformOrigin: "left center" }, { scaleX: 1, duration: 0.8, ease: "power3.out" }, 1.2);
+    tl.fromTo("#moco-art .gotas circle", { y: 0 }, { y: 95, duration: 0.6, yoyo: true, repeat: 3, stagger: 0.12, ease: "power2.in" }, 0.6);
+    tl.to(["#moco-e0", "#moco-e1", "#moco-e2", "#moco-art"], { opacity: 0, y: -60, duration: 0.26, stagger: 0.015, ease: "power2.in" }, 3.66);
+    window.__timelines["moco"] = tl;
+  </script>
+</template>

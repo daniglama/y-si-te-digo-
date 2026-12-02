@@ -1,0 +1,26 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #dia-e0 { position:absolute; left:150px; top:320px; width:720px; text-align:center; font-family:'Archivo Black',sans-serif;font-style:italic;line-height:1.1;color:#fff;font-size:58px; }
+    #dia-e1 { position:absolute; left:150px; top:409px; width:720px; text-align:center; font-family:'Inter',sans-serif;font-weight:700;line-height:1.18;color:#d8d8d8;font-size:50px; }
+    #dia-e2 { position:absolute; left:150px; top:553px; width:720px; text-align:center; font-family:'Archivo Black',sans-serif;font-style:italic;line-height:1.02;color:#e5141e;-webkit-text-stroke:4px #fff;paint-order:stroke fill;text-shadow:0 0 50px rgba(229,20,30,0.7);letter-spacing:-0.01em;font-size:100px; }
+    #dia-art { position:absolute; left:140px; top:850px; width:640px; height:400px; }
+  </style>
+  <div id="root" data-composition-id="dia" data-width="1080" data-height="1920">
+    <svg id="dia-art" class="clip" data-start="0" data-duration="4.94" viewBox="0 0 640 400" data-layout-ignore><circle cx="320" cy="200" r="130" fill="#e9a640"/><ellipse cx="320" cy="161.0" rx="123.5" ry="15.6" fill="#c9791f" opacity="0.7"/><ellipse cx="320" cy="245.5" rx="117.0" ry="15.6" fill="#f6cf7a" opacity="0.6"/><path class="spin" d="M150 120 A190 120 0 0 1 490 120" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/><polygon points="150,120 140,160 180,135" fill="#fff"/></svg>
+    <div id="dia-e0" class="clip" data-start="0.20" data-duration="4.74">1 DÍA EN VENUS</div>
+    <div id="dia-e1" class="clip" data-start="0.50" data-duration="4.44">girar una vez sobre sí mismo:</div>
+    <div id="dia-e2" class="clip" data-start="2.64" data-duration="2.30">243 DÍAS</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#dia-art", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)" }, 0.3);
+    tl.fromTo("#dia-art", { y: 0 }, { y: -20, duration: 3.74, ease: "sine.inOut", immediateRender: false }, 0.8);
+    tl.fromTo("#dia-e0", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 0.22);
+    tl.fromTo("#dia-e1", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 0.52);
+    tl.fromTo("#dia-e2", { opacity: 0, scale: 1.9 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power4.in" }, 2.66);
+    tl.fromTo("#dia-art .spin", { opacity: 0.2 }, { opacity: 1, duration: 0.6, yoyo: true, repeat: 3, ease: "sine.inOut" }, 0.6);
+    tl.to(["#dia-e0", "#dia-e1", "#dia-e2", "#dia-art"], { opacity: 0, y: -60, duration: 0.26, stagger: 0.015, ease: "power2.in" }, 4.64);
+    window.__timelines["dia"] = tl;
+  </script>
+</template>

@@ -1,0 +1,23 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #acido-e0 { position:absolute; left:150px; top:320px; width:720px; text-align:center; font-family:'Archivo Black',sans-serif;font-style:italic;line-height:1.1;color:#fff;font-size:58px; }
+    #acido-e1 { position:absolute; left:150px; top:473px; width:720px; text-align:center; font-family:'Archivo Black',sans-serif;font-style:italic;line-height:1.02;color:#e5141e;-webkit-text-stroke:4px #fff;paint-order:stroke fill;text-shadow:0 0 50px rgba(229,20,30,0.7);letter-spacing:-0.01em;font-size:86px; }
+    #acido-art { position:absolute; left:140px; top:850px; width:640px; height:400px; }
+  </style>
+  <div id="root" data-composition-id="acido" data-width="1080" data-height="1920">
+    <svg id="acido-art" class="clip" data-start="0" data-duration="3.16" viewBox="0 0 640 400" data-layout-ignore><path d="M270 40 L370 40 L370 60 L355 60 L355 150 L450 330 Q460 360 430 360 L210 360 Q180 360 190 330 L285 150 L285 60 L270 60 Z" fill="none" stroke="#fff" stroke-width="12" stroke-linejoin="round"/><path d="M240 270 L400 270 L440 345 Q445 352 430 352 L210 352 Q195 352 200 345 Z" fill="#9be15d" opacity="0.9"/><circle class="bub" cx="290" cy="230" r="12" fill="#9be15d" opacity="0.85"/><circle class="bub" cx="330" cy="200" r="9" fill="#9be15d" opacity="0.85"/><circle class="bub" cx="310" cy="170" r="14" fill="#9be15d" opacity="0.85"/><circle class="bub" cx="345" cy="250" r="8" fill="#9be15d" opacity="0.85"/></svg>
+    <div id="acido-e0" class="clip" data-start="0.20" data-duration="2.96">dentro de tu estómago hay</div>
+    <div id="acido-e1" class="clip" data-start="1.62" data-duration="1.54">ÁCIDO<br>CLORHÍDRICO</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#acido-art", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)" }, 0.3);
+    tl.fromTo("#acido-art", { y: 0 }, { y: -20, duration: 1.96, ease: "sine.inOut", immediateRender: false }, 0.8);
+    tl.fromTo("#acido-e0", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 0.22);
+    tl.fromTo("#acido-e1", { opacity: 0, scale: 1.9 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power4.in" }, 1.64);
+    tl.fromTo("#acido-art .bub", { y: 40, opacity: 0 }, { y: -40, opacity: 1, duration: 1.0, stagger: { each: 0.25, repeat: 3 }, ease: "none" }, 0.5);
+    tl.to(["#acido-e0", "#acido-e1", "#acido-art"], { opacity: 0, y: -60, duration: 0.26, stagger: 0.015, ease: "power2.in" }, 2.86);
+    window.__timelines["acido"] = tl;
+  </script>
+</template>

@@ -1,0 +1,26 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #ventaja-e0 { position:absolute; left:150px; top:320px; width:720px; text-align:center; font-family:'Archivo Black',sans-serif;font-style:italic;line-height:1.1;color:#fff;font-size:58px; }
+    #ventaja-e1 { position:absolute; left:150px; top:473px; width:720px; text-align:center; font-family:'Archivo Black',sans-serif;font-style:italic;line-height:1.02;color:#e5141e;-webkit-text-stroke:4px #fff;paint-order:stroke fill;text-shadow:0 0 50px rgba(229,20,30,0.7);letter-spacing:-0.01em;font-size:84px; }
+    #ventaja-e2 { position:absolute; left:150px; top:585px; width:720px; text-align:center; font-family:'Inter',sans-serif;font-weight:700;line-height:1.18;color:#d8d8d8;font-size:50px; }
+    #ventaja-art { position:absolute; left:140px; top:850px; width:640px; height:400px; }
+  </style>
+  <div id="root" data-composition-id="ventaja" data-width="1080" data-height="1920">
+    <svg id="ventaja-art" class="clip" data-start="0" data-duration="5.41" viewBox="0 0 640 400" data-layout-ignore><line x1="40" y1="250" x2="600" y2="250" stroke="#fff" stroke-width="8" stroke-linecap="round"/><rect class="gap" x="90" y="225" width="200" height="50" rx="10" fill="#e5141e"/><g font-family="Archivo Black, sans-serif" font-size="30" fill="#fff"><text x="45" y="320">450</text><text x="245" y="320">385</text><text x="515" y="320">hoy</text></g><path d="M42.5 150 C69.5 132.0 128.0 125.25 177.5 147.75 C164.0 161.25 128.0 170.25 83.0 165.75 L74.0 183.75 L65.0 163.5 L42.5 154.5 L20.0 177.0 L26.75 150 L17.75 123.0 Z M105.5 131.1 L119.0 100.5 L132.5 132.0 Z" fill="#9aa7b4" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><circle cx="152.75" cy="144.6" r="2.7" fill="#0a0a0a"/><rect x="283.7" y="181.0" width="12.6" height="54.0" fill="#8a5a2b"/><circle cx="290" cy="158.5" r="33.75" fill="#3fa34d"/><circle cx="263.0" cy="176.5" r="22.5" fill="#358a41"/><circle cx="317.0" cy="176.5" r="22.5" fill="#358a41"/></svg>
+    <div id="ventaja-e0" class="clip" data-start="0.20" data-duration="5.21">los tiburones les sacan</div>
+    <div id="ventaja-e1" class="clip" data-start="1.94" data-duration="3.47">+65 MILLONES</div>
+    <div id="ventaja-e2" class="clip" data-start="3.46" data-duration="1.95">de años de ventaja</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#ventaja-art", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)" }, 0.3);
+    tl.fromTo("#ventaja-art", { y: 0 }, { y: -20, duration: 4.21, ease: "sine.inOut", immediateRender: false }, 0.8);
+    tl.fromTo("#ventaja-e0", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 0.22);
+    tl.fromTo("#ventaja-e1", { opacity: 0, scale: 1.9 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power4.in" }, 1.96);
+    tl.fromTo("#ventaja-e2", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 3.48);
+    tl.fromTo("#ventaja-art .gap", { scaleX: 0, transformOrigin: "left center" }, { scaleX: 1, duration: 1.0, ease: "power3.out" }, 1.2);
+    tl.to(["#ventaja-e0", "#ventaja-e1", "#ventaja-e2", "#ventaja-art"], { opacity: 0, y: -60, duration: 0.26, stagger: 0.015, ease: "power2.in" }, 5.11);
+    window.__timelines["ventaja"] = tl;
+  </script>
+</template>

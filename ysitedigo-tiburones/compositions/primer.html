@@ -1,0 +1,26 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #primer-e0 { position:absolute; left:150px; top:320px; width:720px; text-align:center; font-family:'Archivo Black',sans-serif;font-style:italic;line-height:1.1;color:#fff;font-size:58px; }
+    #primer-e1 { position:absolute; left:150px; top:473px; width:720px; text-align:center; font-family:'Inter',sans-serif;font-weight:700;line-height:1.18;color:#d8d8d8;font-size:50px; }
+    #primer-e2 { position:absolute; left:150px; top:558px; width:720px; text-align:center; font-family:'Archivo Black',sans-serif;font-style:italic;line-height:1.02;color:#e5141e;-webkit-text-stroke:4px #fff;paint-order:stroke fill;text-shadow:0 0 50px rgba(229,20,30,0.7);letter-spacing:-0.01em;font-size:86px; }
+    #primer-art { position:absolute; left:140px; top:850px; width:640px; height:400px; }
+  </style>
+  <div id="root" data-composition-id="primer" data-width="1080" data-height="1920">
+    <svg id="primer-art" class="clip" data-start="0" data-duration="4.39" viewBox="0 0 640 400" data-layout-ignore><g class="dino"><path d="M120 300 Q140 200 260 200 L380 200 Q420 120 470 110 L540 110 Q560 130 540 150 L480 160 Q450 220 420 260 L430 340 L400 340 L390 280 L300 290 L300 340 L270 340 L260 290 Q180 300 60 260 Q100 300 120 300 Z" fill="#4cc552" stroke="#fff" stroke-width="8" stroke-linejoin="round"/><circle cx="510" cy="128" r="7" fill="#0a0a0a"/></g></svg>
+    <div id="primer-e0" class="clip" data-start="0.20" data-duration="4.19">ya eran antiquísimos</div>
+    <div id="primer-e1" class="clip" data-start="1.42" data-duration="2.97">cuando apareció</div>
+    <div id="primer-e2" class="clip" data-start="2.36" data-duration="2.03">EL PRIMER<br>DINOSAURIO</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#primer-art", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)" }, 0.3);
+    tl.fromTo("#primer-art", { y: 0 }, { y: -20, duration: 3.19, ease: "sine.inOut", immediateRender: false }, 0.8);
+    tl.fromTo("#primer-e0", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 0.22);
+    tl.fromTo("#primer-e1", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 1.44);
+    tl.fromTo("#primer-e2", { opacity: 0, scale: 1.9 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power4.in" }, 2.38);
+    tl.fromTo("#primer-art .dino", { x: -40 }, { x: 30, duration: 4.39, ease: "sine.inOut" }, 0);
+    tl.to(["#primer-e0", "#primer-e1", "#primer-e2", "#primer-art"], { opacity: 0, y: -60, duration: 0.26, stagger: 0.015, ease: "power2.in" }, 4.09);
+    window.__timelines["primer"] = tl;
+  </script>
+</template>

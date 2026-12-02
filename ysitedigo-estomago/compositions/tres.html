@@ -1,0 +1,26 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #tres-e0 { position:absolute; left:150px; top:320px; width:720px; text-align:center; font-family:'Archivo Black',sans-serif;font-style:italic;line-height:1.1;color:#fff;font-size:58px; }
+    #tres-e1 { position:absolute; left:150px; top:473px; width:720px; text-align:center; font-family:'Inter',sans-serif;font-weight:700;line-height:1.18;color:#d8d8d8;font-size:50px; }
+    #tres-e2 { position:absolute; left:150px; top:558px; width:720px; text-align:center; font-family:'Archivo Black',sans-serif;font-style:italic;line-height:1.02;color:#e5141e;-webkit-text-stroke:4px #fff;paint-order:stroke fill;text-shadow:0 0 50px rgba(229,20,30,0.7);letter-spacing:-0.01em;font-size:100px; }
+    #tres-art { position:absolute; left:140px; top:850px; width:640px; height:400px; }
+  </style>
+  <div id="root" data-composition-id="tres" data-width="1080" data-height="1920">
+    <svg id="tres-art" class="clip" data-start="0" data-duration="3.92" viewBox="0 0 640 400" data-layout-ignore><g class="rot"><path d="M190 200 A130 130 0 0 1 430 130" fill="none" stroke="#e5141e" stroke-width="22" stroke-linecap="round"/><polygon points="455,105 445,170 395,135" fill="#e5141e"/><path d="M450 200 A130 130 0 0 1 210 270" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round"/><polygon points="185,295 195,230 245,265" fill="#fff"/></g><text x="320" y="235" text-anchor="middle" font-family="Archivo Black, sans-serif" font-style="italic" font-size="110" fill="#fff">3</text></svg>
+    <div id="tres-e0" class="clip" data-start="0.20" data-duration="3.72">por eso se renuevan</div>
+    <div id="tres-e1" class="clip" data-start="0.82" data-duration="3.10">más o menos, cada</div>
+    <div id="tres-e2" class="clip" data-start="2.44" data-duration="1.48">3 DÍAS</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#tres-art", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)" }, 0.3);
+    tl.fromTo("#tres-art", { y: 0 }, { y: -20, duration: 2.72, ease: "sine.inOut", immediateRender: false }, 0.8);
+    tl.fromTo("#tres-e0", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 0.22);
+    tl.fromTo("#tres-e1", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 0.84);
+    tl.fromTo("#tres-e2", { opacity: 0, scale: 1.9 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power4.in" }, 2.46);
+    tl.fromTo("#tres-art .rot", { rotation: 0 }, { rotation: 360, svgOrigin: "320 200", duration: 3.92, ease: "none" }, 0);
+    tl.to(["#tres-e0", "#tres-e1", "#tres-e2", "#tres-art"], { opacity: 0, y: -60, duration: 0.26, stagger: 0.015, ease: "power2.in" }, 3.62);
+    window.__timelines["tres"] = tl;
+  </script>
+</template>

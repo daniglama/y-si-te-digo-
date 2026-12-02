@@ -1,0 +1,26 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #neutra-e0 { position:absolute; left:150px; top:320px; width:720px; text-align:center; font-family:'Inter',sans-serif;font-weight:700;line-height:1.18;color:#d8d8d8;font-size:50px; }
+    #neutra-e1 { position:absolute; left:150px; top:464px; width:720px; text-align:center; font-family:'Archivo Black',sans-serif;font-style:italic;line-height:1.02;color:#e5141e;-webkit-text-stroke:4px #fff;paint-order:stroke fill;text-shadow:0 0 50px rgba(229,20,30,0.7);letter-spacing:-0.01em;font-size:92px; }
+    #neutra-e2 { position:absolute; left:190px; top:583px; width:640px; padding:14px 18px 20px; border-radius:20px; background:#fff; text-align:center; font-family:'Inter',sans-serif;font-weight:900;line-height:1.3;color:#0a0a0a;font-size:40px; }
+    #neutra-art { position:absolute; left:140px; top:850px; width:640px; height:400px; }
+  </style>
+  <div id="root" data-composition-id="neutra" data-width="1080" data-height="1920">
+    <svg id="neutra-art" class="clip" data-start="0" data-duration="5.52" viewBox="0 0 640 400" data-layout-ignore><path class="esc" d="M320 30 L500 90 L500 200 Q500 320 320 380 Q140 320 140 200 L140 90 Z" fill="#0a0a0a" stroke="#fff" stroke-width="14" stroke-linejoin="round"/><path d="M245 205 L300 260 L400 150" fill="none" stroke="#4cc552" stroke-width="28" stroke-linecap="round" stroke-linejoin="round" class="tick"/></svg>
+    <div id="neutra-e0" class="clip" data-start="0.20" data-duration="5.32">bajo esa capa, la pared queda</div>
+    <div id="neutra-e1" class="clip" data-start="2.48" data-duration="3.04">CASI NEUTRA</div>
+    <div id="neutra-e2" class="clip" data-start="3.95" data-duration="1.57">pH ≈ 7</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#neutra-art", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)" }, 0.3);
+    tl.fromTo("#neutra-art", { y: 0 }, { y: -20, duration: 4.32, ease: "sine.inOut", immediateRender: false }, 0.8);
+    tl.fromTo("#neutra-e0", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 0.22);
+    tl.fromTo("#neutra-e1", { opacity: 0, scale: 1.9 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power4.in" }, 2.50);
+    tl.fromTo("#neutra-e2", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.5)" }, 3.97);
+    tl.fromTo("#neutra-art .tick", { strokeDasharray: 300, strokeDashoffset: 300 }, { strokeDashoffset: 0, duration: 0.6, ease: "power2.out" }, 1.0);
+    tl.to(["#neutra-e0", "#neutra-e1", "#neutra-e2", "#neutra-art"], { opacity: 0, y: -60, duration: 0.26, stagger: 0.015, ease: "power2.in" }, 5.22);
+    window.__timelines["neutra"] = tl;
+  </script>
+</template>
