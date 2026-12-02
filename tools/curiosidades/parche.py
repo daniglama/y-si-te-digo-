@@ -77,6 +77,19 @@ cambia(py, "ideas_ysitedigo.json", "\n\ndef fallo(msg):",
        'if _YS.exists():\n    IDEAS.update({int(k): v for k, v in json.loads(_YS.read_text(encoding="utf-8")).items()})\n'
        '\n\ndef fallo(msg):')
 
+# 5. alineado de la voz: Whisper con el guion entero como «initial_prompt» a veces se salta frases enteras
+#    (se quedaba en 6–30 palabras oídas de 90). Se transcribe también sin prompt y se queda el que más casa con el guion.
+cambia(py, "_alinear_mejor",
+       '    oidas = [(w.word.strip(), float(w.start), float(w.end)) for s in segs for w in (s.words or []) if w.word.strip()]\n',
+       '    oidas = [(w.word.strip(), float(w.start), float(w.end)) for s in segs for w in (s.words or []) if w.word.strip()]\n'
+       '    def _alinear_mejor(o):  # «¿Y si te digo?»: nº de palabras del guion que casan\n'
+       '        sm = difflib.SequenceMatcher(None, [normal(w) for w in palabras_guion], [normal(w) for w, _, _ in o], autojunk=False)\n'
+       '        return sum(b.size for b in sm.get_matching_blocks())\n'
+       '    segs2, _ = modelo.transcribe(str(voz), language="es", word_timestamps=True, vad_filter=False, condition_on_previous_text=False)\n'
+       '    oidas2 = [(w.word.strip(), float(w.start), float(w.end)) for s in segs2 for w in (s.words or []) if w.word.strip()]\n'
+       '    if _alinear_mejor(oidas2) > _alinear_mejor(oidas):\n'
+       '        oidas = oidas2\n')
+
 importes, filas, meta_py = [], [], {}
 for carpeta in sorted(ANIMADAS.glob("*/meta.json")) if ANIMADAS.exists() else []:
     d = carpeta.parent
