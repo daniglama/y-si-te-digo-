@@ -20,7 +20,9 @@ Este manual lo siguen las tareas programadas. Léelo entero antes de empezar.
 
 ## 2. Guion
 
-- Shorts de **20–30 s** (la plantilla acelera la voz un 10 %): 7–10 frases cortas, **una por línea** en `guion.txt`.
+- **Todos los vídeos duran entre 35 y 60 s** (duración final del MP4, cierre incluido). Apunta a 40–50 s: unas **120–180 palabras** en 12–18 frases cortas, **una por línea** en `guion.txt` (la plantilla acelera la voz un 10 %; con VoiceStudio M1 salen unas 3,3 palabras por segundo).
+- Comprueba la duración tras `./curiosidades voz <n>` (la línea «Voz preparada: … en X s»; el vídeo dura X + 0,6 s): si queda por debajo de 35 s o por encima de 59 s, alarga o recorta el guion y vuelve a generar la voz **antes** de escribir las escenas. Ignora su aviso «La voz dura más de 40 s» (es de la plantilla original).
+- Con más duración, cuenta más: un segundo dato o detalle sorprendente, una comparación con algo cotidiano y el giro final; no rellenes con frases vacías.
 - Estructura fija: primera línea «¿Y si te digo... que …?» → desarrollo con cifras → giro («Pero hay algo más.») → última línea exactamente «Suscríbete, y descubre algo nuevo cada semana.» (la marca coloca la burbuja y el cierre con esas frases).
 - Números escritos en palabras («quince centímetros»); en `meta.json` y la descripción sí van en cifras.
 - Cada escena se ancla a una palabra que dice la voz: piensa una escena por frase y evita que la palabra de anclaje se repita antes (si se repite, usa `vez`).
@@ -44,7 +46,7 @@ La voz del canal es **VoiceStudio** (motor Supertonic 3, licencia OpenRAIL-M ace
 2. **Carpeta del Short:** `animadas/<n>-<tema-corto>/`, con `n` = el mayor `n` de `animadas/*/meta.json` + 1 (empiezan en 101). Dentro:
    - `guion.txt` (sección 2).
    - `meta.json`: `n`, `titulo` (corto, sin «?» ni «/»), `subir` (título de YouTube < 70 caracteres con emoji y `#shorts`), `descripcion` (dato desarrollado, fuente, «🔔 Suscríbete…», una pregunta), `tags` (6–8 hashtags con `#YSiTeDigo`), `musica` (`sneaky-snitch.mp3`, `mischief-maker.mp3` o `marty-gots-a-plan.mp3`).
-3. **Fondos (gratis, en local):** 2–3 escenarios que cuenten la historia, verticales y sin personas en primer plano:
+3. **Fondos (gratis, en local):** 3–4 escenarios que cuenten la historia (con 35–60 s hacen falta más planos: unos 12–18, uno por frase), verticales y sin personas en primer plano:
    `HF_HUB_DISABLE_XET=1 ~/fondos-venv/bin/python tools/curiosidades/fondos.py animadas/<n>-<tema>/fondos <nombre> "<escena en inglés: lugar, época, luz, suelo despejado delante>" --semilla 7`
    (~1 min cada uno; crea `<nombre>.jpg` 1536×2752 y `<nombre>_prof.png`). **Míralos** (haz una hoja de contacto con PIL y ábrela con Read). Si salen texto, caras grandes, deformaciones o no se reconoce el tema, repite con otra `--semilla` o describe mejor la escena. Anota dónde está el suelo libre (u, v) y su profundidad: `d = pixel(<nombre>_prof.png, u, v) / 255` (blanco = cerca).
 4. **Voz:** sección 3; luego `python3 tools/curiosidades/parche.py` y `cd curiosidades-animadas && ./curiosidades voz <n>`. Debe oír con claridad ≥ 90 % de las palabras; si no, revisa que `guion.txt` coincide con lo que dice la voz.
@@ -57,7 +59,7 @@ La voz del canal es **VoiceStudio** (motor Supertonic 3, licencia OpenRAIL-M ace
    - Sonidos de `public/comun/sfx/` anclados a palabras (`golpe`, `impacto`, `pop`, `ding`, `whoosh`, `monedas`, `tictac`, `aplausos`…).
    - Solo código nuevo en `animadas/`; no edites `curiosidades-animadas/` a mano (se regenera; los cambios del motor van en `tools/curiosidades/parche.py` o `marca.tsx`).
 6. **Comprobar:** `python3 tools/curiosidades/parche.py`, `./curiosidades tsc` hasta «El código está bien». Luego un fotograma por escena: `npx remotion still src/index.ts short-<n> <ruta>.png --props '{"n":<n>,"sinVoz":true,"variante":0}' --frame=<f> --scale=0.34` (fotogramas = segundo de la palabra × 30, de `public/voces/<n>/voz.tiempos.json`), júntalos en una hoja y **mírala**. Corrige muñecos cortados por los bordes, caras tapadas por los brazos, textos fuera de pantalla o sobre los subtítulos (y ≈ 1290) y flechas cortadas.
-7. **Montar:** `./curiosidades montar <n> --variante 0` (siempre `--variante 0`: nuestros fondos tienen una sola versión). Tarda unos 15–20 min por Short (CPU). Sale en `curiosidades-animadas/Vídeos listos/<n> - <titulo> (0).mp4` con su `.txt`. Cópialo a la raíz del repo como `ysitedigo-<tema-corto>.mp4` y comprueba el audio con `npx hyperframes@0.10.0 audio <mp4> --json` (sin clipping).
+7. **Montar:** `./curiosidades montar <n> --variante 0` (siempre `--variante 0`: nuestros fondos tienen una sola versión). Tarda unos 40 s de render por cada segundo de vídeo (CPU): 25–40 min por Short. Lánzalo en segundo plano y mientras tanto prepara el Short siguiente (guion, fondos, voz y escenas); monta de uno en uno, no dos a la vez. Sale en `curiosidades-animadas/Vídeos listos/<n> - <titulo> (0).mp4` con su `.txt`. Cópialo a la raíz del repo como `ysitedigo-<tema-corto>.mp4` y comprueba el audio con `npx hyperframes@0.10.0 audio <mp4> --json` (sin clipping).
 8. **Guardar:** commit de `animadas/<n>-<tema>/` (guion, meta, idea.tsx, fondos y `assets/voice/`) y del `.mp4`.
 
 **Respaldo:** si la plantilla no se puede instalar o el montaje falla y no lo puedes arreglar, haz ese Short con HyperFrames como antes (plantilla `ysitedigo-arboles/`, su `CLAUDE.md`, `npx hyperframes@0.10.0 check/snapshot/render`, zona segura y 288–1248 / x 120–888) y explica el motivo en el resumen.
