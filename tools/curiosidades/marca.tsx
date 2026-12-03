@@ -168,9 +168,69 @@ const hacerCierre = (personaje: Personaje, palo?: Punto): React.FC<{ dur: number
   return Cierre;
 };
 
-/** Añade la marca a una idea. El guion tiene que terminar en «Suscríbete, y descubre algo nuevo cada semana.» */
-export const conMarca = (idea: IdeaDef, personaje: Personaje, opciones: { palo?: Punto } = {}): IdeaDef => {
+/** BUCLE: envuelve el último plano. Desde la palabra del bucle aparece SUSCRÍBETE + @Ysitedigo-world (sin voz);
+ *  en el último segundo vuelve la burbuja «¿Y si te digo...?» en el mismo sitio que en el fotograma 0 y el botón se va,
+ *  así el final enlaza con el principio cuando YouTube repite el Short. */
+const conBucle = (Plano: React.FC<{ dur: number }>, desde: string): React.FC<{ dur: number }> => {
+  const Bucle: React.FC<{ dur: number }> = ({ dur }) => {
+    const f = useCurrentFrame();
+    const { E } = useVoz();
+    const ini = E(desde);
+    const pop = (a: number) => Easing.out(Easing.back(2.2))(suave(f, a, a + 9, (x) => x));
+    const burbuja = dur - 30; // 1 s antes del final
+    const fueraBoton = suave(f, burbuja - 6, burbuja + 6);
+    const latido = 1 + Math.sin(f * 0.25) * 0.025;
+    return (
+      <>
+        <Plano dur={dur} />
+        <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0.65), rgba(0,0,0,0) 32%)", opacity: Math.max(suave(f, ini, ini + 8) * (1 - fueraBoton) * 0.8, suave(f, burbuja, burbuja + 6)) }} />
+        <div
+          style={{
+            position: "absolute",
+            left: 540,
+            top: 420,
+            transform: `translate(-50%, -50%) scale(${pop(ini) * (1 - fueraBoton) + 0.0001}) rotate(-2deg)`,
+            padding: "18px 52px 22px",
+            borderRadius: 24,
+            background: ROJO,
+            border: `${LINEA}px solid #fff`,
+            boxShadow: "0 10px 0 #7a0a10, 0 0 50px rgba(229,20,30,0.6)",
+            fontFamily: "Montserrat",
+            fontWeight: 900,
+            fontStyle: "italic",
+            fontSize: 58,
+            color: "#fff",
+            whiteSpace: "nowrap",
+          }}
+        >
+          ▶ SUSCRÍBETE
+        </div>
+        <div style={{ position: "absolute", left: 540, top: 525, transform: "translate(-50%, -50%)", opacity: suave(f, ini + 6, ini + 14) * (1 - fueraBoton), fontFamily: "Montserrat", fontWeight: 800, fontSize: 40, color: "#fff", WebkitTextStroke: `6px ${TINTA}`, paintOrder: "stroke fill", whiteSpace: "nowrap" }}>
+          @Ysitedigo-world
+        </div>
+        {f >= burbuja && <Burbuja x={540} y={400} escala={interpolate(f, [burbuja, burbuja + 8], [0.92, 1], { ...clamp, easing: Easing.out(Easing.back(2)) }) * latido} />}
+      </>
+    );
+  };
+  return Bucle;
+};
+
+/** Añade la marca a una idea.
+ *  · Con `bucle` (lo normal desde el 03/12): el guion NO dice «Suscríbete»; `bucle` = primeras palabras de la última
+ *    frase (la que regresa al gancho). El último plano debe repetir el escenario y encuadre del primero.
+ *  · Sin `bucle` (Shorts 101–107): el guion termina en «Suscríbete, y descubre algo nuevo cada semana.» y se añade
+ *    el plano de cierre negro. */
+export const conMarca = (idea: IdeaDef, personaje: Personaje, opciones: { palo?: Punto; bucle?: string } = {}): IdeaDef => {
   const [primero, ...resto] = idea.planos;
+  if (opciones.bucle) {
+    const ultimo = resto.length ? resto[resto.length - 1] : null;
+    if (!ultimo) throw new Error("El modo bucle necesita al menos dos planos");
+    return {
+      ...idea,
+      planos: [{ ...primero, C: conGancho(primero.C) }, ...resto.slice(0, -1), { ...ultimo, C: conBucle(ultimo.C, opciones.bucle) }],
+      sonidos: [{ archivo: "pop.wav", en: "Y si te digo", vol: 0.8 }, ...idea.sonidos, { archivo: "ding.wav", en: opciones.bucle, vol: 0.7 }],
+    };
+  }
   return {
     ...idea,
     subtitulosHasta: "Suscríbete",

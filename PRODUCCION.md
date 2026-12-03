@@ -20,12 +20,22 @@ Este manual lo siguen las tareas programadas. Léelo entero antes de empezar.
 
 ## 2. Guion
 
-- **Todos los vídeos duran entre 35 y 60 s** (duración final del MP4, cierre incluido). Apunta a 40–50 s: unas **120–180 palabras** en 12–18 frases cortas, **una por línea** en `guion.txt` (la plantilla acelera la voz un 10 %; con VoiceStudio M1 salen unas 3,3 palabras por segundo).
-- Comprueba la duración tras `./curiosidades voz <n>` (la línea «Voz preparada: … en X s»; el vídeo dura X + 0,6 s): si queda por debajo de 35 s o por encima de 59 s, alarga o recorta el guion y vuelve a generar la voz **antes** de escribir las escenas. Ignora su aviso «La voz dura más de 40 s» (es de la plantilla original).
-- Con más duración, cuenta más: un segundo dato o detalle sorprendente, una comparación con algo cotidiano y el giro final; no rellenes con frases vacías.
-- Estructura fija: primera línea «¿Y si te digo... que …?» → desarrollo con cifras → giro («Pero hay algo más.») → última línea exactamente «Suscríbete, y descubre algo nuevo cada semana.» (la marca coloca la burbuja y el cierre con esas frases).
+- **Todos los vídeos duran entre 35 y 60 s** (duración final del MP4). Con la estructura de abajo, apunta a **50–58 s**: unas **165–190 palabras** en 14–20 frases cortas, **una por línea** en `guion.txt` (la plantilla acelera la voz un 10 %; con VoiceStudio M1 salen unas 3,3 palabras por segundo).
+- Comprueba la duración tras `./curiosidades voz <n>` (la línea «Voz preparada: … en X s»; el vídeo dura X + 0,6 s): si queda por debajo de 35 s o por encima de 59 s, alarga o recorta el guion y vuelve a generar la voz **antes** de escribir las escenas. Mira también en `public/voces/<n>/voz.tiempos.json` en qué segundo empieza cada bloque. Ignora el aviso «La voz dura más de 40 s» (es de la plantilla original).
+
+### Estructura obligatoria: GANCHO → SPIKE → PUENTE → BUCLE
+
+| Bloque | Tiempo | Qué va |
+|---|---|---|
+| **GANCHO** | 0–3 s | La frase más sorprendente, **primero**. Sin introducción ni contexto. Es la primera línea: «¿Y si te digo... que <el dato más impactante>?» en ≤ 10 palabras. |
+| **SPIKE** | 4–30 s | **Información nueva cada ~8 s** (3–4 datos o detalles con cifras). Sin relleno: cada frase genera la siguiente (causa → consecuencia, «y eso significa que…», «por eso…»). |
+| **PUENTE** | 31–50 s | Empieza **exactamente** con «Pero esto es de lo que nadie habla...» y cuenta lo más desconocido o el giro. Retiene a quien iba a deslizar. |
+| **BUCLE** | últimos 5 s | Una frase (~12–16 palabras) que **regresa al gancho** y enlaza con el principio, para que al repetirse el Short la última palabra lleve a «¿Y si te digo...». Ejemplo: «…y la próxima vez que la veas, acuérdate de lo que te dije al principio.» **No digas «Suscríbete»**: la marca lo pone en pantalla. |
+
+- En las escenas: el último plano (el del BUCLE) **repite el escenario, el encuadre y la posición del protagonista del primer plano**, para que el salto del final al principio no se note; `conMarca(…, { bucle: "<primeras palabras de la frase del bucle>" })` pone el botón SUSCRÍBETE y @Ysitedigo-world durante esa frase y, en el último segundo, vuelve la burbuja «¿Y si te digo...?» en el mismo sitio que en el fotograma 0.
+- Ancla un plano o efecto a cada dato del SPIKE y al «Pero» del PUENTE (cambio de escena con `barrido` y un sonido).
 - Números escritos en palabras («quince centímetros»); en `meta.json` y la descripción sí van en cifras.
-- Cada escena se ancla a una palabra que dice la voz: piensa una escena por frase y evita que la palabra de anclaje se repita antes (si se repite, usa `vez`).
+- Cada escena se ancla a una palabra que dice la voz: piensa una escena por frase y evita que la palabra de anclaje se repita antes (si se repite, usa `vez`). La frase del BUCLE repite palabras del GANCHO: ánclala con palabras que no estén antes o con `vez`.
 
 ## 3. Voz: VoiceStudio
 
@@ -38,7 +48,7 @@ La voz del canal es **VoiceStudio** (motor Supertonic 3, licencia OpenRAIL-M ace
 
 ## 4. Montaje: Curiosidades Animadas
 
-**Todos los Shorts se hacen con la plantilla Curiosidades Animadas** (muñecos 2D dentro de fondos en 2.5D, cámara en movimiento, subtítulos de 1–2 palabras) con la marca «¿Y si te digo?» (burbuja roja al empezar y cierre negro/rojo con SUSCRÍBETE y @Ysitedigo-world). Ejemplo completo y probado: **`animadas/101-torre-eiffel/`** — léelo entero antes de empezar.
+**Todos los Shorts se hacen con la plantilla Curiosidades Animadas** (muñecos 2D dentro de fondos en 2.5D, cámara en movimiento, subtítulos de 1–2 palabras) con la marca «¿Y si te digo?» (burbuja roja al empezar; en el BUCLE final, botón SUSCRÍBETE y @Ysitedigo-world y vuelta de la burbuja). Ejemplo completo y probado: **`animadas/101-torre-eiffel/`** — léelo entero antes de empezar.
 
 **Licencia de la plantilla:** se puede usar para publicar y monetizar, pero **no redistribuirla**: la carpeta `curiosidades-animadas/` está en `.gitignore` y nunca se sube. En el repo solo van nuestros ficheros (`tools/curiosidades/`, `animadas/`). Al terminar un Short, cada `.txt` de «Vídeos listos» trae el crédito de la música (Creative Commons BY 4.0, Kevin MacLeod): **tiene que ir en la descripción de YouTube**.
 
@@ -51,7 +61,7 @@ La voz del canal es **VoiceStudio** (motor Supertonic 3, licencia OpenRAIL-M ace
    (~1 min cada uno; crea `<nombre>.jpg` 1536×2752 y `<nombre>_prof.png`). **Míralos** (haz una hoja de contacto con PIL y ábrela con Read). Si salen texto, caras grandes, deformaciones o no se reconoce el tema, repite con otra `--semilla` o describe mejor la escena. Anota dónde está el suelo libre (u, v) y su profundidad: `d = pixel(<nombre>_prof.png, u, v) / 255` (blanco = cerca).
 4. **Voz:** sección 3; luego `python3 tools/curiosidades/parche.py` y `cd curiosidades-animadas && ./curiosidades voz <n>`. Debe oír con claridad ≥ 90 % de las palabras; si no, revisa que `guion.txt` coincide con lo que dice la voz.
 5. **Escenas (`animadas/<n>-<tema>/idea.tsx`):** copia la estructura de `animadas/101-torre-eiffel/idea.tsx` y mira también `curiosidades-animadas/src/ideas/1.tsx` … `5.tsx` (los planos hechos por la plantilla).
-   - Importa de `../motor/...` y `../marca`; exporta `IDEA` = `conMarca({ id: "ys<n>", fondos: [...], musica, planos, sonidos }, PROTAGONISTA)`.
+   - Importa de `../motor/...` y `../marca`; exporta `IDEA` = `conMarca({ id: "ys<n>", fondos: [...], musica, planos, sonidos }, PROTAGONISTA, { bucle: "<primeras palabras de la frase del bucle>" })`. (Los Shorts 101–107 son del formato anterior, con «Suscríbete» hablado y cierre negro: no copies ese final.)
    - Un plano por frase: `{ C, empieza: "<palabras exactas de la voz>", vez?, entrada: "barrido" | "fundido" }` (el primero `empieza: null`). Dentro, `E("palabra", vez)` = fotograma en que se dice; úsalo para gestos, textos y golpes.
    - Cámara siempre en movimiento: `encuadre(g)` con `x, y, zoom` que cambian con `suave(g, 0, dur, lineal)`; `useProyeccion(encuadre)` y `pro(u, v, d)` para poner muñecos/textos sobre el fondo; tamaño con `escalaMuneco(p, 0.22–0.33)`.
    - Muñecos: `Muneco` con `Personaje` (ropa, sombrero `gorra|chistera|bombin|gorro|peluca|ninguno`, bufanda, bigote, vestido…) y `pose` (`cara`: normal, chulo, susto, feliz, enfadado, triste, dormido; `andar`, `manoA/manoB`, `palo`, `gota`, `salto`, `mira`, `enMano`). Primer plano de cara: `escala` 2.4 con `y = 880 + 312 * escala` (como `Algo` en el ejemplo).
