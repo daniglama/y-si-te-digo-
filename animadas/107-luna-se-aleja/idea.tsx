@@ -136,36 +136,36 @@ const Tierra: React.FC<{ x: number; y: number; r: number; gira: number; id: stri
 };
 
 const P1 = plano({ fondo: "playa", enc: [0.5, 0.62, 1.1, 0.5, 0.5, 1.2], munecos: [{ u: 0.35, du: 0.12, v: 0.9, d: 0.84, alto: 0.3, per: ASTRONOMO, luz: LUZ_LUNA, pose: (f, E) => (f >= E("aleja") - 3 ? { cara: "susto", manoB: { x: 120, y: -430 }, mira: 0.6, parpadeo: 12 } : { cara: "normal", andar: f * 0.3, mira: 0.5, parpadeo: 12 }) }] }, "l1");
-const P2 = plano({ fondo: "espacio", enc: [0.5, 0.4, 1.2, 0.5, 0.5, 1.35], debajo: (f) => <Tierra x={760} y={360} r={170} gira={f * 0.004} id="a" />, textos: [{ x: 540, y: 820, en: "trescientos", texto: "384.000 km", tam: 120, color: ROJO, giro: -4 }] }, "l2");
+const P2 = plano({ fondo: "espacio", enc: [0.5, 0.4, 1.2, 0.5, 0.5, 1.35], debajo: (f) => <><div style={{ position: "absolute", inset: 0, background: "#808080", mixBlendMode: "saturation" }} /><Tierra x={760} y={360} r={170} gira={f * 0.004} id="a" /></>, textos: [{ x: 540, y: 820, en: "trescientos", texto: "384.000 km", tam: 120, color: ROJO, giro: -4 }] }, "l2");
 const P3 = plano({
   fondo: "espacio", enc: [0.5, 0.5, 1.35, 0.5, 0.45, 1.2],
-  debajo: (f) => <Tierra x={800} y={300} r={130} gira={f * 0.004} id="b" />,
+  debajo: (f) => <><div style={{ position: "absolute", inset: 0, background: "#808080", mixBlendMode: "saturation" }} /><Tierra x={800} y={300} r={130} gira={f * 0.004} id="b" /></>,
   encima: (f, E) => { const a = E("separa"); const k = Easing.out(Easing.back(2))(suave(f, a, a + 12, lineal)); return <Flecha x={540} y={1060} largo={260 * k + 1} giro={0} />; },
   textos: [{ x: 540, y: 520, en: "tres", texto: "+3,8 cm", tam: 150, color: ROJO, giro: -5 }, { x: 540, y: 660, en: "año", vez: 1, texto: "cada año", tam: 80, golpe: false }],
 }, "l3");
-const P4 = plano({ fondo: "playa", enc: [0.5, 0.62, 1.25, 0.5, 0.6, 1.4], textos: [{ x: 540, y: 420, en: "uñas", texto: "como tus uñas", tam: 90, letra: "tiza", giro: -4 }], munecos: [{ u: 0.5, v: 0.9, d: 0.84, alto: 0.33, per: ASTRONOMO, luz: LUZ_LUNA, pose: (f, E) => ({ cara: f >= E("uñas") ? "feliz" : "chulo", manoA: { x: -150, y: -330 }, manoB: { x: 150, y: -330 }, parpadeo: 7 }) }] }, "l4");
-const P5 = plano({ fondo: "observatorio", enc: [0.5, 0.62, 1.1, 0.5, 0.58, 1.25], textos: [{ x: 760, y: 430, en: "sabemos", texto: "?", tam: 220, letra: "tiza", golpe: false }, { x: 540, y: 600, en: "espejos", texto: "ESPEJOS", tam: 130, color: ROJO, giro: -5 }], munecos: [{ u: 0.4, v: 0.9, d: 0.8, alto: 0.3, per: ASTRONOMO, luz: LUZ_LUNA, pose: (f, E) => ({ cara: f >= E("espejos") ? "chulo" : "triste", manoB: f >= E("espejos") ? { x: 120, y: -430 } : { x: 170, y: -400 }, mira: 0.5, parpadeo: 4 }) }] }, "l5");
+const P4 = plano({ fondo: "playa", enc: [0.5, 0.62, 1.25, 0.5, 0.6, 1.4], textos: [{ x: 540, y: 420, en: "uñas", texto: "como tus uñas", tam: 100, giro: -4 }], munecos: [{ u: 0.5, v: 0.9, d: 0.84, alto: 0.33, per: ASTRONOMO, luz: LUZ_LUNA, pose: (f, E) => ({ cara: f >= E("uñas") ? "feliz" : "chulo", manoA: { x: -150, y: -330 }, manoB: { x: 150, y: -330 }, parpadeo: 7 }) }] }, "l4");
+const P5 = plano({ fondo: "observatorio", enc: [0.5, 0.62, 1.1, 0.5, 0.58, 1.25], textos: [{ x: 760, y: 430, en: "sabemos", texto: "?", tam: 220, letra: "tiza", golpe: false }, { x: 540, y: 600, en: "espejos", texto: "ESPEJOS", tam: 130, color: ROJO, giro: -5 }], munecos: [{ u: 0.33, v: 0.92, d: 0.7, alto: 0.28, per: ASTRONOMO, luz: LUZ_LUNA, pose: (f, E) => ({ cara: f >= E("espejos") ? "chulo" : "triste", manoB: f >= E("espejos") ? { x: 120, y: -430 } : { x: 170, y: -400 }, mira: 0.5, parpadeo: 4 }) }] }, "l5");
 const P6 = plano({
   fondo: "espacio", enc: [0.5, 0.62, 1.15, 0.5, 0.58, 1.3],
-  debajo: (f) => <Tierra x={800} y={250} r={110} gira={f * 0.004} id="c" />,
-  encima: (f, E, dur, pro) => { const e = pro(0.62, 0.9, 0.8); return <Espejo x={e.x} y={e.y} s={escalaMuneco(e, 0.3) * 1.8} brillo={0.3} />; },
+  debajo: (f) => <><div style={{ position: "absolute", inset: 0, background: "#808080", mixBlendMode: "saturation" }} /><Tierra x={800} y={250} r={110} gira={f * 0.004} id="c" /></>,
+  encima: (f, E, dur, pro) => { const e = pro(0.64, 0.9, 0.5); return <Espejo x={e.x} y={e.y} s={escalaMuneco(e, 0.3) * 0.9} brillo={0.3} />; },
   textos: [{ x: 540, y: 420, en: "Apolo", texto: "Apolo 11", tam: 120, color: ROJO, giro: -4 }, { x: 540, y: 550, en: "sesenta", texto: "1969", tam: 90, golpe: false }],
-  munecos: [{ u: 0.36, v: 0.9, d: 0.8, alto: 0.3, per: ASTRONAUTA, luz: LUZ_DIA, pose: (f, E) => ({ cara: "feliz", manoB: f >= E("dejaron") ? { x: 170, y: -260 } : null, salto: Math.abs(Math.sin(f * 0.12)) * 0.3, parpadeo: 9 }) }],
+  munecos: [{ u: 0.34, v: 0.9, d: 0.47, alto: 0.28, per: ASTRONAUTA, luz: LUZ_DIA, pose: (f, E) => ({ cara: "feliz", manoB: f >= E("dejaron") ? { x: 170, y: -260 } : null, salto: Math.abs(Math.sin(f * 0.12)) * 0.3, parpadeo: 9 }) }],
 }, "l6");
 const P7 = plano({
   fondo: "observatorio", enc: [0.5, 0.55, 1.15, 0.5, 0.45, 1.3],
-  encima: (f, E) => { const a = E("láser"); const k = suave(f, a - 2, a + 6); return (<svg style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }} width={1} height={1}><line x1={540} y1={760} x2={540 + (840 - 540) * k} y2={760 + (80 - 760) * k} stroke="#6dff7a" strokeWidth={14 + Math.sin(f) * 3} strokeLinecap="round" opacity={0.95} /><line x1={540} y1={760} x2={540 + (840 - 540) * k} y2={760 + (80 - 760) * k} stroke="#ffffff" strokeWidth={4} /></svg>); },
-  textos: [{ x: 380, y: 420, en: "láser", texto: "LÁSER", tam: 130, color: "#6dff7a", giro: -5 }],
+  encima: (f, E) => { const a = E("láser"); const k = suave(f, a - 2, a + 6); return (<svg style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }} width={1} height={1}><line x1={560} y1={430} x2={560 + (1000 - 560) * k} y2={430 + (-60 - 430) * k} stroke="#6dff7a" strokeWidth={14 + Math.sin(f) * 3} strokeLinecap="round" opacity={0.95} /><line x1={560} y1={430} x2={560 + (1000 - 560) * k} y2={430 + (-60 - 430) * k} stroke="#ffffff" strokeWidth={4} /></svg>); },
+  textos: [{ x: 320, y: 300, en: "láser", texto: "LÁSER", tam: 130, color: "#6dff7a", giro: -5 }],
 }, "l7");
 const P8 = plano({
   fondo: "espacio", enc: [0.5, 0.45, 1.2, 0.5, 0.5, 1.3],
-  debajo: (f) => <><Tierra x={540} y={260} r={120} gira={f * 0.004} id="d" /><Espejo x={540} y={1110} s={0.9} brillo={0.6} /></>,
+  debajo: (f) => <><div style={{ position: "absolute", inset: 0, background: "#808080", mixBlendMode: "saturation" }} /><Tierra x={540} y={260} r={120} gira={f * 0.004} id="d" /><Espejo x={540} y={1110} s={0.9} brillo={0.6} /></>,
   encima: (f, E) => { const a = E("va"); const t = ((f - a) / 30) % 2.5; const ida = t < 1.25 ? t / 1.25 : 2 - t / 1.25; const y = 300 + ida * 700; return (<>
     <svg style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }} width={1} height={1}><line x1={540} y1={300} x2={540} y2={1000} stroke="#6dff7a" strokeWidth={6} strokeDasharray="20 18" opacity={0.6} /><circle cx={540} cy={f >= a ? y : 300} r={26} fill="#6dff7a" stroke={TINTA} strokeWidth={6} /></svg>
     <TextoEscena x={780} y={640} tam={130 * salta(f, E("dos")) + 1} color={ROJO} giro={-5}>2,5 s</TextoEscena>
   </>); },
 }, "l8");
-const P9 = plano({ fondo: "observatorio", enc: [0.5, 0.62, 1.2, 0.5, 0.6, 1.35], textos: [{ x: 540, y: 430, en: "milímetros", texto: "± milímetros", tam: 100, color: ROJO, giro: -4 }], munecos: [{ u: 0.5, v: 0.9, d: 0.8, alto: 0.3, per: ASTRONOMO, luz: LUZ_LUNA, pose: (f, E) => ({ cara: f >= E("milímetros") ? "feliz" : "chulo", manoA: f >= E("milímetros") ? { x: -170, y: -380 } : null, manoB: f >= E("milímetros") ? { x: 170, y: -380 } : null, parpadeo: 2 }) }] }, "l9");
+const P9 = plano({ fondo: "observatorio", enc: [0.5, 0.62, 1.2, 0.5, 0.6, 1.35], textos: [{ x: 540, y: 430, en: "milímetros", texto: "± milímetros", tam: 100, color: ROJO, giro: -4 }], munecos: [{ u: 0.32, v: 0.92, d: 0.7, alto: 0.28, per: ASTRONOMO, luz: LUZ_LUNA, pose: (f, E) => ({ cara: f >= E("milímetros") ? "feliz" : "chulo", manoA: f >= E("milímetros") ? { x: -170, y: -380 } : null, manoB: f >= E("milímetros") ? { x: 170, y: -380 } : null, parpadeo: 2 }) }] }, "l9");
 const P10 = plano({
   fondo: "playa", enc: [0.5, 0.35, 1.25, 0.5, 0.45, 1.4],
   encima: (f, E) => { const a = E("tira"); const k = suave(f, a, a + 10); return <Flecha x={540} y={1000} largo={200 * k + 1} giro={0} color="#7fb6ff" />; },
@@ -174,6 +174,7 @@ const P10 = plano({
 const P11 = cerca("playa", ASTRONOMO, "algo", 0, "l11", LUZ_LUNA);
 const P12 = plano({
   fondo: "espacio", enc: [0.5, 0.4, 1.15, 0.5, 0.45, 1.3],
+  debajo: () => <div style={{ position: "absolute", inset: 0, background: "#808080", mixBlendMode: "saturation" }} />,
   encima: (f, E) => { const a = E("despacio"); const fr = f < a ? f : a + (f - a) * 0.3; return <><Tierra x={540} y={760} r={230} gira={fr * 0.012} id="e" /><Reloj x={820} y={1040} r={110} giro={fr * 0.25} /></>; },
   textos: [{ x: 540, y: 480, en: "despacio", texto: "más despacio", tam: 100, color: ROJO, giro: -4 }],
 }, "l12");

@@ -96,11 +96,11 @@ const Rodaja: React.FC<{ x: number; y: number; r: number; n: number; marca: numb
     <g stroke={TINTA} strokeLinejoin="round">
       <circle cx={0} cy={0} r={r} fill="#6b4226" strokeWidth={10} />
       <circle cx={0} cy={0} r={r * 0.93} fill="#e7bf86" strokeWidth={4} />
-      {Array.from({ length: 30 }, (_, i) => {
-        const rr = r * 0.93 * (1 - (i + 1) / 31);
+      {Array.from({ length: 36 }, (_, i) => {
+        const rr = r * 0.93 * (1 - (i + 1) / 37);
         const on = i < n;
-        const esMarca = i === 29;
-        return <circle key={i} cx={0} cy={0} r={rr} fill="none" stroke={esMarca && marca > 0 ? ROJO : "#a8743f"} strokeWidth={esMarca && marca > 0 ? 10 * marca : on ? 4 : 2} opacity={on || esMarca ? 1 : 0.35} />;
+        const esMarca = i === 28;
+        return <circle key={i} cx={0} cy={0} r={rr} fill="none" stroke={esMarca && marca > 0 ? ROJO : on ? "#7a4a22" : "#b8854f"} strokeWidth={esMarca && marca > 0 ? 6 + 8 * marca : on ? 5 : 3} opacity={on || esMarca ? 1 : 0.6} />;
       })}
     </g>
   </svg>
@@ -125,8 +125,8 @@ const Drakkar: React.FC<{ x: number; y: number; s: number; f: number }> = ({ x, 
 const P1 = plano({ fondo: "poblado", enc: [0.5, 0.62, 1.1, 0.48, 0.58, 1.25], munecos: [{ u: 0.62, du: -0.12, v: 0.86, d: 0.8, alto: 0.3, per: VIKINGO, pose: (f, E) => (f >= E("Colón") - 3 ? { cara: "chulo", manoB: { x: 120, y: -400 }, mira: 0.5, parpadeo: 12 } : { cara: "normal", andar: f * 0.3, mira: -0.4, parpadeo: 12 }) }] }, "v1");
 const P2 = plano({ fondo: "puerto", enc: [0.5, 0.62, 1.1, 0.5, 0.56, 1.25], textos: [{ x: 720, y: 430, en: "mil", texto: "1492", tam: 130, color: ROJO, giro: -6 }], munecos: [{ u: 0.36, v: 0.92, d: 0.65, alto: 0.3, per: COLON, pose: (f, E) => ({ cara: "chulo", manoB: f >= E("Atlántico") ? { x: 130, y: -420 } : null, mira: 0.5, parpadeo: 20 }) }] }, "v2");
 const P3 = plano({ fondo: "mar", enc: [0.42, 0.55, 1.15, 0.58, 0.5, 1.3], encima: (f, E, dur) => <Drakkar x={300 + suave(f, 0, dur, lineal) * 300} y={1150} s={1.3} f={f} />, textos: [{ x: 540, y: 380, en: "Terranova", texto: "TERRANOVA", tam: 110, color: ROJO, giro: -4 }, { x: 540, y: 520, en: "Canadá", texto: "Canadá", tam: 80, golpe: false }] }, "v3");
-const P4 = plano({ fondo: "poblado", enc: [0.55, 0.45, 1.3, 0.5, 0.5, 1.5], textos: [{ x: 540, y: 340, en: "turba", texto: "casas de turba", tam: 80, letra: "tiza", golpe: false }], munecos: [{ u: 0.35, v: 0.9, d: 0.87, alto: 0.28, per: VIKINGO, pose: (f) => ({ cara: "feliz", palo: { x: 120, y: -380 + Math.abs(Math.sin(f * 0.25)) * 120 }, parpadeo: 5 }) }] }, "v4");
-const P5 = plano({ fondo: "mar", enc: [0.6, 0.45, 1.3, 0.45, 0.5, 1.15], debajo: (f, E, dur) => <><Drakkar x={720 - suave(f, 0, dur, lineal) * 200} y={1120} s={1.1} f={f} /><Niebla y={1100} opacidad={0.55} color="200,205,215" /></>, textos: [{ x: 540, y: 420, en: "sagas", texto: "SAGAS", tam: 130, letra: "tiza" }, { x: 540, y: 570, en: "después", texto: "escritas 200 años después", tam: 56, golpe: false }] }, "v5");
+const P4 = plano({ fondo: "poblado", enc: [0.55, 0.45, 1.3, 0.5, 0.5, 1.5], textos: [{ x: 540, y: 380, en: "turba", texto: "casas de turba", tam: 90, golpe: false }], munecos: [{ u: 0.42, v: 0.72, d: 0.7, alto: 0.2, per: VIKINGO, pose: (f) => ({ cara: "feliz", palo: { x: 120, y: -380 + Math.abs(Math.sin(f * 0.25)) * 120 }, parpadeo: 5 }) }] }, "v4");
+const P5 = plano({ fondo: "mar", enc: [0.6, 0.45, 1.3, 0.45, 0.5, 1.15], debajo: (f, E, dur) => <><Drakkar x={720 - suave(f, 0, dur, lineal) * 200} y={1120} s={1.1} f={f} /><Niebla y={1100} opacidad={0.55} color="200,205,215" /></>, textos: [{ x: 540, y: 420, en: "sagas", texto: "SAGAS", tam: 140, color: ROJO, giro: -4 }, { x: 540, y: 570, en: "después", texto: "escritas 200 años después", tam: 56, golpe: false }] }, "v5");
 const P6 = plano({ fondo: "taller", enc: [0.5, 0.6, 1.1, 0.5, 0.56, 1.25], munecos: [{ u: 0.7, du: -0.16, v: 0.9, d: 0.71, alto: 0.3, per: CIENTIFICA, luz: LUZ_INTERIOR, pose: (f, E) => (f >= E("madera") - 4 ? { cara: "chulo", mira: -0.6, parpadeo: 9 } : { cara: "normal", andar: f * 0.3, mira: -0.6, parpadeo: 9 }) }] }, "v6");
 const P7 = plano({ fondo: "taller", enc: [0.5, 0.5, 1.25, 0.5, 0.48, 1.45], encima: (f, E) => <Rodaja x={540} y={720} r={250 * suave(f, 0, 10) + 1} n={30} marca={0} />, textos: [{ x: 540, y: 360, en: "metal", texto: "METAL", tam: 140, color: ROJO, giro: -5 }, { x: 540, y: 1080, en: "hachas", texto: "marcas de hacha", tam: 64, golpe: false }] }, "v7");
 const P8 = cerca("taller", CIENTIFICA, "algo", 1, "v8", LUZ_INTERIOR);
@@ -134,9 +134,9 @@ const P9 = plano({
   fondo: "mar", enc: [0.5, 0.35, 1.2, 0.5, 0.42, 1.35], bloom: 0.9,
   debajo: (f, E) => {
     const s = suave(f, E("tormenta") - 6, E("tormenta") + 8);
-    return (<><Drakkar x={420} y={1150} s={1.2} f={f} /><div style={{ position: "absolute", inset: 0, background: "radial-gradient(circle at 70% 18%, rgba(255,200,80,0.9), rgba(255,120,40,0.4) 35%, rgba(255,90,40,0) 65%)", mixBlendMode: "screen", opacity: s }} /><Halo x={760} y={340} r={260 * s * (1 + Math.sin(f * 0.3) * 0.06) + 1} semilla={5} color="255,200,90" /></>);
+    return (<><Drakkar x={420} y={1260} s={1.1} f={f} /><div style={{ position: "absolute", inset: 0, background: "radial-gradient(circle at 70% 18%, rgba(255,200,80,0.9), rgba(255,120,40,0.4) 35%, rgba(255,90,40,0) 65%)", mixBlendMode: "screen", opacity: s }} /><Halo x={760} y={340} r={260 * s * (1 + Math.sin(f * 0.3) * 0.06) + 1} semilla={5} color="255,200,90" /></>);
   },
-  textos: [{ x: 360, y: 520, en: "novecientos", texto: "año 993", tam: 110, color: ROJO, giro: -5 }, { x: 540, y: 1000, en: "huella", texto: "huella en todos los árboles", tam: 54, golpe: false }],
+  textos: [{ x: 360, y: 520, en: "novecientos", texto: "año 993", tam: 110, color: ROJO, giro: -5 }, { x: 540, y: 660, en: "huella", texto: "huella en todos los árboles", tam: 54, golpe: false }],
 }, "v9");
 const P10 = plano({
   fondo: "taller", enc: [0.5, 0.5, 1.3, 0.5, 0.5, 1.45],
@@ -147,7 +147,7 @@ const P10 = plano({
 }, "v10");
 const P11 = plano({ fondo: "taller", enc: [0.5, 0.6, 1.15, 0.5, 0.56, 1.3], textos: [{ x: 540, y: 420, en: "veintiuno", texto: "1021", tam: 190, color: ROJO, giro: -5 }], munecos: [{ u: 0.5, v: 0.9, d: 0.71, alto: 0.3, per: CIENTIFICA, luz: LUZ_INTERIOR, pose: (f, E) => ({ cara: f >= E("veintiuno") ? "feliz" : "normal", salto: f >= E("veintiuno") ? Math.max(0, 1 - (f - E("veintiuno")) / 8) : 0, manoA: f >= E("veintiuno") ? { x: -170, y: -380 } : null, manoB: f >= E("veintiuno") ? { x: 170, y: -380 } : null, parpadeo: 3 }) }] }, "v11");
 const P12 = plano({ fondo: "puerto", enc: [0.5, 0.56, 1.25, 0.5, 0.6, 1.1], textos: [{ x: 540, y: 400, en: "setenta", texto: "471 años", tam: 130, color: ROJO, giro: -4 }, { x: 540, y: 540, en: "antes", vez: 1, texto: "antes", tam: 80, golpe: false }], munecos: [{ u: 0.5, v: 0.92, d: 0.65, alto: 0.3, per: COLON, pose: () => ({ cara: "triste", gota: 0.8, parpadeo: 14 }) }] }, "v12");
-const P13 = plano({ fondo: "poblado", enc: [0.48, 0.6, 1.15, 0.52, 0.56, 1.3], textos: [{ x: 540, y: 380, en: "primera", texto: "AMÉRICA", tam: 110, color: ROJO, giro: -4 }, { x: 540, y: 510, en: "europeos", texto: "año 1021", tam: 80, golpe: false }], munecos: [{ u: 0.4, v: 0.88, d: 0.82, alto: 0.3, per: VIKINGO, pose: () => ({ cara: "feliz", palo: { x: 60, y: -520 }, bandera: ROJO, parpadeo: 6 }) }] }, "v13");
+const P13 = plano({ fondo: "poblado", enc: [0.48, 0.6, 1.15, 0.52, 0.56, 1.3], textos: [{ x: 540, y: 380, en: "primera", texto: "AMÉRICA", tam: 110, color: ROJO, giro: -4 }, { x: 540, y: 510, en: "europeos", texto: "año 1021", tam: 80, golpe: false }], munecos: [{ u: 0.42, v: 0.82, d: 0.72, alto: 0.22, per: VIKINGO, pose: () => ({ cara: "feliz", palo: { x: 60, y: -520 }, bandera: ROJO, parpadeo: 6 }) }] }, "v13");
 
 export const IDEA: IdeaDef = conMarca(
   {
