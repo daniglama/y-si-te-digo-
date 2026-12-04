@@ -9,7 +9,8 @@ import React from "react";
 import { AbsoluteFill, Easing, interpolate, useCurrentFrame } from "remotion";
 import { clamp, suave } from "./motor/cine";
 import { LINEA, LUZ_NOCHE, Muneco, Personaje, Punto, TINTA } from "./motor/muneco";
-import { useVoz } from "./motor/voz";
+import { FPS, useVoz } from "./motor/voz";
+import { ACERCON, SOLAPE } from "./motor/escena";
 import { IdeaDef } from "./motor/video";
 
 export const ROJO = "#e5141e";
@@ -174,14 +175,23 @@ const hacerCierre = (personaje: Personaje, palo?: Punto): React.FC<{ dur: number
 const conBucle = (Plano: React.FC<{ dur: number }>, desde: string): React.FC<{ dur: number }> => {
   const Bucle: React.FC<{ dur: number }> = ({ dur }) => {
     const f = useCurrentFrame();
-    const { E } = useVoz();
+    const { E, S, tiempos } = useVoz();
     const ini = E(desde);
+    // El motor mete un acercón (×ACERCON) a mitad de los planos largos y lo deja hasta el final: en el plano del
+    // bucle lo deshacemos (mismo cálculo que motor/video.tsx) para que el último fotograma sea igual que el primero.
+    const inicio = -S(0);
+    const corte = inicio + SOLAPE;
+    const finPlano = inicio + dur;
+    const medio = (corte + finPlano) / 2;
+    const enPalabra = tiempos.palabras.map((w) => Math.round(w.ini * FPS)).filter((g) => g > corte + 0.9 * FPS && g < finPlano - 0.9 * FPS);
+    const golpe = finPlano - corte >= 2.2 * FPS && enPalabra.length ? enPalabra.reduce((a, b) => (Math.abs(b - medio) < Math.abs(a - medio) ? b : a)) - inicio : undefined;
+    const deshaz = golpe !== undefined && f >= golpe;
     const pop = (a: number) => Easing.out(Easing.back(2.2))(suave(f, a, a + 9, (x) => x));
     const burbuja = dur - 30; // 1 s antes del final
     const fueraBoton = suave(f, burbuja - 6, burbuja + 6);
     const latido = 1 + Math.sin(f * 0.25) * 0.025;
     return (
-      <>
+      <AbsoluteFill style={{ transform: deshaz ? `scale(${1 / ACERCON})` : undefined, transformOrigin: "50% 1265px" }}>
         <Plano dur={dur} />
         <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0.65), rgba(0,0,0,0) 32%)", opacity: Math.max(suave(f, ini, ini + 8) * (1 - fueraBoton) * 0.8, suave(f, burbuja, burbuja + 6)) }} />
         <div
@@ -209,7 +219,7 @@ const conBucle = (Plano: React.FC<{ dur: number }>, desde: string): React.FC<{ d
           @Ysitedigo-world
         </div>
         {f >= burbuja && <Burbuja x={540} y={400} escala={interpolate(f, [burbuja, burbuja + 8], [0.92, 1], { ...clamp, easing: Easing.out(Easing.back(2)) }) * latido} />}
-      </>
+      </AbsoluteFill>
     );
   };
   return Bucle;
