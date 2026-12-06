@@ -19,7 +19,7 @@ const pop = (f: number, a: number) => Easing.out(Easing.back(2.2))(suave(f, a, a
 // Suelo libre de cada fondo (u, v, profundidad) medido en el mapa de profundidad.
 const BO = { u: 0.5, v: 0.92, d: 0.58 };
 const LA = { u: 0.42, v: 0.9, d: 0.63 };
-const ZO = { u: 0.5, v: 0.9, d: 0.65 };
+const ZO = { u: 0.5, v: 0.9, d: 0.75 };
 
 /** Koala abrazado a un tronco (centro del cuerpo en x,y). */
 const Koala: React.FC<{ x: number; y: number; escala: number; f: number; mano?: number }> = ({ x, y, escala, f, mano = 0 }) => {
