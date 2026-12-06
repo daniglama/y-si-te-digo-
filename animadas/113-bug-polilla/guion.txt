@@ -1,0 +1,13 @@
+¿Y si te digo... que el primer fallo informático fue un bicho de verdad?
+Nueve de septiembre de mil novecientos cuarenta y siete, Universidad de Harvard.
+El ordenador Mark Two, una máquina enorme de relés, empieza a dar errores.
+Los técnicos la revisan, y en el relé setenta encuentran al culpable: una polilla.
+La pegan con cinta adhesiva en el cuaderno de registro.
+Y al lado escriben: primer caso real de bug encontrado.
+Bug, en inglés, significa bicho.
+Ese cuaderno, con la polilla, se guarda hoy en el museo Smithsonian.
+Pero esto es de lo que nadie habla...
+Fíjate en la palabra real: la broma solo tiene gracia si bug ya significaba fallo.
+Y así era: Thomas Edison ya llamaba bugs a los fallos de sus inventos en mil ochocientos setenta y ocho.
+Y seguramente ni siquiera la encontró Grace Hopper, como dice la leyenda.
+Así que la próxima vez que tu móvil se cuelgue, acuérdate de lo que te dije al principio.
