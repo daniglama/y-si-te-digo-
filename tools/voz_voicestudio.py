@@ -27,7 +27,9 @@ CHAIN = ("highpass=f=70,equalizer=f=180:t=q:w=1:g=2.5,equalizer=f=3200:t=q:w=1.2
 
 
 def speak(text, voice, speed, out):
-    body = json.dumps({"model": "supertonic3", "voice": voice, "language": "es", "input": text,
+    # «lang»/«supertonic-3»: servidor `supertonic serve` de PyPI (respaldo si no se puede clonar VoiceStudio).
+    body = json.dumps({"model": os.environ.get("VOICESTUDIO_MODEL", "supertonic3"), "voice": voice,
+                       "language": "es", "lang": "es", "input": text,
                        "speed": speed, "response_format": "wav"}).encode()
     req = urllib.request.Request(f"{API}/v1/audio/speech", data=body,
                                  headers={"Content-Type": "application/json"})
