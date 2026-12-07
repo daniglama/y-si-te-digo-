@@ -20,10 +20,10 @@ const lineal = (x: number) => x;
 const pop = (f: number, a: number) => Easing.out(Easing.back(2.2))(suave(f, a, a + 9, lineal));
 
 // Suelo libre de cada fondo (u, v, profundidad), medido en el mapa de profundidad.
-const CA = { u: 0.5, v: 0.9, d: 0.7 };
-const LV = { u: 0.5, v: 0.9, d: 0.7 };
-const PA = { u: 0.5, v: 0.9, d: 0.7 };
-const UR = { u: 0.5, v: 0.9, d: 0.7 };
+const CA = { u: 0.5, v: 0.9, d: 0.61 };
+const LV = { u: 0.5, v: 0.9, d: 0.58 };
+const PA = { u: 0.5, v: 0.9, d: 0.45 };
+const UR = { u: 0.5, v: 0.9, d: 0.58 };
 
 /** Vasija de barro (ánfora ancha), base en x,y. */
 const Vasija: React.FC<{ x: number; y: number; k: number }> = ({ x, y, k }) => (
@@ -252,9 +252,9 @@ const Impuesto: React.FC<{ dur: number }> = ({ dur }) => {
       <TextoEscena x={540} y={340} tam={120 * pop(f, E("setenta")) + 1} color="#f2d040" giro={-3}>
         año 70
       </TextoEscena>
-      <Sello x={640} y={640} k={1.6 - 0.6 * pop(f, im)} texto="IMPUESTO" />
-      <Impacto x={640} y={640} t={(f - im - 6) / 8} tam={300} />
-      <TextoEscena x={640} y={830} tam={80 * pop(f, E("letrinas")) + 1}>letrinas públicas</TextoEscena>
+      <Sello x={540} y={640} k={1.6 - 0.6 * pop(f, im)} texto="IMPUESTO" />
+      <Impacto x={540} y={640} t={(f - im - 6) / 8} tam={300} />
+      <TextoEscena x={540} y={830} tam={80 * pop(f, E("letrinas")) + 1}>letrinas públicas</TextoEscena>
       <Muneco id="y7" x={p.x} y={p.y} escala={escalaMuneco(p, 0.3)} personaje={VESPASIANO} luz={LUZ_INTERIOR} pose={{ cara: f >= im ? "feliz" : "chulo", manoB: f >= im ? { x: 160, y: -380 } : null, mira: 0.6, parpadeo: 9 }} />
     </>
   );
@@ -286,10 +286,10 @@ const hacerDialogo = (paso: 0 | 1 | 2): React.FC<{ dur: number }> => {
       return { x: 0.5, y: 0.6, zoom: 1.18 + paso * 0.05 + t * 0.1 };
     };
     const pro = useProyeccion(enc);
-    const t = pro(PA.u - 0.15, PA.v, PA.d);
-    const v = pro(PA.u + 0.15, PA.v, PA.d);
-    const et = escalaMuneco(t, 0.3);
-    const ev = escalaMuneco(v, 0.3);
+    const t = pro(PA.u - 0.15, PA.v - 0.04, PA.d);
+    const v = pro(PA.u + 0.15, PA.v - 0.04, PA.d);
+    const et = escalaMuneco(t, 0.24);
+    const ev = escalaMuneco(v, 0.24);
     let caraT: "enfadado" | "susto" | "normal" | "triste" = "normal";
     let caraV: "chulo" | "feliz" | "normal" = "normal";
     let texto: React.ReactNode = null;
@@ -355,6 +355,9 @@ const Pecunia: React.FC<{ dur: number }> = ({ dur }) => {
     <>
       <Fondo nombre="palacio" encuadre={enc} desenfoque={10} />
       <Halo x={540} y={640} r={360 * suave(f, pe, pe + 10) + 1} semilla={4} color="255,220,120" />
+      <TextoEscena x={540} y={340} tam={90 * pop(f, E("famosa")) + 1} letra="tiza" giro={-3}>
+        una frase en latín...
+      </TextoEscena>
       <TextoEscena x={540} y={540} tam={120 * pop(f, pe) + 1} color="#f2d040" giro={-3}>
         PECUNIA
       </TextoEscena>
