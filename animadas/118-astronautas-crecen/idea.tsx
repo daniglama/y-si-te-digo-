@@ -17,9 +17,9 @@ const lineal = (x: number) => x;
 const pop = (f: number, a: number) => Easing.out(Easing.back(2.2))(suave(f, a, a + 9, lineal));
 
 // Suelo libre (u, v, profundidad) medido en los mapas de profundidad.
-const ES = { u: 0.42, v: 0.9, d: 0.54 };
+const ES = { u: 0.42, v: 0.92, d: 0.22 };
 const DO = { u: 0.45, v: 0.9, d: 0.73 };
-const SO = { u: 0.45, v: 0.9, d: 0.55 };
+const SO = { u: 0.45, v: 0.92, d: 0.38 };
 const CL = { u: 0.42, v: 0.9, d: 0.73 };
 
 /** Flecha dibujada (la fuente no trae flechas). */
@@ -77,13 +77,13 @@ const hacerEstacion = (vuelta: boolean): React.FC<{ dur: number }> => {
       return { x: 0.5 + k * 0.02, y: 0.62 - k * 0.02, zoom: 1.1 + k * 0.15 };
     };
     const pro = useProyeccion(enc, 0);
-    const p = pro(ES.u - 0.08, ES.v, ES.d);
+    const p = pro(ES.u, ES.v, ES.d);
     const e = escalaMuneco(p, 0.3);
     return (
       <>
         <Fondo nombre="estacion" encuadre={enc} />
         <Regla x={p.x + e * 260} y={p.y} alto={e * 560} marca={e * 470} />
-        <Muneco id="a1" x={p.x} y={p.y - 30} escala={e} personaje={ASTRONAUTA} luz={LUZ_DIA} pose={{ cara: "susto", manoB: { x: 200, y: -430 }, arriba: 0.15 + Math.sin(f * 0.08) * 0.05, mira: 0.7, parpadeo: 12 }} />
+        <Muneco id="a1" x={p.x} y={p.y - 30} escala={e} personaje={ASTRONAUTA} luz={LUZ_DIA} pose={{ cara: "susto", manoB: { x: 200, y: -430 }, arriba: 0.15 + (vuelta ? 0 : Math.sin(f * 0.08) * 0.05), mira: 0.7, parpadeo: 12 }} />
       </>
     );
   };
@@ -199,8 +199,9 @@ const hacerKanai = (paso: 0 | 1 | 2): React.FC<{ dur: number }> => {
       cara = f >= nu ? "susto" : "chulo";
       textos = (
         <>
-          <TextoEscena x={600} y={330} tam={90 * pop(f, E("dieciocho")) + 1}>2018 · Norishige Kanai</TextoEscena>
-          <TextoEscena x={600} y={500} tam={160 * pop(f, nu) + 1} color={ROJO} giro={-4}>
+          <TextoEscena x={600} y={300} tam={100 * pop(f, E("dieciocho")) + 1} color="#f2d040">2018</TextoEscena>
+          <TextoEscena x={600} y={400} tam={70 * pop(f, E("Kanai")) + 1}>Norishige Kanai</TextoEscena>
+          <TextoEscena x={600} y={540} tam={160 * pop(f, nu) + 1} color={ROJO} giro={-4}>
             +9 cm
           </TextoEscena>
           <Impacto x={600} y={500} t={(f - nu) / 8} tam={300} />

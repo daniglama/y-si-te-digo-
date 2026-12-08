@@ -20,7 +20,7 @@ const pop = (f: number, a: number) => Easing.out(Easing.back(2.2))(suave(f, a, a
 
 // Suelo libre (u, v, profundidad) medido en los mapas de profundidad.
 const BO = { u: 0.42, v: 0.92, d: 0.62 };
-const PU = { u: 0.42, v: 0.92, d: 0.8 };
+const PU = { u: 0.44, v: 0.9, d: 0.5 };
 const CO = { u: 0.42, v: 0.9, d: 0.75 };
 
 /** Botella de kétchup antigua (base en x,y). */
@@ -119,13 +119,13 @@ const hacerBotica = (vuelta: boolean): React.FC<{ dur: number }> => {
       return { x: 0.5 + k * 0.02, y: 0.62 - k * 0.02, zoom: 1.1 + k * 0.15 };
     };
     const pro = useProyeccion(enc, 0);
-    const p = pro(BO.u - 0.1, BO.v, BO.d);
+    const p = pro(BO.u - 0.05, BO.v, BO.d);
     const e = escalaMuneco(p, 0.3);
     return (
       <>
         <Fondo nombre="botica" encuadre={enc} />
         <Muneco id="b1" x={p.x} y={p.y} escala={e} personaje={MEDICO} luz={LUZ_INTERIOR} pose={{ cara: "chulo", manoB: { x: 170, y: -330 }, enMano: <svg style={{ overflow: "visible" }} width={1} height={1}><g transform="scale(0.55) translate(0 60)"><path d="M -60 0 L -60 -180 C -60 -230 -25 -240 -25 -280 L -25 -330 L 25 -330 L 25 -280 C 25 -240 60 -230 60 -180 L 60 0 Z" fill="#c8201a" stroke={TINTA} strokeWidth={10} /><rect x={-50} y={-150} width={100} height={80} fill="#f6e7b8" stroke={TINTA} strokeWidth={8} /></g></svg>, mira: 0.7, parpadeo: 12 }} />
-        <Frasco x={p.x + e * 420} y={p.y - e * 20} k={e * 1.1} etiqueta="MEDICINA" />
+        <Frasco x={p.x + e * 300} y={p.y - e * 20} k={e * 0.9} etiqueta="MEDICINA" />
       </>
     );
   };
@@ -146,7 +146,7 @@ const Medico: React.FC<{ dur: number }> = ({ dur }) => {
       <TextoEscena x={600} y={330} tam={150 * pop(f, E("treinta")) + 1} color="#f2d040" giro={-3}>
         1834
       </TextoEscena>
-      <TextoEscena x={600} y={490} tam={90 * pop(f, E("Ohio")) + 1}>un médico de Ohio</TextoEscena>
+      <TextoEscena x={540} y={490} tam={72 * pop(f, E("Ohio")) + 1}>un médico de Ohio</TextoEscena>
       <Muneco id="b2" x={p.x} y={p.y} escala={escalaMuneco(p, 0.3)} personaje={MEDICO} luz={LUZ_INTERIOR} pose={{ cara: f >= inc ? "feliz" : "chulo", manoA: f >= inc ? { x: -170, y: -400 } : null, manoB: f >= inc ? { x: 170, y: -400 } : null, mira: 0.5, parpadeo: 5 }} />
     </>
   );
@@ -217,11 +217,11 @@ const Miles: React.FC<{ dur: number }> = ({ dur }) => {
   return (
     <>
       <Fondo nombre="botica" encuadre={enc} />
-      <TextoEscena x={600} y={330} tam={100 * pop(f, E("Miles")) + 1}>Archibald Miles</TextoEscena>
-      <TextoEscena x={600} y={490} tam={100 * pop(f, pa) + 1} color={ROJO} giro={-3}>
+      <TextoEscena x={540} y={330} tam={85 * pop(f, E("Miles")) + 1}>Archibald Miles</TextoEscena>
+      <TextoEscena x={540} y={490} tam={75 * pop(f, pa) + 1} color={ROJO} giro={-3}>
         pastillas de tomate
       </TextoEscena>
-      <Frasco x={p.x + e * 420} y={p.y - e * 20} k={e * 1.2 * pop(f, pa) + 0.001} />
+      <Frasco x={p.x + e * 300} y={p.y - e * 20} k={e * 0.95 * pop(f, pa) + 0.001} />
       <Muneco id="b5" x={p.x} y={p.y} escala={e} personaje={MILES} luz={LUZ_INTERIOR} pose={{ cara: "chulo", manoB: { x: 200, y: -260 }, mira: 0.7, parpadeo: 4 }} />
     </>
   );
@@ -329,7 +329,7 @@ const SinTomate: React.FC<{ dur: number }> = ({ dur }) => {
   return (
     <>
       <Fondo nombre="puerto" encuadre={enc} desenfoque={6} />
-      <TextoEscena x={540} y={340} tam={100 * pop(f, E("primer")) + 1} color="#f2d040" giro={-3}>
+      <TextoEscena x={540} y={340} tam={78 * pop(f, E("primer")) + 1} color="#f2d040" giro={-3}>
         el primer kétchup...
       </TextoEscena>
       <Tomate x={540} y={850} r={180} tachado={suave(f, ll, ll + 6)} />
@@ -358,7 +358,7 @@ const Kechiap: React.FC<{ dur: number }> = ({ dur }) => {
       </TextoEscena>
       <Impacto x={600} y={330} t={(f - ke) / 8} tam={300} />
       <TextoEscena x={600} y={490} tam={80 * pop(f, pe) + 1}>salsa de pescado</TextoEscena>
-      <Tinaja x={p.x + e * 400} y={p.y} k={e * 1.1 * pop(f, pe) + 0.001} />
+      <Tinaja x={p.x + e * 290} y={p.y} k={e * 0.85 * pop(f, pe) + 0.001} />
       <Muneco id="b11" x={p.x} y={p.y} escala={e} personaje={PESCADOR} luz={LUZ_ATARDECER} pose={{ cara: "feliz", manoB: { x: 180, y: -300 }, mira: 0.7, parpadeo: 6 }} />
     </>
   );
@@ -380,7 +380,7 @@ const Britanicos: React.FC<{ dur: number }> = ({ dur }) => {
       <TextoEscena x={600} y={490} tam={110 * pop(f, E("copiarla")) + 1} color="#f2d040" giro={-3}>
         ¡a copiarla!
       </TextoEscena>
-      <Tinaja x={p.x + e * 400} y={p.y} k={e * 1.1} />
+      <Tinaja x={p.x + e * 290} y={p.y} k={e * 0.85} />
       <Muneco id="b12" x={p.x} y={p.y} escala={e} personaje={MARINERO} luz={LUZ_ATARDECER} pose={{ cara: f >= pr + 8 ? "feliz" : "normal", manoB: { x: 170, y: -320 }, mira: 0.7, parpadeo: 9 }} />
     </>
   );
@@ -394,9 +394,9 @@ const Ingredientes: React.FC<{ dur: number }> = ({ dur }) => {
   const pro = useProyeccion(enc);
   const p = pro(CO.u - 0.14, CO.v, CO.d);
   const cosas = [
-    ["nuez", "nueces", 330],
+    ["nuez", "nueces", 270],
     ["seta", "setas", 540],
-    ["ostra", "ostras", 750],
+    ["ostra", "ostras", 810],
   ] as const;
   return (
     <>
@@ -405,7 +405,7 @@ const Ingredientes: React.FC<{ dur: number }> = ({ dur }) => {
       {cosas.map(([tipo, palabra, x]) => (
         <React.Fragment key={tipo}>
           <Ingrediente x={x} y={560} k={0.9 * pop(f, E(palabra)) + 0.001} tipo={tipo} />
-          <TextoEscena x={x} y={720} tam={60 * pop(f, E(palabra)) + 1} color="#f2d040">
+          <TextoEscena x={x} y={720} tam={50 * pop(f, E(palabra)) + 1} color="#f2d040">
             {palabra}
           </TextoEscena>
         </React.Fragment>
@@ -456,7 +456,7 @@ export const IDEA: IdeaDef = conMarca(
       { C: Kechiap, empieza: "Su nombre", entrada: "fundido" },
       { C: Britanicos, empieza: "Los británicos", entrada: "barrido" },
       { C: Ingredientes, empieza: "Durante", entrada: "barrido" },
-      { C: Heinz, empieza: "El tomate", entrada: "fundido" },
+      { C: Heinz, empieza: "El tomate", vez: 1, entrada: "fundido" },
       { C: hacerBotica(true), empieza: "Así que", entrada: "fundido" },
     ],
     sonidos: [
