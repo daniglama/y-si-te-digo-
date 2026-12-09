@@ -16,7 +16,17 @@ Este manual lo siguen las tareas programadas. Léelo entero antes de empezar.
 ## 1. Elegir y verificar temas
 
 - Datos sorprendentes, poco conocidos y **verdaderos**. Verifica cada uno con búsqueda web en fuentes fiables (artículos científicos, NASA, museos, enciclopedias, medios de referencia) y anota la fuente. Si un dato es dudoso o es un mito popular, descártalo.
-- Varía las categorías dentro del mismo día: ciencia, historia, espacio, naturaleza/animales, cuerpo humano, misterios/arqueología, tecnología.
+- **Reparto diario de los 3 Shorts:** **1 de Segunda Guerra Mundial / historia del siglo XX** (sección 1.1) y **2 de otras categorías distintas entre sí**: ciencia, historia, espacio, naturaleza/animales, cuerpo humano, misterios/arqueología, tecnología.
+
+### 1.1 El Short de historia: Segunda Guerra Mundial
+
+Uno de los 3 Shorts de cada día trata de la **Segunda Guerra Mundial** y sus protagonistas (Hitler, Churchill, Stalin, Mussolini, Roosevelt, De Gaulle…), y de vez en cuando de lo que la rodea (entreguerras, Guerra Civil española, inicio de la Guerra Fría). Ideas que funcionan: operaciones y planes secretos (Mincemeat, Fortitude, el ejército fantasma), espías y engaños (Garbo), códigos (Enigma, los navajos), inventos de la guerra, decisiones y errores de los líderes, casualidades que cambiaron la historia, vida cotidiana, objetos y lugares con historia (el búnker, Bletchley Park, Pearl Harbor, Stalingrado, Normandía). Ve rotando entre bandos, frentes, años y personajes; no repitas temas de `TEMAS.md`.
+
+- **Rigor:** la Segunda Guerra Mundial está llena de mitos y bulos. Verifica cada dato en al menos dos fuentes de referencia (Imperial War Museums, The National WWII Museum, United States Holocaust Memorial Museum, Britannica, BBC History, National Archives, historiadores reconocidos) y anótalas en la descripción. Descarta teorías de la conspiración («Hitler huyó a Argentina», etc.) salvo para desmentirlas con pruebas.
+- **Tono divulgativo, nunca de glorificación:** cuenta los hechos sin admiración ni humor hacia los nazis ni sus líderes; deja claro el contexto cuando aparezcan (dictador responsable de la guerra y del Holocausto). Nada de chistes ni caras graciosas sobre víctimas, el Holocausto, crímenes de guerra o atrocidades: si el tema los toca, tono serio, música `marty-gots-a-plan.mp3` o la más tranquila, sin efectos de comedia y con respeto. Nunca negacionismo ni relativización.
+- **Imagen:** **sin esvásticas, runas de las SS, banderas o saludos nazis**, ni fotos reales. Los muñecos llevan uniformes genéricos (gris, verde oliva, caqui) y los líderes se reconocen por rasgos y ropa (bigote, sombrero, puro), no por símbolos; a los dictadores, nunca con cara `feliz` ni en pose de héroe. En los fondos no escribas «nazi» ni nombres de símbolos en el prompt: describe el lugar y la época («1940s Berlin street», «WWII bunker interior», «English countryside manor 1940s») y revisa que no salgan símbolos ni texto; si salen, repite con otra semilla.
+- **YouTube:** sin violencia gráfica, sangre ni cadáveres, y título y miniatura sin morbo. Así se respeta la excepción educativa/documental de YouTube; aun así, estos vídeos pueden tener anuncios limitados. Hashtags con `#historia #SegundaGuerraMundial` (y `#WW2`).
+- La estructura GANCHO → SPIKE → PUENTE → BUCLE (sección 2) se aplica igual: el gancho puede ser una decisión o casualidad increíble («¿Y si te digo... que un cadáver engañó a Hitler?»).
 
 ## 2. Guion
 
