@@ -19,9 +19,9 @@ const lineal = (x: number) => x;
 const pop = (f: number, a: number) => Easing.out(Easing.back(2.2))(suave(f, a, a + 9, lineal));
 
 // Suelo libre (u, v, profundidad) medido en los mapas de profundidad.
-const ME = { u: 0.45, v: 0.93, d: 0.7 };
-const PU = { u: 0.45, v: 0.93, d: 0.7 };
-const LA = { u: 0.5, v: 0.93, d: 0.85 };
+const ME = { u: 0.45, v: 0.93, d: 0.66 };
+const PU = { u: 0.45, v: 0.93, d: 0.82 };
+const LA = { u: 0.5, v: 0.93, d: 0.82 };
 
 /** Plátano dibujado (centro x,y). */
 const Platano: React.FC<{ x: number; y: number; k: number; giro?: number; brillo?: number }> = ({ x, y, k, giro = 0, brillo = 0 }) => (
@@ -226,7 +226,7 @@ const Aduanero: React.FC<{ dur: number }> = ({ dur }) => {
   return (
     <>
       <Fondo nombre="puerto" encuadre={enc} />
-      <TextoEscena x={600} y={330} tam={80 * pop(f, n) + 1} color={ROJO} giro={-3}>
+      <TextoEscena x={540} y={330} tam={60 * pop(f, n) + 1} color={ROJO} giro={-3}>
         ¿contrabando nuclear?
       </TextoEscena>
       <TextoEscena x={600} y={490} tam={110 * pop(f, fr) + 1} color="#f2d040" giro={3}>
@@ -291,7 +291,7 @@ const Expulsa: React.FC<{ dur: number }> = ({ dur }) => {
   return (
     <>
       <Fondo nombre="laboratorio" encuadre={enc} />
-      <TextoEscena x={600} y={330} tam={80 * pop(f, E("radiactivo")) + 1} color="#7bc043" giro={-3}>
+      <TextoEscena x={540} y={330} tam={58 * pop(f, E("radiactivo")) + 1} color="#7bc043" giro={-3}>
         no te hace más radiactivo
       </TextoEscena>
       <Muneco id="p9" x={p.x} y={p.y} escala={e} personaje={CIENTIFICO} luz={LUZ_INTERIOR} pose={{ cara: f < ex ? "feliz" : "chulo", manoB: f < ex ? { x: 60, y: -480 } : null, mira: 0.6, parpadeo: 5, habla: f < ex }} />
@@ -387,7 +387,7 @@ const Balanza: React.FC<{ dur: number }> = ({ dur }) => {
       <Fondo nombre="laboratorio" encuadre={enc} />
       <Halo x={p.x} y={p.y - e * 300} r={e * 600 * suave(f, cu - 10, cu) + 1} semilla={6} color="120,255,90" />
       <Muneco id="p13" x={p.x} y={p.y} escala={e} personaje={CIENTIFICO} luz={LUZ_INTERIOR} pose={{ cara: "chulo", manoB: { x: 170, y: -330 }, mira: 0.7, parpadeo: 2 }} />
-      <Platano x={p.x + e * 420} y={p.y - e * 150} k={e * 0.6} />
+      <Platano x={p.x + e * 300} y={p.y - e * 330} k={e * 0.6} giro={-30} />
       <TextoEscena x={540} y={330} tam={110 * pop(f, E("radiactivo", 1)) + 1} color={ROJO} giro={-3}>
         TÚ &gt; plátano
       </TextoEscena>
@@ -404,11 +404,11 @@ const Cama: React.FC<{ dur: number }> = ({ dur }) => {
   return (
     <>
       <Fondo nombre="dormitorio" encuadre={enc} desenfoque={3} />
-      <Muneco id="p14a" x={400} y={1350} escala={0.9} personaje={CIENTIFICO} luz={LUZ_NOCHE} pose={{ cara: "dormido", parpadeo: 0 }} />
-      <Muneco id="p14b" x={680} y={1350} escala={0.9} personaje={PAREJA} luz={LUZ_NOCHE} pose={{ cara: "dormido", parpadeo: 0 }} voltear />
-      <div style={{ position: "absolute", left: 180, top: 1080, width: 720, height: 330, background: "#4a6ab8", border: `8px solid ${TINTA}`, borderRadius: 40 }} />
+      <Muneco id="p14a" x={390} y={1560} escala={1.4} personaje={CIENTIFICO} luz={LUZ_NOCHE} pose={{ cara: "dormido", parpadeo: 0 }} />
+      <Muneco id="p14b" x={690} y={1560} escala={1.4} personaje={PAREJA} luz={LUZ_NOCHE} pose={{ cara: "dormido", parpadeo: 0 }} voltear />
+      <div style={{ position: "absolute", left: 150, top: 1180, width: 780, height: 360, background: "#4a6ab8", border: `8px solid ${TINTA}`, borderRadius: 40 }} />
       <Chispas x={540} y={900} f={f} desde={po - 6} n={6} lejos={160} />
-      <TextoEscena x={540} y={330} tam={80 * pop(f, E("duermes")) + 1} giro={-3}>
+      <TextoEscena x={540} y={330} tam={62 * pop(f, E("duermes")) + 1} giro={-3}>
         si duermes con alguien...
       </TextoEscena>
       <TextoEscena x={540} y={490} tam={100 * pop(f, po) + 1} color="#7bc043" giro={3}>
