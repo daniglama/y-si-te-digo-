@@ -19,9 +19,9 @@ const lineal = (x: number) => x;
 const pop = (f: number, a: number) => Easing.out(Easing.back(2.2))(suave(f, a, a + 9, lineal));
 
 // Suelo libre (u, v, profundidad), medido en los mapas de profundidad.
-const MU = { u: 0.5, v: 0.92, d: 0.8 };
-const BA = { u: 0.5, v: 0.92, d: 0.8 };
-const TA = { u: 0.5, v: 0.92, d: 0.8 };
+const MU = { u: 0.5, v: 0.9, d: 0.65 };
+const BA = { u: 0.5, v: 0.95, d: 0.86 };
+const TA = { u: 0.5, v: 0.9, d: 0.68 };
 
 /** Rueda dentada (centro x,y, radio r, dientes n, giro en grados). */
 const Rueda: React.FC<{ x: number; y: number; r: number; n: number; giro: number; color?: string }> = ({ x, y, r, n, giro, color = BRONCE }) => {
@@ -101,12 +101,12 @@ const hacerMuseo = (vuelta: boolean): React.FC<{ dur: number }> => {
       return { x: 0.5 + k * 0.02, y: 0.62 - k * 0.02, zoom: 1.1 + k * 0.15 };
     };
     const pro = useProyeccion(enc, 0);
-    const p = pro(MU.u - 0.15, MU.v, MU.d);
+    const p = pro(MU.u - 0.22, MU.v, MU.d);
     const e = escalaMuneco(p, 0.3);
     return (
       <>
         <Fondo nombre="museo" encuadre={enc} />
-        <Vitrina x={p.x + e * 360} y={p.y} e={e} f={f} />
+        <Vitrina x={p.x + e * 310} y={p.y} e={e} f={f} />
         <Muneco id="p1" x={p.x} y={p.y} escala={e} personaje={GUIA} luz={LUZ_INTERIOR} pose={{ cara: "susto", manoB: { x: 180, y: -330 }, mira: 0.8, parpadeo: 12 }} />
       </>
     );
@@ -168,7 +168,7 @@ const Engranajes: React.FC<{ dur: number }> = ({ dur }) => {
       <TextoEscena x={540} y={330} tam={90 * pop(f, E("piedra")) + 1} giro={-3}>
         ¿una piedra?
       </TextoEscena>
-      <TextoEscena x={540} y={1380} tam={120 * pop(f, tr) + 1} color={ROJO} giro={3}>
+      <TextoEscena x={540} y={1520} tam={120 * pop(f, tr) + 1} color={ROJO} giro={3}>
         +30 ruedas
       </TextoEscena>
     </>
@@ -181,13 +181,13 @@ const Nombre: React.FC<{ dur: number }> = ({ dur }) => {
   const { E } = useVoz();
   const enc = (g: number): EncuadreCuadro => ({ x: 0.5, y: 0.6, zoom: 1.15 + suave(g, 0, dur, lineal) * 0.12 });
   const pro = useProyeccion(enc);
-  const p = pro(TA.u - 0.15, TA.v, TA.d);
+  const p = pro(TA.u - 0.22, TA.v, TA.d);
   const e = escalaMuneco(p, 0.3);
   return (
     <>
       <Fondo nombre="taller" encuadre={enc} />
       <Muneco id="p4" x={p.x} y={p.y} escala={e} personaje={GRIEGO} luz={LUZ_INTERIOR} pose={{ cara: "chulo", manoB: { x: 190, y: -300 }, mira: 0.8, parpadeo: 5 }} />
-      <Mecanismo x={p.x + e * 330} y={p.y - e * 300} k={e * 0.7 * pop(f, E("mecanismo")) + 0.001} f={f} />
+      <Mecanismo x={p.x + e * 290} y={p.y - e * 300} k={e * 0.6 * pop(f, E("mecanismo")) + 0.001} f={f} />
       <TextoEscena x={540} y={330} tam={100 * pop(f, E("Anticitera")) + 1} color="#f2d040" giro={-3}>
         Anticitera
       </TextoEscena>
@@ -279,7 +279,7 @@ const Eclipse: React.FC<{ dur: number }> = ({ dur }) => {
       <TextoEscena x={540} y={330} tam={120 * pop(f, ec) + 1} color="#f2d040" giro={-3}>
         eclipses
       </TextoEscena>
-      <TextoEscena x={540} y={1300} tam={74 * pop(f, E("antelación")) + 1} color={ROJO} giro={3}>
+      <TextoEscena x={540} y={500} tam={74 * pop(f, E("antelación")) + 1} color={ROJO} giro={3}>
         ¡años antes!
       </TextoEscena>
     </>
@@ -301,7 +301,7 @@ const Juegos: React.FC<{ dur: number }> = ({ dur }) => {
       <Fondo nombre="taller" encuadre={enc} />
       <LineasVelocidad cx={540} cy={1000} t={(f - ju) / 10} n={18} />
       <Muneco id="p8" x={p.x} y={p.y} escala={e} personaje={GRIEGO} luz={LUZ_INTERIOR} pose={{ cara: "feliz", andar: f * 0.5, correr: true, gota: 0.5, parpadeo: 2 }} />
-      <TextoEscena x={540} y={330} tam={100 * pop(f, ju) + 1} color="#f2d040" giro={-3}>
+      <TextoEscena x={540} y={330} tam={80 * pop(f, ju) + 1} color="#f2d040" giro={-3}>
         Juegos Olímpicos
       </TextoEscena>
       <TextoEscena x={540} y={500} tam={70 * pop(f, E("marcaba")) + 1} giro={3}>

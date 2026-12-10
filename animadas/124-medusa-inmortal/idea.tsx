@@ -17,8 +17,8 @@ const lineal = (x: number) => x;
 const pop = (f: number, a: number) => Easing.out(Easing.back(2.2))(suave(f, a, a + 9, lineal));
 
 // Suelo libre (u, v, profundidad), medido en los mapas de profundidad.
-const LA = { u: 0.5, v: 0.92, d: 0.8 };
-const PU = { u: 0.5, v: 0.92, d: 0.8 };
+const LA = { u: 0.5, v: 0.9, d: 0.73 };
+const PU = { u: 0.5, v: 0.8, d: 0.82 };
 
 /** Medusa dibujada (centro de la campana en x,y; k ≈ 1 → 200 px de ancho). */
 const Medusa: React.FC<{ x: number; y: number; k: number; f: number; vieja?: number; color?: string; fase?: number }> = ({ x, y, k, f, vieja = 0, color = ROSA, fase = 0 }) => {
@@ -113,12 +113,12 @@ const hacerLab = (vuelta: boolean): React.FC<{ dur: number }> => {
       return { x: 0.5 + k * 0.02, y: 0.62 - k * 0.02, zoom: 1.1 + k * 0.15 };
     };
     const pro = useProyeccion(enc, 0);
-    const p = pro(LA.u - 0.14, LA.v, LA.d);
+    const p = pro(LA.u - 0.22, LA.v, LA.d);
     const e = escalaMuneco(p, 0.3);
     return (
       <>
         <Fondo nombre="laboratorio" encuadre={enc} />
-        <Acuario x={p.x + e * 340} y={p.y - e * 10} ancho={e * 330} alto={e * 380}>
+        <Acuario x={p.x + e * 300} y={p.y - e * 10} ancho={e * 330} alto={e * 380}>
           <Halo x={e * 165} y={e * 160} r={e * 140} semilla={3} color="255,140,190" />
           <Medusa x={e * 165} y={e * 150 + Math.sin(f * 0.06) * e * 20} k={e * 0.9} f={f} />
         </Acuario>
@@ -139,11 +139,11 @@ const Nombre: React.FC<{ dur: number }> = ({ dur }) => {
   return (
     <>
       <Fondo nombre="mar" encuadre={enc} desenfoque={4} />
-      <Medusa x={540} y={880} k={3 - encoge * 1.6} f={f} />
+      <Medusa x={540} y={900} k={3 - encoge * 1.6} f={f} />
       <TextoEscena x={540} y={330} tam={82 * pop(f, E("Turritopsis")) + 1} color="#f2d040" giro={-3}>
         Turritopsis dohrnii
       </TextoEscena>
-      <TextoEscena x={540} y={1180} tam={150 * pop(f, E("uña")) + 1} color={ROJO} giro={3}>
+      <TextoEscena x={540} y={520} tam={150 * pop(f, E("uña")) + 1} color={ROJO} giro={3}>
         4,5 mm
       </TextoEscena>
     </>
@@ -287,7 +287,7 @@ const Repetir: React.FC<{ dur: number }> = ({ dur }) => {
       <TextoEscena x={540} y={330} tam={100 * pop(f, E("repetirlo")) + 1} color="#f2d040" giro={-3}>
         otra vez...
       </TextoEscena>
-      <TextoEscena x={540} y={1320} tam={100 * pop(f, E("otra")) + 1} color={ROJO} giro={3}>
+      <TextoEscena x={540} y={500} tam={100 * pop(f, E("otra")) + 1} color={ROJO} giro={3}>
         ¡y otra vez!
       </TextoEscena>
     </>
@@ -325,7 +325,7 @@ const Pezes: React.FC<{ dur: number }> = ({ dur }) => {
       <TextoEscena x={540} y={330} tam={80 * pop(f, E("invencible")) + 1} color={ROJO} giro={-3}>
         no es invencible
       </TextoEscena>
-      <TextoEscena x={540} y={1300} tam={74 * pop(f, E("enfermedad")) + 1} color="#f2d040" giro={3}>
+      <TextoEscena x={540} y={500} tam={74 * pop(f, E("enfermedad")) + 1} color="#f2d040" giro={3}>
         ni a las enfermedades
       </TextoEscena>
     </>
