@@ -15,23 +15,23 @@ const lineal = (x: number) => x;
 const pop = (f: number, a: number) => Easing.out(Easing.back(2.2))(suave(f, a, a + 9, lineal));
 
 // Suelo libre (u, v, profundidad), medido en los mapas de profundidad.
-const BA = { u: 0.5, v: 0.92, d: 0.8 };
+const BA = { u: 0.5, v: 0.92, d: 0.86 };
 
 /** Delfín de dibujo (centro del cuerpo en x,y; k = escala, ~520 px de largo con k=1; mira 1 = derecha).
  *  ojo: "abierto" | "cerrado"; nado: ondulación. */
-const Delfin: React.FC<{ x: number; y: number; k: number; mira?: number; ojo?: "abierto" | "cerrado"; giro?: number; color?: string }> = ({ x, y, k, mira = 1, ojo = "abierto", giro = 0, color = "#6a8aa8" }) => {
+const Delfin: React.FC<{ x: number; y: number; k: number; mira?: number; ojo?: "abierto" | "cerrado"; giro?: number; color?: string }> = ({ x, y, k, mira = 1, ojo = "abierto", giro = 0, color = "#7aa0c8" }) => {
   const f = useCurrentFrame();
   const cola = Math.sin(f * 0.25) * 14;
   return (
     <svg style={{ position: "absolute", left: x, top: y, overflow: "visible" }} width={1} height={1}>
       <g transform={`rotate(${giro}) scale(${k * mira} ${k}) translate(0 ${Math.sin(f * 0.12) * 6})`} stroke={TINTA} strokeWidth={7} strokeLinejoin="round" strokeLinecap="round">
         <path d={`M -230 ${cola * 0.3} L -300 ${-50 + cola} L -280 ${cola * 0.5} L -300 ${50 + cola} Z`} fill={color} />
-        <path d="M -40 -70 L -10 -140 L 40 -72 Z" fill={color} />
-        <path d="M -240 0 C -160 -80 60 -100 170 -40 C 210 -25 240 -10 280 0 C 240 18 200 30 160 36 C 60 70 -150 60 -240 0 Z" fill={color} />
-        <path d="M -150 30 C -40 60 80 55 170 30 C 120 50 0 70 -150 30 Z" fill="#dfe8f0" strokeWidth={4} />
+        <path d="M -70 -84 C -50 -150 -5 -175 35 -168 C 5 -145 -5 -115 10 -92 Z" fill={color} />
+        <path d="M -240 0 C -170 -70 -20 -110 100 -88 C 150 -80 180 -60 198 -34 C 212 -16 245 -10 292 -4 C 300 4 296 12 284 14 C 235 20 200 30 160 40 C 40 72 -150 56 -240 0 Z" fill={color} />
+        <path d="M -150 30 C -40 62 90 58 200 24 C 140 50 0 72 -150 30 Z" fill="#dfe8f0" strokeWidth={4} />
         <path d="M 20 30 L -20 90 L 60 40 Z" fill={color} />
-        {ojo === "abierto" ? <circle cx={150} cy={-18} r={11} fill={TINTA} strokeWidth={0} /> : <path d="M 138 -18 Q 150 -8 162 -18" fill="none" strokeWidth={6} />}
-        <path d="M 200 14 Q 230 22 262 6" fill="none" strokeWidth={5} />
+        {ojo === "abierto" ? <circle cx={150} cy={-30} r={12} fill={TINTA} strokeWidth={0} /> : <path d="M 137 -30 Q 150 -19 163 -30" fill="none" strokeWidth={6} />}
+        <path d="M 196 14 Q 240 22 284 10" fill="none" strokeWidth={5} />
       </g>
     </svg>
   );
@@ -256,7 +256,7 @@ const Prueba: React.FC<{ dur: number }> = ({ dur }) => {
   const enc = (g: number): EncuadreCuadro => ({ x: 0.5, y: 0.6, zoom: 1.12 + suave(g, 0, dur, lineal) * 0.12 });
   const pro = useProyeccion(enc);
   const p = pro(BA.u - 0.15, BA.v, BA.d);
-  const e = escalaMuneco(p, 0.36);
+  const e = escalaMuneco(p, 0.3);
   const de = E("delfines");
   return (
     <>

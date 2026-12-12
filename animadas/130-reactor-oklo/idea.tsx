@@ -4,7 +4,7 @@ import React from "react";
 import { Easing, useCurrentFrame } from "remotion";
 import { suave } from "../motor/cine";
 import { EncuadreCuadro } from "../motor/parallax";
-import { Fondo, Halo, Impacto, LineasVelocidad, Niebla, TextoEscena, escalaMuneco, useProyeccion } from "../motor/escena";
+import { Fondo, Impacto, LineasVelocidad, Niebla, TextoEscena, escalaMuneco, useProyeccion } from "../motor/escena";
 import { LUZ_DIA, LUZ_INTERIOR, LUZ_LUNA, Muneco, Personaje, TINTA } from "../motor/muneco";
 import { useVoz } from "../motor/voz";
 import { IdeaDef } from "../motor/video";
@@ -17,7 +17,7 @@ const lineal = (x: number) => x;
 const pop = (f: number, a: number) => Easing.out(Easing.back(2.2))(suave(f, a, a + 9, lineal));
 
 // Suelo libre (u, v, profundidad), medido en los mapas de profundidad.
-const MI = { u: 0.5, v: 0.92, d: 0.8 };
+const MI = { u: 0.5, v: 0.92, d: 0.7 };
 const LA = { u: 0.5, v: 0.93, d: 0.8 };
 
 /** Cartel con borde. */
@@ -27,10 +27,15 @@ const Cartel: React.FC<{ x: number; y: number; s: number; giro?: number; fondo?:
   </div>
 );
 
+/** Brillo verde (gradiente radial, centro en x,y). */
+const Brillo: React.FC<{ x: number; y: number; r: number; o?: number }> = ({ x, y, r, o = 1 }) => (
+  <div style={{ position: "absolute", left: x - r, top: y - r, width: 2 * r, height: 2 * r, borderRadius: "50%", background: "radial-gradient(circle, rgba(150,255,120,0.95) 0%, rgba(100,255,90,0.55) 35%, rgba(80,255,80,0) 70%)", opacity: o, mixBlendMode: "screen" }} />
+);
+
 /** Piedra de uranio que brilla (centro en x,y). */
 const Piedra: React.FC<{ x: number; y: number; k: number; brillo: number }> = ({ x, y, k, brillo }) => (
   <>
-    <Halo x={x} y={y} r={(170 * brillo + 1) * k} semilla={3} color="120,255,110" />
+    <Brillo x={x} y={y} r={150 + 230 * k} o={brillo} />
     <svg style={{ position: "absolute", left: x, top: y, overflow: "visible" }} width={1} height={1}>
       <g transform={`scale(${k})`} stroke={TINTA} strokeWidth={8} strokeLinejoin="round">
         <path d="M -110 30 L -80 -60 L 10 -95 L 100 -50 L 115 40 L 40 85 L -60 80 Z" fill="#4a4a3a" />
@@ -67,7 +72,7 @@ const Subsuelo: React.FC<{ agua: number; brillo: number; vapor?: number }> = ({ 
       <div style={{ position: "absolute", left: 0, top: 150, width: 900, height: 120, background: `linear-gradient(90deg, #3a4a2a, #4a5a30)`, borderTop: `6px solid ${TINTA}`, borderBottom: `6px solid ${TINTA}` }} />
       <div style={{ position: "absolute", left: 0, bottom: 0, width: 900, height: 420 * agua, background: "rgba(70,140,230,0.55)" }} />
     </div>
-    <Halo x={540} y={970} r={260 * brillo + 1} semilla={7} color="120,255,110" />
+    <Brillo x={540} y={970} r={420} o={brillo} />
     {vapor > 0 && <Niebla y={720} opacidad={0.6 * vapor} color="235,235,245" />}
   </>
 );
@@ -83,7 +88,7 @@ const hacerMina = (vuelta: boolean): React.FC<{ dur: number }> => {
     };
     const pro = useProyeccion(enc, 0);
     const p = pro(MI.u - 0.12, MI.v, MI.d);
-    const e = escalaMuneco(p, 0.38);
+    const e = escalaMuneco(p, 0.32);
     return (
       <>
         <Fondo nombre="mina" encuadre={enc} />
@@ -102,7 +107,7 @@ const Oklo: React.FC<{ dur: number }> = ({ dur }) => {
   const enc = (g: number): EncuadreCuadro => ({ x: 0.5, y: 0.6, zoom: 1.12 + suave(g, 0, dur, lineal) * 0.12 });
   const pro = useProyeccion(enc);
   const p = pro(MI.u + 0.12, MI.v, MI.d);
-  const e = escalaMuneco(p, 0.36);
+  const e = escalaMuneco(p, 0.3);
   return (
     <>
       <Fondo nombre="mina" encuadre={enc} />
@@ -124,7 +129,7 @@ const Fabrica: React.FC<{ dur: number }> = ({ dur }) => {
   const enc = (g: number): EncuadreCuadro => ({ x: 0.5, y: 0.6, zoom: 1.12 + suave(g, 0, dur, lineal) * 0.12 });
   const pro = useProyeccion(enc);
   const p = pro(LA.u - 0.1, LA.v, LA.d);
-  const e = escalaMuneco(p, 0.38);
+  const e = escalaMuneco(p, 0.32);
   return (
     <>
       <Fondo nombre="laboratorio" encuadre={enc} />
@@ -167,7 +172,7 @@ const Alguien: React.FC<{ dur: number }> = ({ dur }) => {
   const enc = (g: number): EncuadreCuadro => ({ x: 0.5, y: 0.6, zoom: 1.15 + suave(g, 0, dur, lineal) * 0.12 });
   const pro = useProyeccion(enc);
   const p = pro(LA.u, LA.v, LA.d);
-  const e = escalaMuneco(p, 0.4);
+  const e = escalaMuneco(p, 0.34);
   const pe = E("persona");
   return (
     <>
@@ -238,7 +243,7 @@ const Quince: React.FC<{ dur: number }> = ({ dur }) => {
     <>
       <Fondo nombre="mina" encuadre={enc} />
       {Array.from({ length: 15 }, (_, i) => (
-        <Halo key={i} x={150 + (i % 5) * 195} y={850 + Math.floor(i / 5) * 160} r={60 * pop(f, qu + i * 2) + 1} semilla={i} color="120,255,110" />
+        <Brillo key={i} x={150 + (i % 5) * 195} y={850 + Math.floor(i / 5) * 160} r={110 * pop(f, qu + i * 2) + 1} />
       ))}
       <TextoEscena x={540} y={360} tam={150 * pop(f, qu) + 1} color={VERDE} giro={-3}>
         +15
@@ -338,7 +343,7 @@ const Siglos: React.FC<{ dur: number }> = ({ dur }) => {
   return (
     <>
       <Fondo nombre="mina" encuadre={enc} />
-      <Halo x={540} y={950} r={200 + 40 * Math.sin(f * 0.3)} semilla={9} color="120,255,110" />
+      <Brillo x={540} y={950} r={320 + 40 * Math.sin(f * 0.3)} />
       <TextoEscena x={540} y={380} tam={140 * pop(f, ci) + 1} color="#f2d040" giro={-3}>
         150.000
       </TextoEscena>
