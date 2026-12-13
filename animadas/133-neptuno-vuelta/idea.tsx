@@ -54,7 +54,7 @@ const Sol: React.FC<{ x: number; y: number; r: number }> = ({ x, y, r }) => (
 
 /** Órbita elíptica alrededor de (cx,cy); t = 0..1 posición del planeta; traza = fracción dibujada. */
 const Orbita: React.FC<{ cx: number; cy: number; rx: number; ry: number; t: number; traza?: number; r?: number }> = ({ cx, cy, rx, ry, t, traza = 1, r = 46 }) => {
-  const a = -Math.PI / 2 + t * Math.PI * 2;
+  const a = t * Math.PI * 2;
   const px = cx + rx * Math.cos(a);
   const py = cy + ry * Math.sin(a);
   const largo = 2 * Math.PI * Math.sqrt((rx * rx + ry * ry) / 2);
@@ -62,7 +62,7 @@ const Orbita: React.FC<{ cx: number; cy: number; rx: number; ry: number; t: numb
     <>
       <svg style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }} width={1} height={1}>
         <ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill="none" stroke="rgba(255,255,255,0.35)" strokeWidth={5} strokeDasharray="14 14" />
-        <ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill="none" stroke="#f2d040" strokeWidth={8} strokeDasharray={`${largo * traza} ${largo}`} transform={`rotate(-90 ${cx} ${cy})`} />
+        <ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill="none" stroke="#f2d040" strokeWidth={8} strokeDasharray={`${largo * traza} ${largo}`} />
       </svg>
       <Planeta x={px} y={py} r={r} id={`o${Math.round(cx)}`} />
     </>
