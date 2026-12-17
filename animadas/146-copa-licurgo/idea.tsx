@@ -180,7 +180,7 @@ const Rey: React.FC<{ dur: number }> = ({ dur }) => {
         REY LICURGO
       </Cartel>
       <Muneco id="c3" x={p.x} y={p.y} escala={e} personaje={REY} luz={LUZ_ATARDECER} pose={{ cara: f >= at ? "susto" : "enfadado", manoA: { x: -170, y: -380 }, manoB: { x: 170, y: -380 }, gota: suave(f, at, at + 20), parpadeo: 7 }} />
-      <Vid x={p.x} y={p.y} t={suave(f, at - 4, E("vid") + 20, lineal)} />
+      <Vid x={p.x + 230} y={p.y} t={suave(f, at - 4, E("vid") + 20, lineal)} />
       <Cartel x={540} y={1110} s={pop(f, E("dios"))} tam={46} giro={3}>
         CASTIGO DIVINO
       </Cartel>
