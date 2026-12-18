@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Genera un Short de «¿Y si te digo?» (HyperFrames) a partir de una especificación.
 Uso: python3 tools/generar_short.py <proyecto> <proyecto>/spec.py
-Toma hook/bg/giro/outro de ysitedigo-pulpo/ y la voz de <proyecto>/assets/voice/vNN.wav + guion.txt.
+Toma hook/bg/giro/outro de videos/007-pulpo/ y la voz de <proyecto>/assets/voice/vNN.wav + guion.txt.
 """
 import math, os, re, subprocess, sys, runpy
 
 proj = os.path.abspath(sys.argv[1])
 spec = runpy.run_path(sys.argv[2])
-PULPO = os.path.join(os.path.dirname(proj.rstrip('/')), 'ysitedigo-pulpo')
+PULPO = os.path.join(os.path.dirname(proj.rstrip('/')), '007-pulpo')
 voice_dir = os.path.join(proj, 'assets/voice')
 lines = [l.strip() for l in open(os.path.join(voice_dir, 'guion.txt'), encoding='utf-8') if l.strip()]
 

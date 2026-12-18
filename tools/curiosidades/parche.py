@@ -7,7 +7,7 @@ Idempotente (se puede repetir). Hace:
   1. Linux en la nube: el motor usa el chrome-headless-shell del contenedor (remotion.media está bloqueado).
   2. Subtítulos: IdeaDef.subtitulosHasta (los quita en el cierre de marca).
   3. Copia tools/curiosidades/marca.tsx a src/marca.tsx.
-  4. Registra cada Short de animadas/<carpeta>/ (meta.json, guion.txt, idea.tsx y fondos/):
+  4. Registra cada Short de videos/<carpeta>/ (meta.json, guion.txt, idea.tsx y fondos/):
        idea.tsx → src/ideas/ys<n>.tsx · fondos/* → public/ideas/ys<n>/ · guion.txt → Guiones/<n> - <titulo>.txt
      y genera src/ideas/ysitedigo.ts + herramientas/ideas_ysitedigo.json (que leen lista.ts y curiosidades.py).
 """
@@ -19,7 +19,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 PL = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else REPO / "curiosidades-animadas"
-ANIMADAS = REPO / "animadas"
+ANIMADAS = REPO / "videos"
 AQUI = Path(__file__).resolve().parent
 
 
@@ -91,10 +91,15 @@ cambia(py, "_alinear_mejor",
        '        oidas = oidas2\n')
 
 importes, filas, meta_py = [], [], {}
+# videos/ también guarda los proyectos HyperFrames (sin "n" en meta.json): se saltan.
+# Si dos carpetas comparten "n" (p. ej. 110a-flamencos y 111-koala-huellas), gana la última en orden.
+por_n = {}
 for carpeta in sorted(ANIMADAS.glob("*/meta.json")) if ANIMADAS.exists() else []:
-    d = carpeta.parent
     m = json.loads(carpeta.read_text(encoding="utf-8"))
-    n = int(m["n"])
+    if "n" in m:
+        por_n[int(m["n"])] = (carpeta, m)
+for n, (carpeta, m) in sorted(por_n.items()):
+    d = carpeta.parent
     titulo = m["titulo"]
     fichero = re.sub(r'[\\/:*?"<>|]', "", titulo)
     if (d / "fondos").is_dir():
@@ -114,7 +119,7 @@ for carpeta in sorted(ANIMADAS.glob("*/meta.json")) if ANIMADAS.exists() else []
     filas.append(f'  {{ n: {n}, titulo: {json.dumps(titulo, ensure_ascii=False)}, idea: YS{n} }},')
 
 (PL / "src" / "ideas" / "ysitedigo.ts").write_text(
-    "// Generado por tools/curiosidades/parche.py a partir de animadas/*/ (no editar a mano).\n"
+    "// Generado por tools/curiosidades/parche.py a partir de videos/*/ (no editar a mano).\n"
     'import { IdeaDef } from "../motor/video";\n' + "\n".join(importes) +
     "\n\nexport const IDEAS_YS: { n: number; titulo: string; idea: IdeaDef }[] = [\n" + "\n".join(filas) + "\n];\n",
     encoding="utf-8")
