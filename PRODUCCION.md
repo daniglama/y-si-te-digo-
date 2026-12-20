@@ -11,7 +11,7 @@ Este manual lo siguen las tareas programadas. Léelo entero antes de empezar.
 - Lee `TEMAS.md` y **no repitas** ningún tema (ni variaciones muy cercanas).
 - Telemetría de HyperFrames desactivada: `npx hyperframes@0.10.0 telemetry disable`.
 - Instala lo necesario al empezar (en paralelo si quieres): `bash tools/curiosidades/instalar.sh` y `bash tools/instalar_voicestudio.sh`.
-- Los vídeos renderizados (`*.mp4` en la raíz del repo) **sí** se suben al repo; `**/.hyperframes/` y `**/renders/` no (ver `.gitignore`).
+- Los vídeos renderizados **sí** se suben al repo, cada uno dentro de la carpeta de su número (`animadas/<n>-<tema>/ysitedigo-<tema>.mp4`; nunca en la raíz); `**/.hyperframes/` y `**/renders/` no (ver `.gitignore`).
 
 ## 1. Elegir y verificar temas
 
@@ -79,8 +79,8 @@ La voz del canal es **VoiceStudio** (motor Supertonic 3, licencia OpenRAIL-M ace
    - Sonidos de `public/comun/sfx/` anclados a palabras (`golpe`, `impacto`, `pop`, `ding`, `whoosh`, `monedas`, `tictac`, `aplausos`…).
    - Solo código nuevo en `animadas/`; no edites `curiosidades-animadas/` a mano (se regenera; los cambios del motor van en `tools/curiosidades/parche.py` o `marca.tsx`).
 6. **Comprobar:** `python3 tools/curiosidades/parche.py`, `./curiosidades tsc` hasta «El código está bien». Luego un fotograma por escena: `npx remotion still src/index.ts short-<n> <ruta>.png --props '{"n":<n>,"sinVoz":true,"variante":0}' --frame=<f> --scale=0.34` (fotogramas = segundo de la palabra × 30, de `public/voces/<n>/voz.tiempos.json`), júntalos en una hoja y **mírala**. Corrige muñecos cortados por los bordes, caras tapadas por los brazos, textos fuera de pantalla o sobre los subtítulos (y ≈ 1290) y flechas cortadas.
-7. **Montar:** `./curiosidades montar <n> --variante 0` (siempre `--variante 0`: nuestros fondos tienen una sola versión). Tarda unos 40 s de render por cada segundo de vídeo (CPU): 25–40 min por Short. Lánzalo en segundo plano y mientras tanto prepara el Short siguiente (guion, fondos, voz y escenas); monta de uno en uno, no dos a la vez. Sale en `curiosidades-animadas/Vídeos listos/<n> - <titulo> (0).mp4` con su `.txt`. Cópialo a la raíz del repo como `ysitedigo-<tema-corto>.mp4` y comprueba el audio con `npx hyperframes@0.10.0 audio <mp4> --json` (sin clipping).
-8. **Guardar:** commit de `animadas/<n>-<tema>/` (guion, meta, idea.tsx, fondos y `assets/voice/`) y del `.mp4`.
+7. **Montar:** `./curiosidades montar <n> --variante 0` (siempre `--variante 0`: nuestros fondos tienen una sola versión). Tarda unos 40 s de render por cada segundo de vídeo (CPU): 25–40 min por Short. Lánzalo en segundo plano y mientras tanto prepara el Short siguiente (guion, fondos, voz y escenas); monta de uno en uno, no dos a la vez. Sale en `curiosidades-animadas/Vídeos listos/<n> - <titulo> (0).mp4` con su `.txt`. Cópialo a la carpeta de su número como `animadas/<n>-<tema>/ysitedigo-<tema-corto>.mp4` (no a la raíz) y comprueba el audio con `npx hyperframes@0.10.0 audio <mp4> --json` (sin clipping).
+8. **Guardar:** commit de `animadas/<n>-<tema>/` (guion, meta, idea.tsx, fondos y `assets/voice/`) y de su `.mp4` (dentro de esa misma carpeta).
 
 **Respaldo:** si la plantilla no se puede instalar o el montaje falla y no lo puedes arreglar, haz ese Short con HyperFrames como antes (plantilla `ysitedigo-arboles/`, su `CLAUDE.md`, `npx hyperframes@0.10.0 check/snapshot/render`, zona segura y 288–1248 / x 120–888) y explica el motivo en el resumen.
 
