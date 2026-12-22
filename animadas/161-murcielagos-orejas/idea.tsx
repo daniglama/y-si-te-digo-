@@ -332,7 +332,7 @@ const Gritando = plano("bosque", [0.5, 0.48, 1.25, 0.5, 0.5, 1.4], ({ f, E }) =>
   const g = E("gritando");
   return (
     <>
-      {f >= g - 12 && <Ondas x={540} y={960} f={f} ang={90} abre={175} max={700} n={6} />}
+      {f >= g - 12 && <Ondas x={540} y={960} f={f} ang={90} abre={80} max={700} n={6} />}
       <Murci x={540 + (f >= g ? Math.sin(f * 2) * 6 : 0)} y={880} s={2.2} f={f} boca={f >= g - 12 ? 1 : 0} />
       <Cartel x={540} y={360} s={pop(f, g)} fondo={ROJO} color="#fff" tam={68}>¡GRITANDO!</Cartel>
     </>
