@@ -62,6 +62,13 @@ cambia(v, "t >= hasta - 0.1", "  if (!actual || t > ultima.fin + 0.5) return nul
 cambia(v, "idea.subtitulosHasta ?", "<Subtitulos tiempos={tiempos} />",
        "<Subtitulos tiempos={tiempos} hasta={idea.subtitulosHasta ? segundoDe(tiempos, idea.subtitulosHasta) : undefined} />")
 
+# 2b. mujeres con moño: el pelo se dibujaba solo por detrás de la cabeza y parecían calvas; se añade el flequillo
+cambia(PL / "src" / "motor" / "muneco.tsx", "flequillo", "          {!p.moño && pelo()}\n",
+       "          {!p.moño && pelo()}\n          {/* flequillo */}\n"
+       "          {p.moño && p.pelo && (p.sombrero ?? \"ninguno\") === \"ninguno\" && (\n"
+       "            <path d={`M -97 ${cy + 8} C -108 ${cy - 122}, 108 ${cy - 122}, 97 ${cy + 8} C 84 ${cy - 40}, 40 ${cy - 62}, 6 ${cy - 70} C -36 ${cy - 58}, -82 ${cy - 40}, -97 ${cy + 8} Z`} fill={p.pelo} stroke={TINTA} strokeWidth={LINEA} />\n"
+       "          )}\n")
+
 # 3. marca
 shutil.copy2(AQUI / "marca.tsx", PL / "src" / "marca.tsx")
 
